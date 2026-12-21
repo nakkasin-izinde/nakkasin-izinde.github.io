@@ -81,6 +81,12 @@ function goster(i) {
   lupKur(resim, img, `assets/min/${m.id}.jpg`);
   sagSayfa.innerHTML = '<h3 class="s2-sag-ad"></h3><div class="s2-acik"></div>';
   sagSayfa.querySelector('.s2-sag-ad').textContent = m.ad;
+  kitap.classList.remove('avda'); av = null;
+  if ((m.noktalar || []).length > 3) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dugme s2-av-ac'; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c4-7 16-7 20 0-4 7-16 7-20 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span></span>';
+    b.querySelector('span').textContent = avBiten.has(m.id) ? 'Göz avını yeniden oyna' : 'Göz avı: ayrıntıyı resimde bul';
+    b.addEventListener('click', () => avBasla(m)); sagSayfa.querySelector('.s2-sag-ad').after(b);
+  }
   const ac = sagSayfa.querySelector('.s2-acik');
   const a = m.aciklama || {};
   BASLIK.forEach(([k, t]) => {
@@ -176,6 +182,52 @@ function lupKur(resim, img, src) {
   const bitir = () => { clearTimeout(zaman); aktif = false; bas = null; lup.classList.remove('acik'); };
   resim.addEventListener('touchend', bitir); resim.addEventListener('touchcancel', bitir);
   resim.addEventListener('contextmenu', e => e.preventDefault());
+}
+
+// ---- göz avı: adı söylenen ayrıntı resimde aranır ----
+let av = null; const avBiten = new Set();
+function avBasla(m) {
+  balonKapat(); kitap.classList.add('avda'); audio.sfx('zil', { gain: 0.06 });
+  const L = [...m.noktalar]; for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; }
+  av = { m, L: L.slice(0, 5), n: 0, yanlis: 0, resim: solSayfa.querySelector('.s2-resim') };
+  sagSayfa.innerHTML = `<div class="s2-av"><p class="s2-av-ust"><span class="s2-av-say"></span><span class="s2-av-isaret" aria-hidden="true">${'<i></i>'.repeat(av.L.length)}</span></p>
+    <h3 class="s2-av-hedef" tabindex="-1" aria-live="polite"></h3><p class="s2-av-soz" aria-live="polite"></p>
+    <div class="s2-av-dugme"><button type="button" class="dugme" data-is="ipucu">İpucu</button><button type="button" class="dugme" data-is="birak">Bırak</button></div></div>`;
+  sagSayfa.querySelector('[data-is="birak"]').addEventListener('click', () => { audio.sfx('sayfa', { gain: .12 }); goster(secili); });
+  sagSayfa.querySelector('[data-is="ipucu"]').addEventListener('click', () => avIsaret('ipucu'));
+  if (!av.resim.dataset.av) { av.resim.dataset.av = '1'; av.resim.addEventListener('click', avTikla); }
+  sagSayfa.scrollTop = 0; avSor();
+}
+function avSor() {
+  const n = av.L[av.n], q = s => sagSayfa.querySelector(s);
+  q('.s2-av-say').textContent = `Göz avı, ${av.n + 1} / ${av.L.length}`; q('.s2-av-hedef').textContent = n.etiket; q('.s2-av-hedef').focus({ preventScroll: true });
+  q('.s2-av-soz').textContent = av.n ? '' : 'Bunu resimde bul ve üstüne dokun.';
+}
+function avIsaret(tur, x, y) {
+  const n = av.L[av.n], i = document.createElement('i'); i.className = 's2-av-halka ' + tur;
+  i.style.left = (x ?? oran(n.x)) * 100 + '%'; i.style.top = (y ?? oran(n.y)) * 100 + '%'; av.resim.append(i);
+  if (tur !== 'dogru') setTimeout(() => i.remove(), tur === 'ipucu' ? 1800 : 700);
+}
+function avTikla(e) {
+  if (!av || av.bekle || av.n >= av.L.length) return;
+  const r = av.resim.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, n = av.L[av.n], O = r.height / r.width;
+  const uz = k => Math.hypot(oran(k.x) - x, (oran(k.y) - y) * O), d = uz(n), soz = sagSayfa.querySelector('.s2-av-soz');
+  if (d < .15) {
+    avIsaret('dogru'); sagSayfa.querySelectorAll('.s2-av-isaret i')[av.n].classList.add('dolu'); audio.sfx(av.n === av.L.length - 1 ? 'ding' : 'selam', { gain: .16 });
+    soz.textContent = 'Buldun.'; av.bekle = true; const bu = av;
+    setTimeout(() => { if (av !== bu) return; av.bekle = false; av.n++; if (av.n < av.L.length) avSor(); else avBitir(); }, 900);
+  } else {
+    av.yanlis++; avIsaret('yanlis', x, y); audio.sfx('tik', { gain: .1 });
+    const o = av.m.noktalar.filter(k => k !== n).sort((a, b) => uz(a) - uz(b))[0];
+    soz.textContent = o && uz(o) < .1 ? `Orası başka: ${o.etiket}.` : d < .3 ? 'Çok yaklaştın.' : 'Burada değil. Büyüteçle gez.';
+    if (av.yanlis % 4 === 0) avIsaret('ipucu');
+  }
+}
+function avBitir() {
+  avBiten.add(av.m.id);
+  sagSayfa.innerHTML = `<div class="s2-av"><h3 class="s2-av-hedef" tabindex="-1">Bir nakkaş gibi baktın.</h3><p class="s2-av-soz"></p><div class="s2-av-dugme"><button type="button" class="dugme">Sayfayı oku</button></div></div>`;
+  sagSayfa.querySelector('.s2-av-soz').textContent = `${av.L.length} ayrıntıyı buldun${av.yanlis ? '' : ', hem de hiç şaşmadan'}. Minyatür her köşesinde ayrı bir şey anlatır; şimdi sayfada ne yazdığını oku.`;
+  const b = sagSayfa.querySelector('button'); b.addEventListener('click', () => { audio.sfx('sayfa', { gain: .14 }); goster(secili); }); b.focus({ preventScroll: true });
 }
 
 export function enter() {}

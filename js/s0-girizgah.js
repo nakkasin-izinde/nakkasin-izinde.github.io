@@ -31,9 +31,13 @@ const SAYI = [
 function yapraklar(alinti) {
   const seci = alinti('kos-nevbet'), fil = alinti('fil-kale');
   // sesi birbirine benzeyen sözler: aynı renk, aynı çift
-  const isaret = (seci.metin || '').replace('lûle', '<mark data-c="1">lûle</mark>').replace('gulgule', '<mark data-c="1">gulgule</mark>')
-    .replace(' şâhî', ' <mark data-c="2">şâhî</mark>').replace('pâdişâhî', '<mark data-c="2">pâdişâhî</mark>')
-    .replace('âsmâna', '<mark data-c="3">âsmâna</mark>').replace('Keyvân’a', '<mark data-c="3">Keyvân’a</mark>');
+  // cümlenin her kelimesi dokunulabilir; ses eşleri aynı numarayı taşır
+  const es = { 'lûle': 1, 'gulgule': 1, 'şâhî': 2, 'pâdişâhî': 2, 'âsmâna': 3, 'Keyvân’a': 3 }, gecen = new Set();
+  const isaret = (seci.metin || '').split(/([^\sA-Za-zÇĞİÖŞÜÂÎÛçğıöşüâîû’]+|\s+)/).map(k => {
+    if (!/[A-Za-zÇĞİÖŞÜÂÎÛçğıöşüâîû]{3}/.test(k)) return k;
+    const c = es[k] && !gecen.has(k) ? es[k] : 0; if (c) gecen.add(k);
+    return `<button type="button" class="gr-kel" data-c="${c}">${k}</button>`;
+  }).join('');
   return [
     { ad: 'Yalnızca şiir mi?',
       sol: `<p>Divan edebiyatı deyince çoğumuzun aklına aruz ve beyit gelir. 164 lise öğrencisiyle yapılan bir araştırmada da en çok verilen cevap bu olmuş: yüzde 32,9.</p>
@@ -45,7 +49,9 @@ function yapraklar(alinti) {
       sol: `<p>Nesir, cümle cümle ilerleyen düz yazıdır; ölçüye bağlı değildir. Bu yüzden bir olayı, kişileri ve yeri uzun uzun anlatabilir.</p>
         <p>Ama sessiz değildir. Vehbî, mehterin gümbürtüsünü anlatırken cümlenin parçalarını birbirine benzeyen seslerle bitirir. Nesirdeki bu ses uyumuna <b>seci</b> denir.</p>`,
       sag: `<div class="gr-seci"><blockquote class="gr-alinti" lang="ota">${isaret}</blockquote><p class="gr-kunye">Vehbî, Sûrnâme, s. ${seci.sayfa || ''}</p>
-        <div class="gr-secim"><button type="button" data-is="seci" aria-pressed="false">Ses eşlerini göster</button><button type="button" data-is="sade" aria-expanded="false">Bugünkü Türkçesi</button></div>
+        <p class="gr-gorev"><b>Ses eşini bul.</b> Sonu aynı sesle biten iki kelimeye art arda dokun. <span class="gr-puan" role="img" aria-label="0 / 3 çift"><i></i><i></i><i></i></span></p>
+        <p class="gr-aciklama gr-es-soz" aria-live="polite">Cümlede üç çift saklı.</p>
+        <div class="gr-secim"><button type="button" data-is="ipucu">İpucu</button><button type="button" data-is="sade" aria-expanded="false">Bugünkü Türkçesi</button></div>
         <p class="gr-sade" hidden>${seci.sade || ''}</p></div>` },
     { ad: 'Sûrnâme nedir?',
       sol: `<p>Sûrnâme, padişah çocuklarının doğum, sünnet ve düğün törenlerini anlatan eserlerin genel adıdır.</p>
@@ -84,8 +90,24 @@ export function mount(el, v) {
   const halYaz = h => { duzen.dataset.hal = h; $$('.gr-secim button', duzen).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hal === h))); $('.gr-aciklama', duzen).textContent = soz[h]; };
   $$('.gr-secim button', duzen).forEach(b => b.addEventListener('click', () => { halYaz(b.dataset.hal); ses('kalem', { gain: 0.1 }); ses('tik', { gain: 0.1 }); })); halYaz('nazim');
   // 2. yaprak: seci
-  const seci = $('.gr-seci', el), sb = $('[data-is="seci"]', seci), sd = $('[data-is="sade"]', seci);
-  sb.addEventListener('click', () => { const a = seci.classList.toggle('goster'); sb.setAttribute('aria-pressed', String(a)); ses(a ? 'selam' : 'tik', { gain: 0.12 }); });
+  const seci = $('.gr-seci', el), sd = $('[data-is="sade"]', seci);
+  const kel = $$('.gr-kel', seci), esSoz = $('.gr-es-soz', seci), puan = $('.gr-puan', seci); let ilk = null; const bulunan = new Set();
+  const ikili = c => kel.filter(k => +k.dataset.c === c), soyle = m => { esSoz.textContent = m; esSoz.classList.remove('yeni'); void esSoz.offsetWidth; esSoz.classList.add('yeni'); };
+  const birak = () => { if (ilk) ilk.classList.remove('secili'); ilk = null; };
+  kel.forEach(k => k.addEventListener('click', () => {
+    const c = +k.dataset.c; if (c && bulunan.has(c)) return;
+    if (ilk === k) { birak(); return; }
+    if (!ilk) { ilk = k; k.classList.add('secili'); ses('tik', { gain: 0.14 }); soyle(`“${k.textContent}” seçildi. Eşi hangisi?`); return; }
+    const o = ilk; birak();
+    if (c && c === +o.dataset.c) {
+      bulunan.add(c); ikili(c).forEach(x => x.classList.add('bulundu')); [...puan.children].forEach((i, n) => i.classList.toggle('dolu', n < bulunan.size)); puan.setAttribute('aria-label', `${bulunan.size} / 3 çift`);
+      ses(bulunan.size === 3 ? 'ding' : 'selam', { gain: 0.18 });
+      const [a, b] = ikili(c).map(x => x.textContent);
+      soyle(bulunan.size === 3 ? `${a} ile ${b}. Üç çifti de buldun: Vehbî düz yazıyı böyle seslendiriyor. Bunun adı seci.` : `${a} ile ${b} aynı sesle bitiyor.`);
+      if (bulunan.size === 3) $('[data-is="ipucu"]', seci).hidden = true;
+    } else { [o, k].forEach(x => { x.classList.remove('yanlis'); void x.offsetWidth; x.classList.add('yanlis'); }); ses('tik', { gain: 0.08 }); soyle(`${o.textContent} ile ${k.textContent} aynı sesle bitmiyor. Sonlarını sesli oku.`); }
+  }));
+  $('[data-is="ipucu"]', seci).addEventListener('click', () => { const c = [1, 2, 3].find(n => !bulunan.has(n)); if (!c) return; const k = ikili(c)[0]; birak(); k.click(); });
   sd.addEventListener('click', () => { const p = $('.gr-sade', seci); p.hidden = !p.hidden; sd.setAttribute('aria-expanded', String(!p.hidden)); ses('sayfa', { gain: 0.12 }); });
   // 3. ve 4. yaprak: dokununca açıklama
   const sec = (kap, liste2) => { const b = $$('button', kap), p = $('.gr-aciklama', kap); b.forEach((x, i) => x.addEventListener('click', () => {

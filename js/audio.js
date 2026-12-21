@@ -229,13 +229,23 @@ function parcaKur({ dizi, usul, hiz, ezgi, kok, duzen, vur = 'kudum', eslik = 't
   const D2 = DIZI[dizi], [olcu, vurus] = USUL[usul], olay = []; // olay[sekizlik] = [işlev(t), …]
   const sek = 60 / hiz / 2, koy = (n, f) => (olay[n] = olay[n] || []).push(f);
   let n0 = 0;
-  duzen.forEach(({ b, cal, guc = 1, v = 1, sus }) => { v *= kat; guc *= kat;
+  // Parça peşrev gibi kurulur: usulsüz kısa bir taksim, sonra haneler ve her hanenin ardından dönen teslim (C).
+  duzen.forEach(({ b, cal, guc = 1, v = 1, sus, taksim }) => { v *= kat; guc *= kat;
     const [L, uz] = oku(ezgi[b]), son = uz / olcu;
+    if (taksim) { // serbest: uzun ses beklenir, kısa sesler ona doğru toplanır; altta yalnızca kök ses durur
+      L.forEach(([p, d, s, art], i) => { const [ad, okt] = cal[0], kay = i && s < 2 ? 0.22 * Math.sin(i * 2.4) + 0.12 : 0, f = perde(D2, d + okt * 7, art), g = v * (0.74 + 0.26 * Math.sin(Math.PI * Math.min(1, p / uz + 0.12)));
+        koy(n0 + p, t => { const t1 = t + kay * sek; if (s >= 3 && i % 2) SES[ad](t1, perde(D2, d + 1 + okt * 7), sek * 0.3, g * 0.45, false); SES[ad](t1 + (s >= 3 && i % 2 ? sek * 0.26 : 0), f, s * sek * 1.06, g, !i || s >= 3); }); });
+      for (let m = 0; m < son; m += 2) { const f0 = perde(D2, kok[b][m % kok[b].length]) / 2; koy(n0 + m * olcu, t => { pluck(t, f0, { gain: 0.13 * v, bright: 0.3, pan: 0.14, govde: 'tanbur', sure: sek * olcu * 1.5 }); }); }
+      n0 += uz; return;
+    }
     L.forEach(([p, d, s, art], i) => {
-      const bas = p % olcu === 0, kuv = v * (bas ? 1.08 : p % 2 ? 0.86 : 0.95), komsu = s >= 3 && !bas && i % 2 === 0;
+      const bas = p % olcu === 0, kuv = v * (bas ? 1.08 : p % 2 ? 0.86 : 0.95) * (0.88 + 0.16 * Math.sin(Math.PI * (p % (olcu * 2)) / (olcu * 2))), komsu = s >= 3 && !bas && i % 2 === 0;
       cal.forEach(([ad, okt], k) => {
-        const f = perde(D2, d + okt * 7, art);
-        koy(n0 + p, t => { if (komsu && ad !== 'zurna' && k === 0) SES[ad === 'ney' ? 'ney' : ad](t, perde(D2, d + 1 + okt * 7), sek * 0.35, kuv * 0.5, false); SES[ad](komsu && ad !== 'zurna' && k === 0 ? t + sek * 0.3 : t, f, s * sek, kuv * (k ? 0.62 : 1), i === 0); });
+        // ikinci saz aynı ezgiyi birebir değil, kendi ağzıyla söyler: zayıf kısa sesleri atlar, uzun seste komşu perdeye değer
+        if (k && ad !== 'zurna' && s === 1 && p % 2 && i % 3 !== 1) return;
+        const f = perde(D2, d + okt * 7, art), gec = k ? 0.014 + (i % 3) * 0.006 : 0;
+        if (k && s >= 4 && ad !== 'zurna') koy(n0 + p + 2, t => { SES[ad](t, perde(D2, d + 1 + okt * 7), sek * 0.5, kuv * 0.34); SES[ad](t + sek * 0.5, f, sek * (s - 2.5), kuv * 0.42); });
+        koy(n0 + p, t => { if (komsu && ad !== 'zurna' && k === 0) SES[ad === 'ney' ? 'ney' : ad](t, perde(D2, d + 1 + okt * 7), sek * 0.35, kuv * 0.5, false); SES[ad](komsu && ad !== 'zurna' && k === 0 ? t + sek * 0.3 : t + gec, f, (k && s >= 4 && ad !== 'zurna' ? 2 : s) * sek, kuv * (k ? 0.62 : 1), i === 0); });
       });
     });
     for (let m = 0; m < son; m++) {
@@ -268,61 +278,68 @@ const PIECES = {
   // ana sayfa: uşşak, ağır düyek; ney söyler, tanbur aynı ezgiyi altından izler
   ney: () => parcaKur({ kat: 1.15, dizi: 'ussak', usul: 'duyek', hiz: 64,
     ezgi: {
+      T: '0:3 1:1 2:1 1:1 0:2 | -1:1 0:1 1:1 2:1 3:4 | 4:1 3:1 2:1 3:1 2:1 1:1 2:2 | 1:1 0:1 -1:1 0:5',
       A: '0:2 1:1 0:1 2:2 3:2 | 3:3 4:1 3:2 2:2 | 2:2 3:1 2:1 1:2 2:2 | 1:3 2:1 1:2 -1:2',
       C: '0:2 1:1 0:1 2:2 3:2 | 3:3 4:1 3:2 2:2 | 2:1 1:1 2:1 3:1 2:2 1:2 | 0:6 r:2',
       B: '4:3 5:1 4:2 3:2 | 3:1 4:1 5:1 4:1 3:4 | 6:2 5:1 4:1 5:2 4:2 | 3:3 2:1 3:4' },
-    kok: { A: [0, 3, 0, 6], C: [0, 3, 0, 0], B: [0, 3, 3, 3] },
-    duzen: TEKRAR({ b: 'A', cal: [['ney', 0]], guc: 0 }, { b: 'C', cal: [['ney', 0]], guc: .5 }, { b: 'B', cal: [['ney', 0], ['tanbur', 0]], guc: .65 }, { b: 'C', cal: [['ney', 0], ['tanbur', 0]], guc: .65 },
+    kok: { T: [0, 0], A: [0, 3, 0, 6], C: [0, 3, 0, 0], B: [0, 3, 3, 3] },
+    duzen: TEKRAR({ b: 'T', cal: [['ney', 0]], taksim: true }, { b: 'A', cal: [['ney', 0]], guc: 0 }, { b: 'C', cal: [['ney', 0]], guc: .5 }, { b: 'B', cal: [['ney', 0], ['tanbur', 0]], guc: .65 }, { b: 'C', cal: [['ney', 0], ['tanbur', 0]], guc: .65 },
       { b: 'A', cal: [['tanbur', 0]], guc: .5 }, { b: 'B', cal: [['ney', 0], ['kanun', 0]], guc: .7 }, { b: 'C', cal: [['ney', 0], ['tanbur', 0]], guc: .6 }) }),
   // Girizgâh: segâh, sofyan; tanbur kendi kendine okur gibi, ney cevap verir
   girizgah: () => parcaKur({ kat: 1.3, dizi: 'segah', usul: 'sofyan', hiz: 66,
     ezgi: {
+      T: '0:3 -1:1 0:4 | 1:1 2:1 3:1 2:1 2:4 | 4:3 3:1 2:1 1:1 2:2 | 1:1 0:1 -1:1 0:5',
       A: '0:2 1:1 2:1 2:4 | 2:1 3:1 4:2 3:2 2:2 | 2:2 3:1 2:1 1:2 2:2 | 1:2 0:1 1:1 0:4',
       C: '4:2 3:1 2:1 3:2 2:2 | 1:2 2:1 3:1 2:4 | 2:1 1:1 2:1 3:1 2:2 1:2 | 0:2 -1:2 0:4',
       B: '4:3 5:1 4:4 | 6:2 5:1 4:1 5:2 4:2 | 4:1 3:1 2:1 3:1 4:2 3:2 | 2:3 3:1 2:4' },
-    kok: { A: [0, 2, 0, 0], C: [2, 1, 2, 0], B: [2, 2, 0, 2] },
-    duzen: TEKRAR({ b: 'A', cal: [['tanbur', 0]], guc: 0 }, { b: 'C', cal: [['tanbur', 0]], guc: .45 }, { b: 'B', cal: [['ney', 0]], guc: .6 }, { b: 'C', cal: [['ney', 0], ['tanbur', 0]], guc: .65 }, { b: 'B', cal: [['ney', 0], ['kanun', 0]], guc: .65 }, { b: 'A', cal: [['tanbur', 0], ['kanun', 0]], guc: .55 }) }),
+    kok: { T: [0, 0], A: [0, 2, 0, 0], C: [2, 1, 2, 0], B: [2, 2, 0, 2] },
+    duzen: TEKRAR({ b: 'T', cal: [['tanbur', 0]], taksim: true }, { b: 'A', cal: [['tanbur', 0]], guc: 0 }, { b: 'C', cal: [['tanbur', 0]], guc: .45 }, { b: 'B', cal: [['ney', 0]], guc: .6 }, { b: 'C', cal: [['ney', 0], ['tanbur', 0]], guc: .65 }, { b: 'B', cal: [['ney', 0], ['kanun', 0]], guc: .65 }, { b: 'A', cal: [['tanbur', 0], ['kanun', 0]], guc: .55 }) }),
   // Haliç: rast, yürük semai; kürek gibi sallanan altılı
   halic: () => { let su; return parcaKur({ dizi: 'rast', usul: 'semai', hiz: 86, basla() { su = waterLoop(); }, dur() { su && su(); },
     ezgi: {
+      T: '4:4 3:1 2:1 | 3:1 4:1 5:1 4:3 | 3:1 2:1 1:1 2:1 1:2 | 0:6',
       A: '4:2 5:1 4:2 3:1 | 2:2 3:1 4:3 | 3:2 4:1 3:2 2:1 | 1:5 r:1',
       C: '4:2 5:1 4:2 3:1 | 2:2 3:1 4:3 | 3:1 2:1 1:1 2:2 1:1 | 0:5 r:1',
       B: '7:3 6:2 5:1 | 4:2 5:1 6:3 | 5:2 6:1 5:2 4:1 | 3:3 2:3' },
-    kok: { A: [0, 0, 3, 4], C: [0, 0, 4, 0], B: [0, 4, 3, 0] },
-    duzen: TEKRAR({ b: 'A', cal: [['tanbur', 0]], guc: .5 }, { b: 'C', cal: [['tanbur', 0]], guc: .6 }, { b: 'A', cal: [['ney', 1], ['tanbur', 0]], guc: .7 }, { b: 'C', cal: [['ney', 1], ['tanbur', 0]], guc: .7 },
+    kok: { T: [0, 0], A: [0, 0, 3, 4], C: [0, 0, 4, 0], B: [0, 4, 3, 0] },
+    duzen: TEKRAR({ b: 'T', cal: [['ney', 1]], taksim: true }, { b: 'A', cal: [['tanbur', 0]], guc: .5 }, { b: 'C', cal: [['tanbur', 0]], guc: .6 }, { b: 'A', cal: [['ney', 1], ['tanbur', 0]], guc: .7 }, { b: 'C', cal: [['ney', 1], ['tanbur', 0]], guc: .7 },
       { b: 'B', cal: [['kanun', 1]], guc: .8 }, { b: 'C', cal: [['kanun', 1]], guc: .8 }, { b: 'B', cal: [['ney', 1], ['kanun', 1]], guc: .9 }, { b: 'C', cal: [['ney', 1], ['tanbur', 0]], guc: .8 }) }); },
   // Saray: hüseynî, ağır düyek; tören yürüyüşü
   saray: () => parcaKur({ dizi: 'huseyni', usul: 'duyek', hiz: 68,
     ezgi: {
+      T: '4:4 5:1 4:1 3:1 4:1 | 5:1 6:1 7:3 6:1 5:2 | 4:3 3:1 2:1 3:1 2:1 1:1 | 0:7 r:1',
       A: '4:3 5:1 7:2 6:2 | 5:2 6:1 5:1 4:4 | 3:2 4:1 5:1 4:2 3:2 | 2:2 3:1 2:1 1:4',
       C: '4:3 5:1 7:2 6:2 | 5:2 6:1 5:1 4:4 | 3:1 4:1 3:1 2:1 3:2 2:2 | 1:2 2:1 1:1 0:4',
       B: '0:2 1:1 2:1 3:4 | 2:1 3:1 4:2 3:2 2:2 | 4:2 5:1 6:1 7:4 | 6:2 5:1 6:1 4:4' },
-    kok: { A: [0, 3, 3, 6], C: [0, 3, 3, 0], B: [0, 0, 3, 0] },
-    duzen: TEKRAR({ b: 'A', cal: [['ney', 0]], guc: .55 }, { b: 'C', cal: [['ney', 0]], guc: .65 }, { b: 'B', cal: [['kanun', 1]], guc: .7 }, { b: 'C', cal: [['ney', 0], ['kanun', 1]], guc: .75 }, { b: 'B', cal: [['ney', 0], ['tanbur', 0]], guc: .7 }, { b: 'C', cal: [['ney', 0], ['kanun', 1]], guc: .8 }) }),
+    kok: { T: [0, 0], A: [0, 3, 3, 6], C: [0, 3, 3, 0], B: [0, 0, 3, 0] },
+    duzen: TEKRAR({ b: 'T', cal: [['tanbur', 0]], taksim: true }, { b: 'A', cal: [['ney', 0]], guc: .55 }, { b: 'C', cal: [['ney', 0]], guc: .65 }, { b: 'B', cal: [['kanun', 1]], guc: .7 }, { b: 'C', cal: [['ney', 0], ['kanun', 1]], guc: .75 }, { b: 'B', cal: [['ney', 0], ['tanbur', 0]], guc: .7 }, { b: 'C', cal: [['ney', 0], ['kanun', 1]], guc: .8 }) }),
   // Kavram Sandığı: rast, sofyan; kanun önde, ney arkasında
   kartlar: () => parcaKur({ kat: 1.7, dizi: 'rast', usul: 'sofyan', hiz: 74,
     ezgi: {
+      T: '4:3 3:1 2:3 1:1 | 2:1 3:1 4:4 5:1 4:1 | 3:1 2:1 1:1 0:1 1:2 -1:2 | 0:7 r:1',
       A: '4:2 3:1 2:1 4:2 3:2 | 2:2 1:1 0:1 2:2 1:2 | 0:1 1:1 2:1 3:1 4:2 5:2 | 4:6 r:2',
       C: '4:2 3:1 2:1 4:2 3:2 | 2:2 1:1 0:1 2:2 1:2 | 3:1 2:1 1:1 2:1 1:2 -1:2 | 0:6 r:2',
       B: '7:2 6:1 5:1 7:2 6:2 | 5:2 4:1 3:1 5:2 4:2 | 3:1 4:1 5:1 4:1 3:2 2:2 | 1:3 2:1 1:4' },
-    kok: { A: [0, 2, 3, 4], C: [0, 2, 4, 0], B: [2, 5, 3, 4] },
-    duzen: TEKRAR({ b: 'A', cal: [['kanun', 1]], guc: 0 }, { b: 'C', cal: [['kanun', 1]], guc: .45 }, { b: 'B', cal: [['kanun', 1]], guc: .55 }, { b: 'C', cal: [['kanun', 1], ['ney', 1]], guc: .6 }, { b: 'B', cal: [['ney', 1], ['kanun', 1]], guc: .65 }, { b: 'C', cal: [['kanun', 1]], guc: .5 }) }),
+    kok: { T: [0, 0], A: [0, 2, 3, 4], C: [0, 2, 4, 0], B: [2, 5, 3, 4] },
+    duzen: TEKRAR({ b: 'T', cal: [['kanun', 1]], taksim: true }, { b: 'A', cal: [['kanun', 1]], guc: 0 }, { b: 'C', cal: [['kanun', 1]], guc: .45 }, { b: 'B', cal: [['kanun', 1]], guc: .55 }, { b: 'C', cal: [['kanun', 1], ['ney', 1]], guc: .6 }, { b: 'B', cal: [['ney', 1], ['kanun', 1]], guc: .65 }, { b: 'C', cal: [['kanun', 1]], guc: .5 }) }),
   // Nakkaş Sensin ve alay: hüseynî, aksak (9/8)
   fasil: () => parcaKur({ dizi: 'huseyni', usul: 'aksak', hiz: 104,
     ezgi: {
+      T: '4:4 3:1 4:1 5:3 | 6:1 5:1 4:1 3:1 4:5 | 3:1 2:1 3:1 2:1 1:2 2:3 | 1:1 0:1 -1:1 0:6',
       A: '4:2 4:1 5:1 4:2 3:3 | 2:2 3:1 4:1 3:2 2:3 | 3:2 3:1 4:1 3:2 2:3 | 1:2 2:1 1:1 0:5',
       B: '7:2 7:1 6:1 5:2 4:3 | 5:2 6:1 5:1 4:2 3:3 | 4:2 5:1 4:1 3:2 2:3 | 1:2 2:1 1:1 0:5',
       C: '0:1 1:1 2:1 3:1 4:2 4:3 | 5:1 4:1 3:1 4:1 2:2 2:3 | 3:1 2:1 1:1 2:1 3:2 2:1 1:2 | 1:2 2:1 1:1 0:5' },
-    kok: { A: [0, 0, 3, 0], B: [0, 3, 0, 0], C: [0, 0, 3, 0] },
-    duzen: TEKRAR({ b: 'A', cal: [['tanbur', 0]], guc: .7 }, { b: 'A', cal: [['tanbur', 0], ['kanun', 1]], guc: .85 }, { b: 'B', cal: [['kanun', 0], ['tanbur', 0]], guc: .9 }, { b: 'B', cal: [['ney', 0], ['kanun', 0]], guc: .9 }, { b: 'C', cal: [['tanbur', 0], ['kanun', 1]], guc: .85 }, { b: 'C', cal: [['ney', 0], ['tanbur', 0]], guc: .9 }, { b: 'A', cal: [['ney', 0], ['kanun', 0]], guc: 1 }) }),
+    kok: { T: [0, 0], A: [0, 0, 3, 0], B: [0, 3, 0, 0], C: [0, 0, 3, 0] },
+    duzen: TEKRAR({ b: 'T', cal: [['ney', 0]], taksim: true }, { b: 'A', cal: [['tanbur', 0]], guc: .7 }, { b: 'A', cal: [['tanbur', 0], ['kanun', 1]], guc: .85 }, { b: 'B', cal: [['kanun', 0], ['tanbur', 0]], guc: .9 }, { b: 'B', cal: [['ney', 0], ['kanun', 0]], guc: .9 }, { b: 'C', cal: [['tanbur', 0], ['kanun', 1]], guc: .85 }, { b: 'C', cal: [['ney', 0], ['tanbur', 0]], guc: .9 }, { b: 'A', cal: [['ney', 0], ['kanun', 0]], guc: 1 }) }),
   // Gece şenliği ve kale: hüseynî, devr-i hindî (7/8)
   gece: () => parcaKur({ kat: 1.15, dizi: 'huseyni', usul: 'hindi', hiz: 82, ek(t, k) { if (k % 23 === 11) cricket(t); },
     ezgi: {
+      T: '0:2 2:1 3:1 4:3 | 5:1 4:1 3:1 4:4 | 3:1 2:1 1:1 2:2 1:2 | 0:7',
       A: '0:1 2:1 3:1 4:2 4:2 | 5:1 4:1 3:1 4:4 | 4:1 5:1 4:1 3:2 2:2 | 3:1 2:1 1:1 2:4',
       C: '0:1 2:1 3:1 4:2 4:2 | 5:1 4:1 3:1 4:4 | 4:1 3:1 2:1 3:1 2:1 1:2 | 0:6 r:1',
       B: '7:3 6:2 5:2 | 6:1 5:1 4:1 5:4 | 5:1 4:1 3:1 4:2 3:2 | 2:1 3:1 2:1 1:4' },
-    kok: { A: [0, 3, 3, 0], C: [0, 3, 1, 0], B: [0, 3, 3, 1] },
-    duzen: TEKRAR({ b: 'A', cal: [['tanbur', 0]], guc: .5 }, { b: 'C', cal: [['tanbur', 0]], guc: .65 }, { b: 'A', cal: [['kanun', 1], ['tanbur', 0]], guc: .75 }, { b: 'C', cal: [['kanun', 1], ['tanbur', 0]], guc: .8 }, { b: 'B', cal: [['ney', 1]], guc: .85 }, { b: 'C', cal: [['ney', 1], ['kanun', 1]], guc: .9 }) }),
+    kok: { T: [0, 0], A: [0, 3, 3, 0], C: [0, 3, 1, 0], B: [0, 3, 3, 1] },
+    duzen: TEKRAR({ b: 'T', cal: [['ney', 0]], taksim: true }, { b: 'A', cal: [['tanbur', 0]], guc: .5 }, { b: 'C', cal: [['tanbur', 0]], guc: .65 }, { b: 'A', cal: [['kanun', 1], ['tanbur', 0]], guc: .75 }, { b: 'C', cal: [['kanun', 1], ['tanbur', 0]], guc: .8 }, { b: 'B', cal: [['ney', 1]], guc: .85 }, { b: 'C', cal: [['ney', 1], ['kanun', 1]], guc: .9 }) }),
   // Mehter: hüseynî, düyek; davul, kös, nakkare, zil ve çift zurna
   mehter: () => parcaKur({ dizi: 'huseyni', usul: 'duyek', hiz: 104, vur: 'mehter',
     ezgi: {

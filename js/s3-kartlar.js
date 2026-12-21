@@ -3,6 +3,9 @@ import audio from './audio.js';
 import { lobedPath, RUMI, reduced } from './fx.js';
 
 const GORSELLI = new Set([2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 14]);
+// minyatür detayı olmayan üç kavram: Sûrnâme'den bir esnaf kesiti ve sitenin kendi üç boyutlu çizimleri
+const BASKA = { 1: ['assets/kart/kart-01.webp', 'Temsilî çizim, 3B Oyun’dan'], 5: ['assets/kart/kart-05.webp', 'Temsilî çizim, 3B Oyun’dan'], 9: ['assets/atolye/esnaf-2.webp', ''] };
+const gorselYol = no => GORSELLI.has(no) ? `assets/kart/kart-${iki(no)}.webp` : BASKA[no] && BASKA[no][0];
 const iki = n => String(n).padStart(2, '0');
 let kok, kartlar = [], minler = [], kartEl = {}, suzgecBtn = [];
 
@@ -21,7 +24,10 @@ export function mount(el, v) {
       <div class="s3-suzgec" role="group" aria-label="Minyatüre göre süz"></div>
       <p class="s3-ipucu" aria-hidden="true"><svg viewBox="0 0 58 40"><path d="M4 14C16 2 38 2 52 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 3"/><path d="M48 7l5 5-7 2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M26 38v-9c-3-2-6-5-5-7 1-1 3 0 5 2v-11c0-2 3-2 3 0v8c0-2 3-2 3 0v1c0-2 3-2 3 0v1c0-2 3-2 3 0v7c0 4-2 6-3 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Dokunulduğunda kart çevrilir</p>
     </div>
-    <div class="s3-izgara"></div>`;
+    <div class="s3-izgara"></div>
+    <div class="s3-av" hidden></div>`;
+  const ab = document.createElement('button'); ab.type = 'button'; ab.className = 's3-av-ac'; ab.textContent = 'Kavram avı';
+  ab.addEventListener('click', () => (avAcik() ? avKapat() : avBasla())); el.querySelector('.s3-ust').append(ab);
   const sz = el.querySelector('.s3-suzgec');
   const secenek = [{ id: '', ad: 'Tümü' }, ...minler.filter(m => (m.kartlar || []).length)];
   secenek.forEach(m => {
@@ -48,7 +54,8 @@ function kartYap(k) {
   d.setAttribute('aria-label', k.ad);
   const gorsel = GORSELLI.has(k.no)
     ? `<span class="gorsel"><img src="assets/kart/kart-${iki(k.no)}.webp" alt="" loading="lazy" width="400" height="500"></span>`
-    : `<span class="gorsel tezhip">${tezhipOn()}<small>Bu kavram için minyatür detayı eklenmedi.</small></span>`;
+    : BASKA[k.no] ? `<span class="gorsel${k.no === 9 ? ' kesit' : ''}"><img src="${BASKA[k.no][0]}" alt="" loading="lazy" width="400" height="500">${BASKA[k.no][1] ? `<small>${BASKA[k.no][1]}</small>` : ''}</span>`
+    : `<span class="gorsel tezhip">${tezhipOn()}</span>`;
   d.innerHTML = `
     <div class="kart-ic">
       <div class="kart-yuz kart-on-yuz">
@@ -109,6 +116,44 @@ function suz(id) {
   dagit();
 }
 
+// ---- kavram avı: tanımı oku, doğru kartı seç ----
+let av = null;
+const avAcik = () => !!av, karis = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// tanımda kartın adı geçiyorsa yerine boşluk konur
+function ortulu(k) {
+  const kok4 = k.ad.toLocaleLowerCase('tr').split(/[^a-zçğıöşüâîû]+/).filter(x => x.length > 3).map(x => x.slice(0, 4));
+  return k.kavram.replace(/[A-Za-zÇĞİÖŞÜÂÎÛçğıöşüâîû]+/g, w => (kok4.includes(w.toLocaleLowerCase('tr').slice(0, 4)) ? '………' : w));
+}
+function avBasla() {
+  const p = kok.querySelector('.s3-av'); kok.classList.add('avda'); p.hidden = false; kok.querySelector('.s3-av-ac').textContent = 'Kartlara dön';
+  av = { sira: karis(kartlar).slice(0, 6), n: 0, dogru: 0 }; audio.sfx('zil', { gain: .06 }); avSor();
+}
+function avKapat() { av = null; kok.classList.remove('avda'); kok.querySelector('.s3-av').hidden = true; kok.querySelector('.s3-av-ac').textContent = 'Kavram avı'; audio.sfx('sayfa', { gain: .12 }); dagit(); }
+function avSor() {
+  const p = kok.querySelector('.s3-av'), k = av.sira[av.n], S = karis([k, ...karis(kartlar.filter(x => x !== k)).slice(0, 2)]);
+  p.innerHTML = `<p class="s3-av-ust"><span>${av.n + 1} / ${av.sira.length}</span><span class="s3-av-isaret" aria-hidden="true">${av.sira.map((_, i) => `<i class="${i < av.n ? (av.sonuc[i] ? 'dolu' : 'bos') : ''}"></i>`).join('')}</span></p>
+    <p class="s3-av-tanim" tabindex="-1"></p>
+    <div class="s3-av-sec">${S.map(x => `<button type="button" data-no="${x.no}"><img src="${gorselYol(x.no)}" alt="" width="400" height="500"><span></span></button>`).join('')}</div>
+    <p class="s3-av-soz" aria-live="polite">Bu tanım hangi kartın?</p>`;
+  av.sonuc ||= []; const t = p.querySelector('.s3-av-tanim'); t.textContent = ortulu(k); t.focus({ preventScroll: true });
+  let ilk = true;
+  p.querySelectorAll('.s3-av-sec button').forEach((b, i) => { b.querySelector('span').textContent = S[i].ad;
+    b.addEventListener('click', () => {
+      if (av.bekle) return; const soz = p.querySelector('.s3-av-soz');
+      if (S[i] !== k) { ilk = false; b.classList.add('yanlis'); b.disabled = true; audio.sfx('tik', { gain: .1 }); soz.textContent = `${S[i].ad}: ${S[i].kavram}`; return; }
+      b.classList.add('dogru'); av.sonuc[av.n] = ilk; if (ilk) av.dogru++; t.textContent = k.kavram; audio.sfx('selam', { gain: .16 });
+      soz.textContent = ''; const d = document.createElement('button'); d.type = 'button'; d.className = 'dugme altin'; d.textContent = av.n < av.sira.length - 1 ? 'Sıradaki tanım' : 'Sonucu gör';
+      av.bekle = true; d.addEventListener('click', () => { av.bekle = false; av.n++; audio.sfx('cevir'); if (av.n < av.sira.length) avSor(); else avBitir(); }); soz.append(d); d.focus({ preventScroll: true });
+    }); });
+}
+function avBitir() {
+  const p = kok.querySelector('.s3-av'), hepsi = av.dogru === av.sira.length; audio.sfx('ding', { gain: .2 });
+  p.innerHTML = `<div class="s3-av-son">${tezhipOn()}<p class="s3-av-tanim"></p><p class="s3-av-soz"></p><div class="s3-av-dugme"><button type="button" class="dugme altin" data-is="yine">Yeniden oyna</button><button type="button" class="dugme" data-is="don">Kartlara dön</button></div></div>`;
+  p.querySelector('.s3-av-tanim').textContent = `${av.sira.length} tanımın ${av.dogru} tanesini ilk seferde bildin.`;
+  p.querySelector('.s3-av-soz').textContent = hepsi ? 'Sandıktaki kavramlar artık senin.' : 'Kartları çevirip bir daha bak, sonra yeniden dene.';
+  p.querySelector('[data-is="yine"]').addEventListener('click', avBasla); p.querySelector('[data-is="don"]').addEventListener('click', avKapat);
+}
+
 function minyatureGit(id) {
   const hedef = document.getElementById('sahneler');
   window.dispatchEvent(new CustomEvent('ni:minyatur', { detail: { id } }));
@@ -118,6 +163,7 @@ function minyatureGit(id) {
 function kartiAc(no) {
   const d = document.getElementById('kart-' + no);
   if (!d) return;
+  if (avAcik()) avKapat();
   if (d.hidden) suz('');
   d.classList.remove('dagit'); d.classList.add('dagildi');
   d.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center', inline: 'center' });

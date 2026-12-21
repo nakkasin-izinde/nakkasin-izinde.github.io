@@ -13,6 +13,14 @@ const SAHNE = {
   mehter: { cam: [{ x: .5, y: .5, z: 1.04 }, { x: .32, y: .7, z: 1.42 }, { x: .42, y: .2, z: 1.35 }, { x: .78, y: .68, z: 1.35 }] },
   merdiven: { cam: [{ x: .5, y: .5, z: 1.04 }, { x: .24, y: .72, z: 1.45 }, { x: .66, y: .2, z: 1.32 }, { x: .62, y: .72, z: 1.3 }] },
 };
+// hikâyenin her cümlesi resimde bir yere bakar (yerler data/sahneler.json'daki işaretlerden)
+const BAK = {
+  merdiven: [[.71, .15, 1.45], [.33, .5, 1.5], [.14, .72, 1.75], [.43, .6, 1.7], [.5, .5, 1.04]],
+  fil: [[.46, .08, 1.5], [.63, .79, 1.7], [.2, .37, 1.7], [.69, .5, 1.8], [.5, .5, 1.04]],
+  kale: [[.5, .12, 1.35], [.2, .57, 1.7], [.78, .3, 1.5], [.36, .85, 1.7], [.3, .31, 1.7]],
+};
+const DOKUN = { merdiven: 'Resme dokun, altın saç', fil: 'Göğe dokun, fişek at', kale: 'Göğe dokun, fişek at' };
+let bakis = null, bakisSon = 0, kam = null;
 const SEG = 9; // kamera durakları arası saniye
 
 let kok, veri, liste = [], secili = 0, gorunur = false, raf = 0, img = null, cnv, g, video, sesAnahtar, hikayeEl, adEl, kunyeEl, etiketEl, anlatimEl, seritBtn = [];
@@ -35,6 +43,7 @@ export function mount(el, v) {
         <canvas aria-hidden="true"></canvas>
         <video playsinline loop muted preload="none" poster="assets/video/halic-poster.jpg" aria-label="Haliç minyatürünün hareketlendirilmiş videosu" hidden></video>
         <button type="button" class="s1-tam" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6V1.5H6M10 1.5h4.5V6M14.5 10v4.5H10M6 14.5H1.5V10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Tam ekran izle</span></button>
+        <p class="s1-dokun" aria-hidden="true"></p>
         <div class="s1-ilerleme" aria-hidden="true"><i></i></div>
       </div>
     </div>
@@ -77,6 +86,8 @@ export function mount(el, v) {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); sec((secili + (e.key === 'ArrowRight' ? 1 : -1) + liste.length) % liste.length, true); }
   });
   sesAnahtar.addEventListener('click', () => { audio.sfx('tik', { gain: 0.1 }); videoSesiAyarla(!videoSesi); });
+  cnv.addEventListener('pointerdown', dokun);
+  hikayeEl.addEventListener('click', e => { const p = e.target.closest('p[data-n]'); if (p && !e.target.closest('.lugat')) cumleyeBak(+p.dataset.n, 9000); });
   tamBtn = el.querySelector('.s1-tam'); ekranEl = el.querySelector('.s1-ekran');
   tamBtn.addEventListener('click', tamEkran);
   const ilerleme = el.querySelector('.s1-ilerleme i');
@@ -144,7 +155,8 @@ function sec(i, kullanici) {
   ekranEl.classList.toggle('vid', vid); tamBtn.hidden = !vid;
   if (!vid) { if (videoSesi) videoSesiAyarla(false); video.pause(); resimYukle(m.id); }
   else if (gorunur) video.play().catch(() => {});
-  parca = []; t0 = performance.now();
+  parca = []; t0 = performance.now(); bakis = null; kam = null;
+  const dk = ekranEl.querySelector('.s1-dokun'); dk.textContent = DOKUN[m.id] || ''; dk.hidden = vid; dk.classList.remove('sondu');
   if (kullanici && degisti) { audio.sfx('tik'); if (gorunur && !videoSesi) audio.music(muzik()); }
   if (gorunur || kullanici) hikayeYaz();
 }
@@ -154,11 +166,33 @@ async function hikayeYaz() {
   hikayeEl.querySelectorAll('p').forEach(p => inkCancel(p));
   hikayeEl.innerHTML = '';
   const cumleler = liste[secili].hikaye || [];
-  for (const c of cumleler) {
+  for (let n = 0; n < cumleler.length; n++) {
     if (jeton !== yaziJeton) return;
     const p = document.createElement('p'); hikayeEl.append(p);
-    await inkWrite(p, c, { speed: 30 });
+    if (BAK[liste[secili].id]) p.dataset.n = n;
+    cumleyeBak(n, 1e6);
+    await inkWrite(p, cumleler[n], { speed: 30 });
   }
+  if (jeton === yaziJeton) bakisSon = performance.now() + 5000;
+}
+
+// kamera cümlenin anlattığı ayrıntıya kayar
+function cumleyeBak(n, sure) {
+  const b = BAK[liste[secili].id]; if (!b || !b[n]) return;
+  bakis = { x: b[n][0], y: b[n][1], z: b[n][2] }; bakisSon = performance.now() + sure;
+  hikayeEl.querySelectorAll('p').forEach(p => p.classList.toggle('bakilan', +p.dataset.n === n));
+}
+// resme dokununca o noktaya altın saçılır ya da fişek atılır
+let donusum = null, sonDokun = 0;
+function dokun(e) {
+  if (!img || !donusum || reduced() || performance.now() - sonDokun < 140) return; sonDokun = performance.now();
+  const r = cnv.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width * cnv.width - donusum[1]) / donusum[0], y = ((e.clientY - r.top) / r.height * cnv.height - donusum[2]) / donusum[0];
+  const iw = img.naturalWidth, ih = img.naturalHeight, id = liste[secili].id;
+  ekranEl.querySelector('.s1-dokun').classList.add('sondu');
+  if (id === 'merdiven') {
+    for (let i = 0; i < 16; i++) parca.push({ t: 'para', x: x + R(-14, 14), y: y + R(-14, 14), vx: R(-150, 150), vy: R(-260, -40), g: 520, zemin: Math.min(ih * .95, y + ih * R(.06, .2)), life: 0, max: R(2.6, 4), d: R(0, 6), r: R(8, 13) });
+    audio.sfx('zil', { gain: 0.05 }); audio.sfx('selam', { gain: 0.08 });
+  } else roket(x + R(-.06, .06) * iw, Math.min(ih, y + ih * .4), x, y, ['255,215,130', '255,150,110', '255,240,200', '150,220,210'][Math.floor(R(0, 4))], true);
 }
 
 function resimYukle(id) {
@@ -208,7 +242,12 @@ function ciz(now) {
   const W = cnv.width, H = cnv.height, iw = img.naturalWidth, ih = img.naturalHeight;
   const az = reduced();
   const sn = (now - t0) / 1000, dt = Math.min(0.05, (now - sonT) / 1000 || 0.016); sonT = now;
-  const cam = az ? { x: .5, y: .5, z: 1 } : kamera(id, sn);
+  let cam = { x: .5, y: .5, z: 1 };
+  if (!az) { // durak durak gezer; cümle okunurken anlatılan yere yumuşakça kayar
+    if (bakis && now > bakisSon) { bakis = null; hikayeEl.querySelectorAll('.bakilan').forEach(p => p.classList.remove('bakilan')); }
+    const h = bakis || kamera(id, sn), k = 1 - Math.exp(-dt * (bakis ? 1.5 : .9)); if (!kam) kam = { ...h, z: 1.04 };
+    kam.x += (h.x - kam.x) * k; kam.y += (h.y - kam.y) * k; kam.z += (h.z - kam.z) * k; cam = kam;
+  }
   let s = Math.max(W / iw, H / ih) * cam.z;
   // mehter: davul vuruşuna göre hafif nabız (92 bpm, yarım ölçü)
   let nabiz = 0;
@@ -219,7 +258,7 @@ function ciz(now) {
   const fx = Math.min(1 - P - hx, Math.max(P + hx, cam.x)), fy = Math.min(1 - P - hy, Math.max(P + hy, cam.y));
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-  g.setTransform(s, 0, 0, s, W / 2 - fx * iw * s, H / 2 - fy * ih * s);
+  g.setTransform(s, 0, 0, s, W / 2 - fx * iw * s, H / 2 - fy * ih * s); donusum = [s, W / 2 - fx * iw * s, H / 2 - fy * ih * s];
   g.drawImage(img, 0, 0);
   if (az) return;
   efekt(id, sn, dt, iw, ih, s, nabiz);

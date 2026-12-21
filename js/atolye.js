@@ -102,13 +102,20 @@ const ipY = (r, x) => { const [x0, y0, x1, y1, sag] = IPLER[r], u = (x - x0) / (
 const ADIMLAR = [['plan', 'Ana plan'], ['fig', 'Figüranlar'], ['muzik', 'Müzik'], ['vakit', 'Vakit'], ['yorum', 'Minyatürü oku']];
 const SON = ADIMLAR.length - 1;
 
+// Nakkaşbaşının siparişi (oyun için yazıldı): dört sipariş, sitedeki dört minyatürün düzenine göre
+const SIPARIS = [
+  { id: 'halic', soz: 'Haliç’i isterim: gündüz vakti, ipte cambaz, suda kayık, bir de kadırga.', plan: 'deniz', vakit: 'gunduz', fig: ['cambaz', 'kayik', 'gemi'], son: 'Levnî de Haliç sayfasında cambazları kayıkların üstünden geçirir.' },
+  { id: 'fil', soz: 'Gece alayını isterim: meydanda fil, yanında fişek, tepede seyirci.', plan: 'kara', vakit: 'gece', fig: ['fil', 'fisek', 'halk'], son: 'Levnî de köşk taşıyan fili fişeklerin arasında yürütür.' },
+  { id: 'kale', soz: 'Gökyüzü geniş olsun: gece vakti kale, önünde ejderha, bir ateşçi, kalenin tepesinde leylek.', plan: 'hava', vakit: 'gece', fig: ['kale', 'ejderha', 'atesci', 'leylek'], son: 'Levnî de kalenin tepesine bir leylek kondurur.' },
+  { id: 'merdiven', soz: 'Sarayı isterim: gündüz vakti kubbeli köşk, önünde padişah ve vezir.', plan: 'kara', vakit: 'gunduz', fig: ['kosk', 'padisah', 'vezir'], son: 'Levnî de saçı töreninde köşkü sayfanın yarısına yayar.' },
+];
 // ---------------------------------------------------------------- durum
 let S = { plan: null, vakit: null, muzik: null, fig: [], adim: 0 };
 try { const k = JSON.parse(localStorage.getItem(KAYIT) || 'null'); if (k && typeof k === 'object') S = Object.assign(S, k); } catch (e) {}
 if (!Array.isArray(S.fig)) S.fig = [];
 S.fig = S.fig.filter(f => f && VAR[f.v] && FIG[f.t]);
 let kayitZaman = 0;
-function kaydet() { clearTimeout(kayitZaman); kayitZaman = setTimeout(() => { try { localStorage.setItem(KAYIT, JSON.stringify(S)); } catch (e) {} }, 250); }
+function kaydet() { siparisBak(); clearTimeout(kayitZaman); kayitZaman = setTimeout(() => { try { localStorage.setItem(KAYIT, JSON.stringify(S)); } catch (e) {} }, 250); }
 
 let kok, tuval, c, L, Lc, G, Gc, zeminOnbellek = null, zeminAnahtar = '';
 const RES = {}; let secili = null, aktif = false, raf = 0, sonKare = 0, yuklendi = false;
@@ -125,12 +132,13 @@ const el = (tag, attrs = {}, ...kids) => {
 function tohum(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 
 // ---------------------------------------------------------------- görseller
+let cizBekle = 0;
 function yukle() {
   const adlar = [...Object.keys(VAR), 'doku-su', 'doku-cimen', 'doku-tepe', 'doku-gece', 'kiyi'];
   let kalan = adlar.length;
   for (const n of adlar) {
     const im = new Image(); im.decoding = 'async';
-    im.onload = () => { RES[n] = im; if (VAR[n]) VAR[n].alfa = alfaHarita(im); if (--kalan === 0) { yuklendi = true; } zeminAnahtar = ''; ciz(); };
+    im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { RES[n] = im; if (VAR[n]) Object.defineProperty(VAR[n], 'alfa', { configurable: true, get() { const a = alfaHarita(im); Object.defineProperty(this, 'alfa', { value: a, configurable: true }); return a; } }); if (--kalan === 0) yuklendi = true; if (n.startsWith('doku') || n === 'kiyi' || !kalan) zeminAnahtar = ''; if (!cizBekle) cizBekle = requestAnimationFrame(() => { cizBekle = 0; ciz(); }); });
     im.onerror = () => { if (--kalan === 0) yuklendi = true; };
     im.src = asset(n);
   }
@@ -593,8 +601,25 @@ function mountHTML() {
   return el('div', { class: 'atolye' },
     el('header', { class: 'at-bas' },
       el('p', { class: 'at-giris', text: 'Levnî’nin nakkaşhanesinde bir masa senin.' })),
-    duraklar, el('div', { class: 'at-masa' }, sahne, panel));
+    duraklar, el('div', { class: 'at-siparis', 'aria-live': 'polite' }), el('div', { class: 'at-masa' }, sahne, panel));
 }
+// sipariş satırı: istenenler tek tek işaretlenir, hepsi olunca Levnî'nin sayfası açılır
+function siparisYaz() {
+  const k = $('.at-siparis'); if (!k) return; const sp = SIPARIS[S.sip];
+  k.textContent = ''; k.classList.toggle('acik', !!sp);
+  if (!sp) { k.append(el('button', { type: 'button', class: 'at-ufak at-sip-al', onclick: () => { S.sip = S.sipN = ((S.sipN ?? -1) + 1) % SIPARIS.length; S.sipOk = false; audio.sfx('zil', { gain: .06 }); siparisYaz(); kaydet(); } }, 'Nakkaşbaşından sipariş al'), el('span', { class: 'at-sip-not', text: 'ya da gönlünce çiz' })); return; }
+  const sart = [[PLAN[sp.plan].ad, S.plan === sp.plan], [VAKIT[sp.vakit].ad, S.vakit === sp.vakit], ...sp.fig.map(t => [FIG[t].ad, S.fig.some(f => f.t === t)])];
+  const bitti = sart.every(x => x[1]);
+  k.append(el('p', { class: 'at-sip-soz', text: bitti ? 'Sipariş tamam, eline sağlık! ' + sp.son : '“' + sp.soz + '”' }));
+  const alt = el('div', { class: 'at-sip-alt' }); k.append(alt);
+  if (!bitti) alt.append(el('ul', { class: 'at-sip-liste' }, ...sart.map(([a, ok]) => el('li', { class: ok ? 'ok' : '' }, a))));
+  else alt.append(el('button', { type: 'button', class: 'at-ufak', onclick: () => { dispatchEvent(new CustomEvent('ni:minyatur', { detail: { id: sp.id } })); location.hash = '#sahneler'; } }, 'Levnî’nin sayfasını gör'));
+  alt.append(el('button', { type: 'button', class: 'at-ufak at-sip-birak', onclick: () => { S.sip = null; siparisYaz(); kaydet(); } }, bitti ? 'Yeni sipariş' : 'Bırak'));
+  k.classList.toggle('bitti', bitti);
+  if (bitti && !S.sipOk) { S.sipOk = true; audio.sfx('ding', { gain: .22 }); }
+}
+let sipT = 0;
+function siparisBak() { clearTimeout(sipT); sipT = setTimeout(siparisYaz, 60); }
 
 function figurDugmesi(t) {
   const F = FIG[t];
@@ -721,7 +746,7 @@ export function mount(hedef) {
     if (!document.querySelector('link[data-atolye]')) {
       const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('../css/atolye.css', import.meta.url).href; l.dataset.atolye = '1'; document.head.append(l);
     }
-    kok = mountHTML(); hedef.append(kok);
+    kok = mountHTML(); hedef.append(kok); siparisYaz();
     tuval = $('.at-tuval'); c = tuval.getContext('2d');
     L = document.createElement('canvas'); L.width = W; L.height = H; Lc = L.getContext('2d');
     G = document.createElement('canvas'); G.width = W; G.height = H; Gc = G.getContext('2d');

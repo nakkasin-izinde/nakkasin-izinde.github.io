@@ -49,13 +49,25 @@ function birlestir(list) {
 
 // ---------------------------------------------------------------- malzeme
 // desen: 1 çintemani benekli kumaş, 2 altın ızgara (fişek iskelesi), 3 akkor uç, 4 ejder pulu, 5 çimenli tepe, 6 alkışlayan el
-const VS = `attribute vec3 aRenk; attribute float aDesen, aFaz; uniform float uZaman, uCosku;
-varying vec3 vR, vW, vN, vO; varying float vD, vDs;
-void main(){ vR=aRenk; vDs=aDesen; vO=position; vec3 p=position;
+// rüzgâr: aDesen.z ne kadar sallanacağını söyler (0 = hiç); 15 numaralı desen dalgalanan bez
+const RUZGAR = `vec3 ruzgar(vec3 p, vec4 ds, vec2 yer){
+  float s=ds.z; if(s<0.004) return p; float t=uZaman, f=dot(yer,vec2(0.13,0.17));
+  if(abs(ds.x-15.)<0.5){ p.x+=sin(p.z*2.7-t*4.6+f)*0.26*s+sin(p.z*5.1-t*7.3+f)*0.05*s; p.y+=sin(p.z*1.8-t*3.1+f)*0.07*s; return p; }
+  float e=sin(t*0.55+f*0.6)*0.5+0.7;
+  p.x+=s*e*(sin(t*1.25+f)+0.4*sin(t*3.1+f*2.3+p.y*1.7+p.z*2.))*0.15; p.z+=s*e*(cos(t*1.05+f*1.3)+0.4*sin(t*2.7+p.x*2.3))*0.1; return p; }`;
+const VS = `attribute vec3 aRenk; attribute vec4 aDesen; attribute float aFaz; uniform float uZaman, uCosku;
+varying vec3 vR, vW, vN, vO; varying float vD, vDs, vOc, vSal;
+${RUZGAR}
+void main(){ vR=aRenk; vDs=aDesen.x; vOc=aDesen.y; vSal=aDesen.z; vO=position; vec3 p=position;
+#ifdef USE_INSTANCING
+  p=ruzgar(p,aDesen,instanceMatrix[3].xz);
+#else
+  p=ruzgar(p,aDesen,modelMatrix[3].xz);
+#endif
 #ifdef KALABALIK
   float zp=abs(sin(uZaman*7.5+aFaz*6.2831));
   p.y+=uCosku*zp*0.16+sin(uZaman*1.2+aFaz*6.2831)*0.012;
-  if(aDesen>5.5) p.y+=uCosku*(0.42+zp*0.1);
+  if(aDesen.x>5.5) p.y+=uCosku*(0.42+zp*0.1);
 #endif
 #ifdef USE_INSTANCING
   vec4 w=modelMatrix*instanceMatrix*vec4(p,1.); vN=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);
@@ -66,11 +78,11 @@ void main(){ vR=aRenk; vDs=aDesen; vO=position; vec3 p=position;
   vec4 w=modelMatrix*vec4(p,1.); vN=normalize(mat3(modelMatrix)*normal);
 #endif
   vW=w.xyz; vec4 mv=viewMatrix*w; vD=length(mv.xyz); gl_Position=projectionMatrix*mv; }`;
-const FS = GL => `uniform float uAmb, uZaman; varying vec3 vR, vW, vN, vO; varying float vD, vDs;
+const FS = GL => `uniform float uAmb, uZaman; varying vec3 vR, vW, vN, vO; varying float vD, vDs, vOc, vSal;
 ${GL}
 float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 void main(){
-  vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n;
+  vec3 n=normalize(vN); if(!gl_FrontFacing&&vSal<0.004) n=-n;
   vec3 c=vR;
   if(vDs>0.5&&vDs<1.5){
     vec2 q=vec2(atan(vO.z,vO.x)*1.75, vO.y*6.); q.x+=0.5*mod(floor(q.y),2.); vec2 f=fract(q)-0.5;
@@ -98,9 +110,11 @@ void main(){
     float yp=length(g*vec2(1.,2.3))-0.38;
     vec3 ac=c*vec3(1.2,1.22,1.)+0.03; c*=0.74;
     c=mix(c,ac,smoothstep(0.03,-0.02,yp)); c=mix(c,c*0.66,smoothstep(0.03,0.0,abs(g.y))*step(yp,-0.04)*0.55);
-  } else if(vDs>8.5&&vDs<9.5){ // taş sıraları
-    vec2 q=vec2(vO.x+vO.z,vO.y)*vec2(1.6,3.2); q.x+=0.5*mod(floor(q.y),2.); vec2 f=fract(q);
-    float g=min(min(f.x,1.-f.x)*0.5,min(f.y,1.-f.y)); c*=mix(0.74,1.,smoothstep(0.015,0.05,g))*(0.94+0.1*h2(floor(q)));
+  } else if(vDs>8.5&&vDs<9.5){ // taş sıraları: her taşın kendi tonu, ışık alan üst kenarı, uzakta silinen derz
+    vec2 q=vec2(vO.x+vO.z,vO.y)*vec2(1.5,3.0); q.x+=0.5*mod(floor(q.y),2.)+0.13*h2(vec2(floor(q.y),3.)); vec2 id=floor(q), f=fract(q);
+    float uz=1.-smoothstep(0.12,0.45,max(fwidth(q.x),fwidth(q.y))); float g=min(min(f.x,1.-f.x)*0.55,min(f.y,1.-f.y)); float r=h2(id);
+    c*=mix(1.,0.9+0.17*r,uz); c=mix(c,c*vec3(1.03,0.97,0.88),step(0.72,h2(id+7.))*0.8*uz);
+    c*=mix(1.,mix(0.7,1.,smoothstep(0.01,0.06,g)),uz); c*=1.+0.07*smoothstep(0.7,0.95,f.y)*uz;
   } else if(vDs>9.5&&vDs<10.5){ // kiremit / kurşun çatı şeritleri
     c*=0.86+0.16*step(0.5,fract(vO.y*5.+0.25*sin(atan(vO.z,vO.x)*8.)));
   } else if(vDs>10.5&&vDs<11.5){ // otağ duvarı: dikine şeritler, üstte zikzak kuşak, altta altın benekli bordür
@@ -115,34 +129,48 @@ void main(){
     c=mix(c,vec3(0.88,0.72,0.36),smoothstep(0.03,0.012,kb)*0.9);
     float r=length(vO.xz); c=mix(c,c*0.7,smoothstep(0.03,0.0,abs(fract(r*1.6)-0.5)-0.46)*0.6);
   } else if(vDs>12.5&&vDs<13.5){ // badem pencere / kapı: lâcivert ve kafes
-    vec2 q=fract(vO.xy*vec2(9.,9.))-0.5; c=mix(c,vec3(0.86,0.7,0.36),smoothstep(0.06,0.02,min(abs(q.x),abs(q.y)))*0.7);
+    vec2 qq=vec2(vO.x+vO.z,vO.y)*7.5; vec2 q=fract(qq)-0.5; float uz=1.-smoothstep(0.1,0.4,fwidth(qq.y));
+    c=mix(c,vec3(0.86,0.7,0.36),mix(0.16,smoothstep(0.1,0.04,min(abs(q.x),abs(q.y)))*0.75,uz));
+  } else if(vDs>15.5&&vDs<16.5){ // çini: hatayî çiçekler ve onları saran sivri şemseler
+    vec2 qq=vec2(vO.x+vO.z,vO.y)*1.9; float uz=1.-smoothstep(0.1,0.42,fwidth(qq.y));
+    vec2 q=qq; q.x+=0.5*mod(floor(q.y),2.); vec2 f=fract(q)-0.5; float r=length(f), an=atan(f.y,f.x);
+    float ta=r-0.2*(0.72+0.28*abs(cos(an*4.))); vec3 k=c;
+    float sem=abs(abs(f.x)+abs(f.y)*0.9-0.44+0.03*cos(an*4.)); k=mix(k,vec3(0.93,0.9,0.82),smoothstep(0.03,0.012,sem)*0.85);
+    k=mix(k,vec3(0.95,0.92,0.85),smoothstep(0.015,-0.01,ta)); k=mix(k,vec3(0.72,0.2,0.15),smoothstep(0.015,-0.01,ta+0.055)); k=mix(k,vec3(0.88,0.7,0.32),smoothstep(0.05,0.035,r));
+    vec2 kf=abs(f)-0.5; k=mix(k,vec3(0.45,0.78,0.7),smoothstep(0.13,0.1,length(kf))); c=mix(mix(c,vec3(0.75,0.76,0.7),0.25),k,uz);
+  } else if(vDs>16.5&&vDs<17.5){ // akan, parlayan su
+    float dl=sin(vO.y*9.+uZaman*9.+vO.x*7.)*0.5+0.5; float hk=sin(length(vO.xz)*11.-uZaman*4.)*0.5+0.5;
+    c*=0.92+0.12*dl; c=mix(c,vec3(0.97,1.,0.98),smoothstep(0.86,1.,mix(hk,dl,step(0.5,abs(n.y)<0.8?1.:0.)))*0.6);
   }
-  // boyalı ışık: üç ton, kenarları yumuşatılmış; üstten sıcak, alttan serin; gündüz kenarda ince bir âhar ışığı
-  float l=dot(n,normalize(vec3(-0.3,0.82,0.48)));
-  float b=mix(0.72,0.85,smoothstep(-0.36,-0.24,l)); b=mix(b,1.,smoothstep(0.15,0.29,l));
-  vec3 hem=mix(vec3(0.9,0.92,1.),vec3(1.04,1.02,0.96),n.y*0.5+0.5); hem=mix(hem,vec3(1.),uGece);
-  vec3 V=normalize(cameraPosition-vW); float rim=pow(1.-max(dot(n,V),0.),3.);
-  vec3 isk=havuz(vW);
-  float amb=mix(1.04,uAmb,uGece); c=c*(amb*b*hem+isk*1.15)+c*isk*rim*0.7;
-  c+=vec3(1.,0.93,0.74)*rim*0.1*(1.-uGece)*step(0.,l+0.3);
+  // boyalı ışık: sıcak güneş, serin gök, yerden seken ışık; ağaç ve yapıların gerçek gölgesi, modele işlenmiş köşe koyuluğu
+  float nl=dot(n,GUNES), oc=clamp(vOc,0.,1.), yap=step(0.004,vSal)*step(abs(vDs-15.),0.4)*0.; yap=vSal>0.004?1.:0.;
+  float g=smoothstep(-0.02,0.3,nl)*0.72+smoothstep(0.45,0.62,nl)*0.28; g=mix(g,max(g,0.62*smoothstep(-0.75,0.4,nl)),yap);
+  g*=max(golgeIsik(vW,n),yap*0.38); g*=1.-0.35*oc;
+  vec3 gok=mix(vec3(0.69,0.67,0.66),vec3(0.72,0.77,0.89),n.y*0.5+0.5);
+  vec3 gun=gok+vec3(0.43,0.36,0.22)*g; vec3 gec=vec3(0.66,0.74,0.95)*uAmb*(0.86+0.26*g);
+  vec3 V=normalize(cameraPosition-vW); float rim=pow(1.-max(dot(n,V),0.),3.); vec3 isk=havuz(vW);
+  c*=mix(vec3(1.),vec3(0.36,0.3,0.36),oc*0.9);
+  c=c*(mix(gun,gec,uGece)+isk*1.15)+c*isk*rim*0.7;
+  c+=vec3(1.,0.9,0.66)*rim*0.12*(1.-uGece)*g;
   gl_FragColor=vec4(sis(c,vD),1.);
 }`;
-const VS_CIZGI = `uniform float uKalin; varying float vD;
-void main(){
+const VS_CIZGI = `attribute vec3 aRenk; attribute vec4 aDesen; uniform float uKalin, uZaman; varying float vD; varying vec3 vR;
+${RUZGAR}
+void main(){ vR=aRenk; vec3 p=position;
 #ifdef USE_INSTANCING
-  mat4 mm=modelViewMatrix*instanceMatrix;
+  mat4 mm=modelViewMatrix*instanceMatrix; p=ruzgar(p,aDesen,instanceMatrix[3].xz);
 #else
-  mat4 mm=modelViewMatrix;
+  mat4 mm=modelViewMatrix; p=ruzgar(p,aDesen,modelMatrix[3].xz);
 #endif
-  vec4 m0=mm*vec4(position,1.); float k=uKalin*clamp(-m0.z/10.,1.,3.2);
-  vec4 mv=mm*vec4(position+normal*k,1.); vD=length(mv.xyz); gl_Position=projectionMatrix*mv; }`;
-const FS_CIZGI = GL => `varying float vD; ${GL} void main(){ gl_FragColor=vec4(sis(vec3(0.11,0.075,0.055),vD),1.); }`;
+  vec4 m0=mm*vec4(p,1.); float k=uKalin*clamp(-m0.z/10.,1.,3.2);
+  vec4 mv=mm*vec4(p+normal*k,1.); vD=length(mv.xyz); gl_Position=projectionMatrix*mv; }`;
+const FS_CIZGI = GL => `varying float vD; varying vec3 vR; ${GL} void main(){ gl_FragColor=vec4(sis(mix(vec3(0.13,0.085,0.06),vR*0.3,0.55)*mix(1.,0.6,uGece),vD),1.); }`;
 
 let MAT, CIZ, CIZ_INCE;
 function malzemeler() {
   MAT = new T.ShaderMaterial({ uniforms: { ...C.ortak, uAmb: { value: 0.8 } }, vertexShader: VS, fragmentShader: FS(C.GL), side: T.DoubleSide });
-  CIZ = new T.ShaderMaterial({ uniforms: { ...C.ortak, uKalin: { value: 0.022 } }, vertexShader: VS_CIZGI, fragmentShader: FS_CIZGI(C.GL), side: T.BackSide });
-  CIZ_INCE = new T.ShaderMaterial({ uniforms: { ...C.ortak, uKalin: { value: 0.012 } }, vertexShader: VS_CIZGI, fragmentShader: FS_CIZGI(C.GL), side: T.BackSide });
+  CIZ = new T.ShaderMaterial({ uniforms: { ...C.ortak, uKalin: { value: 0.016 } }, vertexShader: VS_CIZGI, fragmentShader: FS_CIZGI(C.GL), side: T.BackSide });
+  CIZ_INCE = new T.ShaderMaterial({ uniforms: { ...C.ortak, uKalin: { value: 0.01 } }, vertexShader: VS_CIZGI, fragmentShader: FS_CIZGI(C.GL), side: T.BackSide });
 }
 function parca(geo, cizgi = 1) {
   const m = new T.Mesh(geo, MAT);
@@ -905,7 +933,61 @@ export async function figurlerKur(ctx) {
     if (cizgi) { const o = new T.InstancedMesh(g, cizgi === 2 ? CIZ_INCE : CIZ, n); o.instanceMatrix = m.instanceMatrix; o.boundingSphere = m.boundingSphere; o.renderOrder = -0.5; grp.add(o); }
     return grp;
   }
-  const yapi = { P, mt, Kur, Sil, Tor, Kut, Tor2, birlestir, parca: (L, c = 1) => parca(birlestir(L), c), coklu };
+  // ---- Blender modelleri: 'ad' ya da 'ad@renk' (renk, modelin boyanabilir yerlerine sürülür)
+  const geoOn = new Map();
+  function modelGeo(adR) {
+    let k = geoOn.get(adR); if (k) return k;
+    const [ad, rk] = adR.split('@'), v = C.modeller[ad]; if (!v) throw new Error('model yok: ' + ad);
+    if (rk) {
+      const t = modelGeo(ad), c = renk(parseInt(rk, 16)), r = v.renk.slice();
+      for (let i = 0; i < v.n; i++) if (v.des[i * 4 + 3]) for (let j = 0; j < 3; j++) r[i * 4 + j] = Math.round(v.renk[i * 4 + j] * c[j]);
+      const ar = new T.BufferAttribute(r, 4, true); k = { g: t.g.clone(), c: t.c.clone() };
+      for (const x of [k.g, k.c]) { for (const a in t.g.attributes) if (a !== 'normal') x.setAttribute(a, t.g.attributes[a]); x.setIndex(t.g.index); x.setAttribute('aRenk', ar); }
+      k.g.setAttribute('normal', t.g.attributes.normal); k.c.setAttribute('normal', t.c.attributes.normal);
+    } else {
+      const d = new Float32Array(v.n * 4); for (let i = 0; i < v.n; i++) { d[i * 4] = v.des[i * 4]; d[i * 4 + 1] = v.des[i * 4 + 1] / 255; d[i * 4 + 2] = v.des[i * 4 + 2] / 255; d[i * 4 + 3] = 1; }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(v.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(v.nor, 4, true));
+      g.setAttribute('aRenk', new T.BufferAttribute(v.renk, 4, true)); g.setAttribute('aDesen', new T.BufferAttribute(d, 4)); g.setIndex(new T.BufferAttribute(v.idx, 1)); g.computeBoundingSphere();
+      const c = new T.BufferGeometry(); for (const a of ['position', 'aRenk', 'aDesen']) c.setAttribute(a, g.attributes[a]); c.setAttribute('normal', new T.BufferAttribute(v.yum, 4, true)); c.setIndex(g.index); c.boundingSphere = g.boundingSphere;
+      k = { g, c };
+    }
+    geoOn.set(adR, k); return k;
+  }
+  // tek model (gemi, kale...)
+  function model(ad, cizgi = 1) { const k = modelGeo(ad), m = new T.Mesh(k.g, MAT); if (cizgi) { const c = new T.Mesh(k.c, cizgi === 2 ? CIZ_INCE : CIZ); c.renderOrder = -0.5; m.add(c); } return m; }
+  // aynı modelden çok sayıda
+  function modelCok(ad, M, renkler, cizgi = 1) {
+    const k = modelGeo(ad), grp = new T.Group(), m = new T.InstancedMesh(k.g, MAT, M.length); M.forEach((x, i) => m.setMatrixAt(i, x));
+    if (renkler) { const c = new T.Color(); renkler.forEach((r, i) => m.setColorAt(i, c.setRGB(r[0], r[1], r[2]))); }
+    m.computeBoundingSphere(); grp.add(m);
+    if (cizgi) { const o = new T.InstancedMesh(k.c, cizgi === 2 ? CIZ_INCE : CIZ, M.length); o.instanceMatrix = m.instanceMatrix; o.boundingSphere = m.boundingSphere; o.renderOrder = -0.5; grp.add(o); }
+    return grp;
+  }
+  // doğa: yakındakiler ayrıntılı, uzaktakiler sade çizilir ya da hiç çizilmez; liste oyuncu yürüdükçe yenilenir
+  const serpmeler = [];
+  function serpme(ad, uzakAd, M, renkler, r1, r2 = 1e9) {
+    const n = M.length, grp = new T.Group(), yap = a => { const m = new T.InstancedMesh(modelGeo(a).g, MAT, n); m.setColorAt(0, new T.Color(1, 1, 1)); m.instanceMatrix.setUsage(T.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; grp.add(m); return m; };
+    const mat = new Float32Array(n * 16), ren = new Float32Array(n * 3).fill(1); M.forEach((x, i) => { mat.set(x.elements, i * 16); if (renkler) ren.set(renkler[i], i * 3); });
+    const s = { grp, mat, ren, n, r1, r2, y: yap(ad), u: uzakAd ? yap(uzakAd) : null, x: 1e9, z: 1e9 }; serpmeler.push(s); return grp;
+  }
+  function serpmeDoldur(s, x, z, olc, hepsi) {
+    const a = (s.r1 * olc) ** 2, b = (s.r2 * olc) ** 2; let i1 = 0, i2 = 0; const ym = s.y.instanceMatrix.array, yr = s.y.instanceColor.array, um = s.u && s.u.instanceMatrix.array, ur = s.u && s.u.instanceColor.array;
+    for (let i = 0; i < s.n; i++) {
+      const o = i * 16, dx = s.mat[o + 12] - x, dz = s.mat[o + 14] - z, d = dx * dx + dz * dz;
+      if (hepsi || d < a) { for (let j = 0; j < 16; j++) ym[i1 * 16 + j] = s.mat[o + j]; for (let j = 0; j < 3; j++) yr[i1 * 3 + j] = s.ren[i * 3 + j]; i1++; }
+      else if (s.u && d < b) { for (let j = 0; j < 16; j++) um[i2 * 16 + j] = s.mat[o + j]; for (let j = 0; j < 3; j++) ur[i2 * 3 + j] = s.ren[i * 3 + j]; i2++; }
+    }
+    for (const [m, c] of [[s.y, i1], [s.u, i2]]) if (m) { m.count = c; m.visible = c > 0; if (c) { for (const at of [m.instanceMatrix, m.instanceColor]) { at.clearUpdateRanges(); at.addUpdateRange(0, c * at.itemSize); at.needsUpdate = true; } } }
+    s.x = x; s.z = z;
+  }
+  const gorunurMu = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+  let sonOlc = 0;
+  // kare başına en çok birkaç liste yenilenir; hepsi: gölge haritası çizilirken tamamı
+  function serpmeGuncelle(x, z, olc = 1, hepsi = false) {
+    if (olc !== sonOlc) { sonOlc = olc; serpmeler.forEach(s => { s.x = 1e9; }); }
+    for (const s of serpmeler) { if (!hepsi && Math.hypot(s.x - x, s.z - z) < 3) continue; if (!gorunurMu(s.grp)) { s.x = 1e9; continue; } serpmeDoldur(s, x, z, olc, hepsi); if (hepsi) s.x = 1e9; }
+  }
+  const yapi = { MAT, model, modelCok, serpme, serpmeGuncelle, P, mt, Kur, Sil, Tor, Kut, Tor2, birlestir, parca: (L, c = 1) => parca(birlestir(L), c), coklu };
 
   return { liste: tiklanan, tumu, donustur, guncelle, sec, tikla, suSik, taskinlar, taskinGonder, taskinSifirla, leylek, leylekGoster, leylekUc, leylekSifirla, ipDur, filDur, filYuru, get ipDuruyor() { return ipDurur; }, ateseVer, yapi, ates2, tulumba, mehter: meh, cuval: cv, ates, get donusum() { return donusum; } };
 }

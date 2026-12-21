@@ -153,6 +153,8 @@
 .gezinti.gz-kok .gz-gorev .gz-g-durum{font-family:var(--f-govde,system-ui,sans-serif);font-size:15px;font-weight:700;color:var(--lacivert,#13233f);margin:0}
 .gezinti.gz-kok .gz-gorev .gz-g-durum:empty{display:none}
 .gezinti.gz-kok .gz-gorev[data-kip=bitti] .gz-g-durum{color:var(--al,#c43d2a)}
+.gezinti.gz-kok .gz-gorev .gz-g-ipucu-yazi{font-family:var(--f-govde,system-ui,sans-serif);font-size:15px;line-height:1.35;margin:8px 0 0;padding:7px 10px;border-left:3px solid var(--varak,#c39a52);background:rgba(195,154,82,.16);color:#2c2110}
+.gezinti.gz-kok .gz-gorev .gz-g-ipucu-yazi[hidden],.gezinti.gz-kok .gz-g-ipucu[hidden]{display:none}
 .gezinti.gz-kok .gz-g-dugmeler{display:flex;gap:8px;margin-top:10px}
 .gezinti.gz-kok .gz-g-dugmeler[hidden]{display:none}
 .gezinti.gz-kok .gz-gorev button,.gezinti.gz-kok .gz-liste button{min-height:44px;padding:8px 16px;border:1px solid var(--lacivert,#13233f);background:transparent;color:var(--lacivert,#13233f);font-weight:700;font-size:15px;font-family:var(--f-govde,system-ui,sans-serif)}
@@ -279,6 +281,9 @@ html.gz-kilit,html.gz-kilit body{touch-action:none;overscroll-behavior:none}
   .gezinti.gz-kok.dokunmatik .gz-boss{bottom:14px}
   .gezinti.gz-kok .gz-sahne::after{inset:5px}
 }
+/* küçük ekranda ipucu açıkken görev metni yerini ona bırakır; düğmeler kartın içinde kalır */
+@media (max-width:860px),(max-aspect-ratio:1/1),(max-height:520px){ .gezinti.gz-kok .gz-gorev:has(.gz-g-ipucu-yazi:not([hidden])) .gz-g-metin{display:none} }
+@media (max-height:520px){ .gezinti.gz-kok .gz-gorev .gz-g-ipucu-yazi{font-size:13.5px;margin-top:4px;padding:5px 8px} .gezinti.gz-kok .gz-g-dugmeler{margin-top:6px} }
 /* bölüm afişi açıkken görev kartı geri çekilir, üst üste binmesin */
 .gezinti.gz-kok:has(.gz-bolum.acik) .gz-gorev.acik{opacity:0;pointer-events:none}
 /* çok kısa yatay ekran (uygulama içinde, ör. 825×262): arayüz küçülür, dünya görünsün */

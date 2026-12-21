@@ -1,0 +1,157 @@
+/* Nakkaşın İzinde (Forty) — hikâye: her kapının kendi atmosferi, eşik sahnesi, eve dönüş */
+
+/* bölüm başındaki hikâye satırları */
+.hikaye-ust{margin:0 0 8px;font:600 12px/1.2 var(--f-govde,system-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--atm-vurgu,#c9a24a)}
+.hikaye-satir{margin:12px 0 0;max-width:60ch;font:italic 400 clamp(16px,1.6vw,19px)/1.5 var(--f-beyit,serif);color:var(--atm-satir,inherit);opacity:.92;
+  border-left:2px solid var(--atm-vurgu,#c9a24a);padding-left:12px}
+.kapilar .hikaye-satir{margin-left:auto;margin-right:auto}
+
+/* atmosfer katmanı: ortası açık, kenarları kapının renginde */
+.atmosfer{position:fixed;inset:0;z-index:40;pointer-events:none;transition:background 1.2s ease,opacity .8s ease}
+.atmosfer canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1} /* çerçeve çizgileri tuvalin altında kalır, ayrı katman açılmaz */
+html.gz-kilit .atmosfer,body.kapali .atmosfer{opacity:0}
+html[data-atmosfer="ev"] .atmosfer{background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(20,14,4,.28) 100%)}
+html[data-atmosfer="hareketli"] .atmosfer{background:radial-gradient(ellipse at 50% 40%,transparent 50%,rgba(4,46,52,.28) 100%),linear-gradient(0deg,rgba(40,140,140,.08),transparent 40%)}
+html[data-atmosfer="sahneler"] .atmosfer{background:radial-gradient(ellipse at 50% 35%,transparent 42%,rgba(46,20,4,.32) 100%);animation:atm-mum 5s ease-in-out infinite}
+html[data-atmosfer="kartlar"] .atmosfer{background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(6,10,34,.36) 100%)}
+html[data-atmosfer="atolye"] .atmosfer{background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(70,44,16,.3) 100%),linear-gradient(rgba(214,180,120,.06),rgba(214,180,120,.06))}
+html[data-atmosfer="gezinti"] .atmosfer{background:radial-gradient(ellipse at 50% 30%,transparent 45%,rgba(60,14,6,.3) 100%)}
+@keyframes atm-mum{0%,100%{opacity:1}40%{opacity:.86}55%{opacity:.97}70%{opacity:.9}}
+
+/* her kapının vurgu rengi */
+html[data-atmosfer="hareketli"]{--atm-vurgu:#5fc9bb}
+html[data-atmosfer="sahneler"]{--atm-vurgu:#e0a050}
+html[data-atmosfer="kartlar"]{--atm-vurgu:#e8cf86}
+html[data-atmosfer="atolye"]{--atm-vurgu:#b5452c}
+html[data-atmosfer="gezinti"]{--atm-vurgu:#ff9a4a}
+
+/* eşik: kapıdan ilk girişte kısa sahne */
+.esik{position:fixed;inset:0;z-index:8500;display:grid;place-items:center;padding:24px;cursor:pointer;
+  background:radial-gradient(ellipse at 50% 50%,rgba(var(--esik-renk,10,14,28),.86),rgba(4,6,12,.96));opacity:0;transition:opacity .6s ease}
+.esik.gor{opacity:1}.esik.git{opacity:0}
+.esik-ic{text-align:center;max-width:34rem;transform:translateY(12px) scale(.98);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.esik.gor .esik-ic{transform:none}
+.esik-no{margin:0;font:600 12px/1 var(--f-govde,system-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--esik-vurgu,#c9a24a)}
+.esik-yer{margin:14px 0 0;font:italic 500 clamp(32px,6vw,58px)/1.05 var(--f-baslik,serif);color:#f3e1bc}
+.esik-soz{margin:18px 0 0;font:400 clamp(16px,2vw,20px)/1.5 var(--f-beyit,serif);color:#e4d6b4;opacity:0;transition:opacity .9s ease .5s}
+.esik.gor .esik-soz{opacity:1}
+.esik-gorev{margin:14px auto 0;max-width:30rem;font:italic 400 clamp(14px,1.6vw,16px)/1.5 var(--f-beyit,serif);color:var(--esik-vurgu,#c9a24a);opacity:0;transition:opacity .9s ease 1.4s}
+.esik.gor .esik-gorev{opacity:.95}
+.esik.kisa .esik-gorev{display:none}
+.esik-gec{margin:28px 0 0;font:500 12px/1 var(--f-govde,system-ui);letter-spacing:.12em;color:rgba(232,207,134,.55)}
+.esik-hareketli{--esik-renk:6,52,58;--esik-vurgu:#5fc9bb}
+.esik-sahneler{--esik-renk:58,28,6;--esik-vurgu:#e0a050}
+.esik-kartlar{--esik-renk:8,12,44;--esik-vurgu:#e8cf86}
+.esik-atolye{--esik-renk:72,48,20;--esik-vurgu:#d27a52}
+.esik-gezinti{--esik-renk:66,16,6;--esik-vurgu:#ff9a4a}
+
+/* anahtar perdesi: üst satır ve eve dönüş */
+.ap-kutu .ap-ust{margin:0 0 6px;font:600 12px/1.2 var(--f-govde,system-ui);letter-spacing:.2em;text-transform:uppercase;color:#8a5a20}
+.anahtar-perde.ap-son.acik{background:rgba(255,248,230,.9)}
+.anahtar-perde.ap-son .ap-isik{filter:brightness(1.4) saturate(.8)}
+.anahtar-perde.ap-son .ap-kutu{box-shadow:0 0 0 1px rgba(201,162,74,.6),0 0 80px rgba(255,236,180,.9)}
+
+/* 3D dünyadan kaçış: ışığa doğru beyazlaşan perde */
+.gezinti.gz-kok .gz-perde.kacis{background:radial-gradient(circle at 50% 55%,#fffaf0 0%,#ffe9b0 30%,rgba(255,200,110,.85) 60%,rgba(40,20,6,.6) 100%);transition:opacity 1.8s ease}
+.gezinti.gz-kok .gz-perde.kacis .gz-perde-soz{color:#4a2a0c}
+.gezinti.gz-kok .gz-perde.kacis.beyaz{background:#fff8e6}
+
+/* telefonda hafiflet: ağır gölge filtreleri yerine düz gölge */
+@media (pointer:coarse){
+  .kapi-listesi .kapi-cerceve{filter:none!important}
+  body.forty .kapi-listesi .kapi-cerceve{filter:brightness(.95)!important}
+  .kapi-listesi:has(.secildi)>li.karo:not(:has(.secildi)){filter:none!important}
+  html[data-atmosfer="sahneler"] .atmosfer{animation:none}
+  /* hareketli minyatürün üstündeki düğme: sürekli çizilen tuvalin üstünde bulanıklık pahalı */
+  .s1-tam{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(16,22,40,.88)!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .atmosfer canvas{display:none}
+  html[data-atmosfer] .atmosfer{animation:none}
+  .esik,.esik-ic,.esik-soz{transition-duration:.01s}
+}
+
+/* kapı karolarında hikâyedeki yeri */
+.kapi-listesi .kapi-hikaye{order:-2;display:block;margin:0 0 .35em;font:600 11px/1.2 var(--f-govde,system-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--varak-acik,#e8cf86);text-align:center}
+body.forty .kapi-listesi .kapi-hikaye{order:-1;display:block;margin:0 0 .5em;font:600 11px/1.2 var(--f-govde,system-ui);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.kapi-listesi .kapi-kart.anahtarli .kapi-hikaye::after{content:" · anahtar alındı";color:#e8cf86}
+
+/* eve dönüş: beş anahtar alınınca karanlık açılır */
+html.donus .atmosfer{background:radial-gradient(ellipse at 50% 30%,rgba(255,244,214,.08),transparent 60%)!important;animation:none}
+html.donus .anahtarlik-say{color:#e8cf86}
+
+/* eşikte kapı adının altına altın çizgi çekilir */
+.esik-yer::after{content:"";display:block;width:0;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--esik-vurgu,#c9a24a),transparent);transition:width 1.1s cubic-bezier(.2,.7,.2,1) .25s}
+.esik.gor .esik-yer::after{width:min(220px,60%)}
+
+/* üst çubuk da kapının rengini alır */
+html[data-atmosfer="hareketli"] .ust.dolu{background:#0b2a2e;box-shadow:0 1px 0 rgba(95,201,187,.45)}
+html[data-atmosfer="sahneler"] .ust.dolu{background:#2a1a0c;box-shadow:0 1px 0 rgba(224,160,80,.5)}
+html[data-atmosfer="kartlar"] .ust.dolu{background:#0b1230;box-shadow:0 1px 0 rgba(232,207,134,.45)}
+html[data-atmosfer="atolye"] .ust.dolu{background:#2b2014;box-shadow:0 1px 0 rgba(181,69,44,.55)}
+html[data-atmosfer="gezinti"] .ust.dolu{background:#2a0f0a;box-shadow:0 1px 0 rgba(255,154,74,.5)}
+.ust{transition:background .8s ease,box-shadow .8s ease}
+/* açık kâğıt zeminli sahnelerde vurgu koyulaşır, okunsun */
+html[data-atmosfer="sahneler"]{--atm-vurgu:#9a5418}
+
+/* tekrar ziyarette eşik kısa: yalnızca kapının adı */
+.esik.kisa .esik-soz,.esik.kisa .esik-gec{display:none}
+.esik.kisa{background:radial-gradient(ellipse at 50% 50%,rgba(var(--esik-renk,10,14,28),.78),rgba(4,6,12,.9))}
+
+/* kapı sayfaları tek ekran: başlık satırında yalnızca kapının yeri görünür, hikâye eşikte anlatılır */
+html.tek-ekran main>.bolum .bolum-bas p.hikaye-satir{display:none}
+html.tek-ekran main>.bolum .bolum-bas p.hikaye-ust{flex:none;order:-1;margin:0;padding:0;border:0;overflow:visible;white-space:nowrap;opacity:1;
+  font:600 11px/1.2 var(--f-govde,system-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--atm-vurgu,#c9a24a)}
+
+/* sayfanın içindesin: ekranın kenarında minyatür sayfasının cetvel çizgileri (eve dönünce kalkar) */
+.atmosfer::before,.atmosfer::after{content:"";position:absolute;pointer-events:none;transition:opacity 1.2s ease,border-color 1.2s ease}
+.atmosfer::before{inset:clamp(6px,1.1vw,14px);border:1px solid color-mix(in srgb,var(--atm-vurgu,#c9a24a) 50%,transparent)}
+.atmosfer::after{inset:calc(clamp(6px,1.1vw,14px) + 5px);border:1px solid color-mix(in srgb,var(--atm-vurgu,#c9a24a) 22%,transparent)}
+html.donus .atmosfer::before,html.donus .atmosfer::after{opacity:0}
+
+/* üst çubuktaki anahtarlık */
+.ust-anahtar{align-self:center;display:inline-flex;align-items:center;gap:6px;height:38px;margin-right:8px;padding:0 10px;
+  border:1px solid rgba(232,207,134,.45);color:#e8cf86;text-decoration:none;font:700 13px/1 var(--f-govde,system-ui);letter-spacing:.06em;transition:border-color .3s,background .3s}
+.ust-anahtar svg{width:30px;height:12px}
+.ust-anahtar:hover,.ust-anahtar:focus-visible{border-color:#e8cf86;background:rgba(232,207,134,.12)}
+html.donus .ust-anahtar{background:rgba(232,207,134,.18);border-color:#e8cf86}
+@media (max-width:360px){.ust-anahtar svg{display:none}}
+.ust-anahtar{flex:none}
+
+/* eve dönüş anı: ekranı kaplayan iki kâğıt yaprak kitap gibi açılır, arkasında masandaki kitap */
+.anahtar-perde.ap-son::before,.anahtar-perde.ap-son::after{content:"";position:fixed;top:0;bottom:0;width:50.5%;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,#efe2c0,#f8eed6 60%,#e6d3a6);box-shadow:inset 0 0 0 10px #f8eed6,inset 0 0 0 11px rgba(201,162,74,.8),inset 0 0 0 15px #f8eed6,inset 0 0 0 16px rgba(201,162,74,.45);
+  animation:yaprakAc 1.5s cubic-bezier(.6,0,.2,1) .35s both}
+.anahtar-perde.ap-son::before{left:0;transform-origin:0 50%}
+.anahtar-perde.ap-son::after{right:0;transform-origin:100% 50%;animation-name:yaprakAcSag}
+@keyframes yaprakAc{from{transform:perspective(1400px) rotateY(0)}to{transform:perspective(1400px) rotateY(88deg);opacity:0}}
+@keyframes yaprakAcSag{from{transform:perspective(1400px) rotateY(0)}to{transform:perspective(1400px) rotateY(-88deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.anahtar-perde.ap-son::before,.anahtar-perde.ap-son::after{display:none}}
+
+/* anahtar anı da kapının renginde: ışık halesi ve üst satır */
+.anahtar-perde.ap-hareketli .ap-isik{background:repeating-conic-gradient(from 0deg,rgba(150,226,214,.16) 0 4deg,transparent 4deg 15deg),radial-gradient(circle,rgba(150,226,214,.5),rgba(60,160,150,.12) 32%,transparent 62%)}
+.anahtar-perde.ap-sahneler .ap-isik{background:repeating-conic-gradient(from 0deg,rgba(255,196,120,.18) 0 4deg,transparent 4deg 15deg),radial-gradient(circle,rgba(255,196,120,.55),rgba(224,140,60,.12) 32%,transparent 62%)}
+.anahtar-perde.ap-kartlar .ap-isik{background:repeating-conic-gradient(from 0deg,rgba(200,210,255,.14) 0 4deg,transparent 4deg 15deg),radial-gradient(circle,rgba(240,214,142,.5),rgba(70,90,180,.16) 32%,transparent 62%)}
+.anahtar-perde.ap-atolye .ap-isik{background:repeating-conic-gradient(from 0deg,rgba(214,120,80,.16) 0 4deg,transparent 4deg 15deg),radial-gradient(circle,rgba(240,214,142,.5),rgba(181,69,44,.14) 32%,transparent 62%)}
+.anahtar-perde.ap-gezinti:not(.ap-son) .ap-isik{background:repeating-conic-gradient(from 0deg,rgba(255,170,80,.18) 0 4deg,transparent 4deg 15deg),radial-gradient(circle,rgba(255,200,120,.55),rgba(200,80,30,.14) 32%,transparent 62%)}
+.ap-hareketli .ap-kutu .ap-ust{color:#1f7a70}
+.ap-sahneler .ap-kutu .ap-ust{color:#9a5418}
+.ap-kartlar .ap-kutu .ap-ust{color:#2b3f86}
+.ap-atolye .ap-kutu .ap-ust{color:#9a3520}
+.ap-gezinti .ap-kutu .ap-ust{color:#a5481a}
+/* ana sayfanın kendi süslü çerçevesi var; ekran çerçevesi orada geri planda kalsın */
+html[data-atmosfer="ev"] .atmosfer::before,html[data-atmosfer="ev"] .atmosfer::after{opacity:.55}
+/* sabit katman kendi katmanında dursun: kaydırırken yeniden boyanmasın */
+.atmosfer{contain:strict}
+
+/* 3D'de sayfa geçişi: düz siyah yerine lacivert gece ve sayfayı çeviren altın bir çizgi */
+.gezinti.gz-kok .gz-perde:not(.kacis){background:radial-gradient(ellipse at 50% 50%,#1a2442,#07090f 72%)}
+.gezinti.gz-kok .gz-perde:not(.kacis)::before{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;opacity:0;
+  background:linear-gradient(180deg,transparent,#e8cf86 30%,#fff3c8 50%,#e8cf86 70%,transparent);box-shadow:0 0 24px 6px rgba(232,207,134,.35)}
+.gezinti.gz-kok .gz-perde.acik:not(.kacis)::before{animation:sayfaCevir 1.1s cubic-bezier(.6,0,.3,1) .1s both}
+@keyframes sayfaCevir{0%{left:100%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:0;opacity:0}}
+.gezinti.gz-kok .gz-perde-soz{position:relative}
+@media (prefers-reduced-motion:reduce){.gezinti.gz-kok .gz-perde.acik:not(.kacis)::before{animation:none}}
+
+/* telefonda uyarı şeridi ekrana sığsın, satır kırsın */
+body.forty .mod-uyari{white-space:normal;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center;line-height:1.35}

@@ -1,0 +1,37 @@
+/* Nakkaşın İzinde — tasarım dili (ortak). Tüm bölümler bu değişkenleri kullanır. */
+@import url(fonts.css);
+:root{
+  color-scheme:dark;
+  /* Renkler: Levnî paleti + ekibin kart tasarımı (lacivert zemin, âhar kâğıt, varak altın) */
+  --lacivert:#1c2c52;      /* ana zemin: gece lacivert (kart tasarımındaki zemin) */
+  --lacivert-2:#131f3c;    /* daha koyu gece */
+  --lacivert-3:#2a3f72;    /* yükseltilmiş yüzey */
+  --ahar:#f3e3c0;          /* âharlı kâğıt: kart ve okuma yüzeyi */
+  --ahar-2:#e8cf9f;        /* kâğıt gölgesi */
+  --varak:#c39a52;         /* varak altın: cetvel, tezhip, çerçeve */
+  --varak-acik:#e8cf86;
+  --al:#b5452c;            /* Levnî kırmızısı: tek keskin vurgu, az kullan */
+  --firuze:#3aa5a0;        /* Haliç suyu */
+  --cimen:#5f7a45;         /* minyatür tepe yeşili */
+  --murekkep:#1d1712;      /* kâğıt üstündeki yazı */
+  --yazi:#efe6d0;          /* koyu zemindeki yazı */
+  --yazi-2:#b9b09a;        /* ikincil yazı koyu zeminde */
+  /* Yazı tipleri */
+  --f-marka:'Cinzel Decorative',Georgia,serif;   /* yalnızca site adı (Nakkaşın İzinde) */
+  --f-baslik:'Cormorant Garamond',Georgia,serif; /* başlıklar, cümle düzeninde (büyük harf yok) */
+  --f-beyit:'Alegreya',Georgia,serif;            /* beyitler (italik), alıntılar, hikâye metni */
+  --f-govde:'Alegreya Sans',system-ui,sans-serif;/* gövde, arayüz */
+  /* Ölçek */
+  --t-dev:clamp(40px,6vw,76px);
+  --t-baslik:clamp(32px,4.2vw,52px);
+  --t-alt:clamp(22px,2.4vw,30px);
+  --t-govde:17px;
+  --t-kucuk:14px;
+  --kenar:clamp(16px,4vw,48px);
+  --icerik:1240px;
+  --cetvel:1px solid var(--varak);
+  --gecis:cubic-bezier(.2,.7,.1,1);
+}
+/* Cetvel: minyatür çerçevesi gibi çift altın çizgi (kartlar ve resimler için) */
+.cetvel{position:relative;border:2px solid var(--varak);outline:1px solid var(--varak);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

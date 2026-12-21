@@ -1,0 +1,207 @@
+/* Nakkaşın İzinde, Forty sürümü.
+   Yerleşim, HTML5 UP'ın "Forty" şablonundan uyarlandı (html5up.net, CC BY 3.0).
+   Forty'nin düzeni (sabit başlık, açılır menü, afiş, renkli karolar, spot bölümleri, alt bilgi)
+   sitenin kendi renkleri, yazı tipleri ve minyatürleriyle yeniden yazıldı. Şablonun JS'i kullanılmadı. */
+
+body.forty{
+  --f-gece:#242943;       /* Forty zemini */
+  --f-gece-2:#2a2f4a;     /* başlık */
+  --f-spot:#2e3450;
+  --f-spot-2:#333856;
+  --f-cizgi:rgba(212,212,255,.1);
+  --f-vurgu:#e8cf86;      /* Forty'nin buz mavisi yerine varak */
+  --ust-h:52px;
+  background:var(--f-gece);
+}
+
+/* ---------- düğmeler (koyu zeminlerde) ---------- */
+body.forty #giris .dugme,body.forty #kapilar .dugme,body.forty .menu .dugme{
+  height:3.4em;min-height:0;padding:0 1.9em;border:0;border-radius:0;background:transparent;color:#fff;
+  box-shadow:inset 0 0 0 2px #fff;font:700 13px/1 var(--f-govde);letter-spacing:.22em;text-transform:uppercase;
+  transition:box-shadow .2s,color .2s,background-color .2s}
+body.forty #giris .dugme:hover,body.forty #kapilar .dugme:hover{box-shadow:inset 0 0 0 2px var(--f-vurgu);color:var(--f-vurgu);background:transparent}
+body.forty #giris .dugme.altin,body.forty #kapilar .dugme.altin{background:var(--f-vurgu);color:var(--f-gece);box-shadow:none}
+body.forty #giris .dugme.altin:hover,body.forty #kapilar .dugme.altin:hover{background:#fff;color:var(--f-gece)}
+
+/* ---------- başlık çubuğu (Forty #header) ---------- */
+body.forty .ust{height:var(--ust-h);padding:0 0 0 max(18px,env(safe-area-inset-left));gap:0;background:transparent;
+  font:700 13px/1 var(--f-govde);letter-spacing:.22em;text-transform:uppercase}
+body.forty .ust.dolu{background:var(--f-gece-2);box-shadow:0 0 .4em rgba(0,0,0,.25)}
+body.forty .ust-ad{display:flex;align-items:center;gap:.5em;font:inherit;color:#fff;letter-spacing:inherit}
+body.forty .ust-ad strong{display:inline-block;padding:.35em .35em .35em .55em;background:var(--f-vurgu);color:var(--f-gece);font-weight:800}
+body.forty .ust-ad span{font-weight:600}
+body.forty .ust-sag{margin-left:auto;display:flex;align-items:stretch;height:100%}
+body.forty .ses-dugme{align-self:center;width:38px;height:38px;margin-right:6px;border-color:rgba(255,255,255,.35);color:#fff}
+body.forty .menu-ac{display:flex;align-items:center;gap:.9em;height:100%;padding:0 1.6em;border:0;background:transparent;color:#fff;
+  font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+body.forty .menu-ac::after{content:"";width:20px;height:14px;
+  background:linear-gradient(currentColor,currentColor) 0 0/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 0 50%/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat}
+body.forty .menu-ac:hover{color:var(--f-vurgu)}
+body.forty .menu-ac:focus-visible,body.forty .ust-ad:focus-visible{outline:2px solid var(--f-vurgu);outline-offset:-4px}
+@media (max-width:760px){body.forty .ust-ad{display:flex}}
+@media (max-width:480px){body.forty .ust-ad span{display:none}body.forty .menu-ac{padding:0 1.1em}}
+html.tek-ekran body.forty .menu-ac,html.tek-ekran body.forty .ust-ad{display:none}
+
+/* ---------- açılır menü (Forty #menu) ---------- */
+.menu{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:2.5em 2em;
+  background:rgba(36,41,67,.92);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+body.menu-acik .menu{opacity:1;visibility:visible;pointer-events:auto}
+body.menu-acik{overflow:hidden}
+.menu-ic{position:relative;width:min(20em,100%);text-align:center;color:#fff;transform:perspective(500px) rotateX(18deg);opacity:0;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s}
+body.menu-acik .menu-ic{transform:none;opacity:1}
+.menu-bas{margin:0 0 1.4em;font:700 13px/1 var(--f-govde);letter-spacing:.3em;text-transform:uppercase;color:var(--f-vurgu)}
+body.forty .menu .ust-nav{display:block;margin:0;padding:0;list-style:none;overflow:visible;-webkit-mask-image:none;mask-image:none}
+body.forty .menu .ust-nav li{border-top:1px solid var(--f-cizgi)}
+body.forty .menu .ust-nav li:first-child{border-top:0}
+body.forty .menu .ust-nav a{display:block;min-height:0;padding:1em 0;border:0;color:#fff;font:700 13px/1.3 var(--f-govde);letter-spacing:.22em;text-transform:uppercase;white-space:normal;transition:color .2s}
+body.forty .menu .ust-nav a:hover,body.forty .menu .ust-nav a:focus-visible{color:var(--f-vurgu);outline:none}
+body.forty .menu .ust-nav a[aria-current="page"]{color:var(--f-vurgu)}
+body.forty .menu .ust-nav a.kilitli{opacity:.45}
+.menu-kapat{position:fixed;top:12px;right:14px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#fff;cursor:pointer}
+.menu-kapat svg{width:26px;height:26px}
+.menu-kapat:hover{color:var(--f-vurgu)}
+@media (prefers-reduced-motion:reduce){.menu,.menu-ic{transition:none}}
+
+/* ---------- afiş (Forty #banner) ---------- */
+body.forty .giris{background:var(--f-gece);color:#fff}
+body.forty .giris-zemin{display:none}
+.giris-banner{position:absolute;inset:0;background-size:cover;background-position:50% 40%;transform:scale(1.04);animation:afis-gel 2.4s cubic-bezier(.2,.8,.2,1) backwards} /* bitince sabit resim: katman kalkar */
+.giris-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,41,67,.93) 0%,rgba(36,41,67,.85) 52%,rgba(36,41,67,.6) 100%)}
+@keyframes afis-gel{from{transform:scale(1.12);filter:blur(4px)}to{transform:scale(1.04);filter:none}}
+body.forty .giris .giris-ad{display:inline-block;color:#fff;text-shadow:none;font:600 clamp(44px,6.2vw,84px)/1.02 var(--f-baslik);letter-spacing:.01em}
+body.forty .giris .giris-ad::after{content:"";display:block;height:2px;margin:.3em 0 .1em;background:#fff;transform-origin:0 50%;animation:cubuk 1s cubic-bezier(.2,.8,.2,1) .5s both}
+@keyframes cubuk{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+body.forty .giris .giris-ayrac{display:none}
+body.forty .giris .giris-sunus{color:rgba(255,255,255,.88);font-size:clamp(17px,1.5vw,20px);line-height:1.55;margin:16px 0 30px}
+body.forty .giris .giris-sunus::before{content:"Sûrnâme-i Vehbî ve Levnî";display:block;margin-bottom:.9em;font:700 12.5px/1 var(--f-govde);letter-spacing:.3em;text-transform:uppercase;color:var(--f-vurgu)}
+body.forty .giris .giris-dugmeler{gap:14px}
+body.forty .giris .kapak-sahne{box-shadow:0 30px 60px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.18)}
+body.forty .giris .giris-asagi{color:#fff;border-color:rgba(255,255,255,.45);border-radius:0}
+@media (prefers-reduced-motion:reduce){.giris-banner,body.forty .giris .giris-ad::after{animation:none}}
+
+/* ---------- Sûr meydanı: başlık ve biçim seçici ---------- */
+body.forty .kapilar{background:var(--f-gece);padding-top:clamp(64px,7vw,100px);padding-bottom:0}
+body.forty .kapilar::before{display:none}
+body.forty #kapilar>.bolum-ic{max-width:none;padding:0}
+body.forty #kapilar .bolum-bas{max-width:none;margin:0;padding:0 clamp(22px,5vw,64px) clamp(34px,4vw,48px);text-align:left}
+.forty .major,body.forty #kapilar .bolum-bas{width:max-content;max-width:100%}
+body.forty #kapilar .bolum-bas{width:auto}
+body.forty #kapilar .bolum-bas h2{display:inline-block;margin:0;color:#fff;font-style:normal;font-weight:600}
+body.forty #kapilar .bolum-bas h2::after,.forty .major>:first-child::after{content:"";display:block;height:2px;margin:.32em 0 .45em;background:currentColor}
+body.forty #kapilar .bolum-bas>p{margin:0;color:rgba(255,255,255,.7);font:700 13px/1.5 var(--f-govde);letter-spacing:.22em;text-transform:uppercase}
+body.forty .mod-cubuk{justify-content:flex-start;margin-top:22px}
+body.forty .mod-secim{border:0;padding:0;background:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+body.forty .mod-secim button{min-height:44px;padding:0 1.5em;color:#fff;font:700 12.5px/1 var(--f-govde);letter-spacing:.2em;text-transform:uppercase}
+body.forty .mod-secim button[aria-pressed="true"]{background:var(--f-vurgu);color:var(--f-gece)}
+body.forty .mod-uyari{position:fixed;top:auto;left:50%;bottom:max(22px,env(safe-area-inset-bottom));z-index:250;transform:translate(-50%,8px);
+  padding:12px 20px;background:var(--f-gece-2);border:0;box-shadow:inset 0 0 0 2px var(--f-vurgu),0 14px 30px -10px rgba(0,0,0,.6);font-size:15.5px}
+body.forty .mod-uyari.gor{transform:translate(-50%,0)}
+
+/* ---------- karolar (Forty .tiles), her biri bir kapı ---------- */
+body.forty .kapi-listesi{display:flex;flex-wrap:wrap;gap:0;margin:0;padding:0;background:none;box-shadow:none}
+body.forty .kapi-listesi::before,body.forty .kapi-listesi::after{display:none}
+body.forty .kapi-listesi>li.karo{position:relative;flex:0 0 40%;width:40%;height:40vh;min-height:23em;max-height:40em;padding:0;
+  display:block;overflow:hidden;container-type:size;isolation:isolate;
+  transition:transform .5s ease,filter .5s ease,opacity .5s ease}
+body.forty .kapi-listesi>li.karo:nth-child(4n-1),body.forty .kapi-listesi>li.karo:nth-child(4n-2){flex-basis:60%;width:60%}
+.karo-resim{position:absolute;inset:0;z-index:0;background-size:cover;background-position:50% 50%;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),filter .6s}
+body.forty .kapi-listesi>li.karo::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;width:auto;height:auto;transform:none;filter:none;z-index:1;background:var(--renk,#3b5aa0);opacity:.78;transition:opacity .5s;pointer-events:none}
+body.forty .kapi-listesi>li.karo::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;width:auto;height:auto;transform:none;filter:none;z-index:1;background:linear-gradient(0deg,rgba(36,41,67,.6),rgba(36,41,67,.15) 55%,rgba(36,41,67,0));pointer-events:none}
+body.forty .kapi-listesi>li.karo:hover::before,body.forty .kapi-listesi>li.karo:focus-within::before{opacity:.4}
+.karo:hover .karo-resim,.karo:focus-within .karo-resim{transform:scale(1.06)}
+.karo-hareketli{--renk:#2f8f8a}
+.karo-sahneler{--renk:#33508f}
+.karo-kartlar{--renk:#a8412b}
+.karo-mazmun{--renk:#8f6c28}
+.karo-atolye{--renk:#7a5a9a}
+.karo-gezinti{--renk:#55703d}
+
+/* bağlantı bütün karoyu kaplar; yazı solda, kapı sağda eşikte durur */
+body.forty .kapi-listesi .kapi-kart{position:absolute;inset:0;z-index:2;width:auto;height:auto;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+  padding:3.4em calc(min(34cqw,52cqh) + 4.4em) 2.2em clamp(1.6em,4cqw,3.6em);text-align:left;color:#fff;text-decoration:none;background:none;box-shadow:none}
+body.forty .kapi-listesi .kapi-kart:focus-visible{outline:2px solid var(--f-vurgu);outline-offset:-8px}
+body.forty .kapi-listesi .kapi-cerceve{position:absolute;right:clamp(1.4em,4cqw,3.2em);bottom:14px;width:min(34cqw,52cqh);filter:brightness(.95) drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+body.forty .kapi-listesi .kapi-kart:hover .kapi-cerceve,body.forty .kapi-listesi .kapi-kart:focus-visible .kapi-cerceve{filter:brightness(1.06) drop-shadow(0 0 26px rgba(232,207,134,.55));transform:scale(1.03)}
+body.forty .kapi-listesi .kapi-baslik{order:0;margin:0;padding:0;border:0;outline:0;background:none;max-width:100%;white-space:normal;
+  color:#fff;font:600 clamp(24px,3.2cqw,34px)/1.1 var(--f-baslik);letter-spacing:.01em;text-wrap:balance}
+body.forty .kapi-listesi .kapi-baslik::after{content:"";display:block;width:100%;max-width:7em;height:2px;margin:.35em 0 .55em;background:#fff;transition:max-width .5s}
+body.forty .kapi-listesi .kapi-kart:hover .kapi-baslik::after{max-width:100%}
+body.forty .kapi-listesi .kapi-kart:hover .kapi-baslik{background:none}
+body.forty .kapi-listesi .kapi-not{margin:0;padding:0;flex:none;text-align:left;min-height:0;max-width:24em;color:rgba(255,255,255,.9);font-size:16px;line-height:1.45;opacity:1;transform:none}
+body.forty .kapi-listesi .kapi-gir{display:inline-block;align-self:flex-start;margin-top:1.1em;padding:0;background:none;color:#fff;font:700 12px/1 var(--f-govde);letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+body.forty .kapi-listesi .kapi-kart:hover .kapi-gir{color:var(--f-vurgu);opacity:1}
+body.forty .kapi-listesi .kapi-kart.kilitli .kapi-gir{opacity:.4}
+.karo:has(.kilitli) .karo-resim{filter:grayscale(.7) brightness(.8)}
+body.forty .kapi-listesi>li.karo:has(.kilitli)::before{opacity:.86}
+/* kapıya girerken öbür karolar geri çekilir (Forty'nin geçişi) */
+.kapi-listesi:has(.secildi)>li.karo:not(:has(.secildi)){transform:scale(.96);filter:blur(4px);opacity:.35}
+
+@media (max-width:1280px){body.forty .kapi-listesi>li.karo{height:34vh;min-height:21em}}
+@media (max-width:980px){
+  body.forty .kapi-listesi>li.karo,body.forty .kapi-listesi>li.karo:nth-child(4n-1),body.forty .kapi-listesi>li.karo:nth-child(4n-2){flex-basis:50%;width:50%;height:22em;min-height:0}
+}
+@media (max-width:640px){
+  body.forty .kapi-listesi>li.karo,body.forty .kapi-listesi>li.karo:nth-child(4n-1),body.forty .kapi-listesi>li.karo:nth-child(4n-2){flex-basis:100%;width:100%;height:17.5em}
+  body.forty .kapi-listesi .kapi-not{font-size:15px}
+  body.forty .kapi-listesi>li.karo::before{opacity:.62}
+}
+@media (hover:none){body.forty .kapi-listesi>li.karo::before{opacity:.6}}
+
+/* ---------- dört minyatür (Forty .spotlights) ---------- */
+.spotlar{margin-top:0}
+.spot-bas{padding:clamp(54px,7vw,90px) clamp(22px,5vw,64px) clamp(30px,4vw,44px);width:auto!important}
+.spot-bas h2{display:inline-block;margin:0;color:#fff;font-size:var(--t-baslik)}
+.spot-bas>p{margin:0;color:rgba(255,255,255,.7);font-size:17px}
+.spot{display:flex;align-items:stretch;background:var(--f-spot)}
+.spot:nth-of-type(even){flex-direction:row-reverse;background:var(--f-spot-2)}
+.spot-resim{flex:0 0 32%;min-height:20em;background-size:cover;background-position:50% 30%;position:relative}
+.spot-resim::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,rgba(36,41,67,.35));pointer-events:none}
+.spot:nth-of-type(even) .spot-resim::after{background:linear-gradient(270deg,transparent 70%,rgba(36,41,67,.35))}
+.spot-ic{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2.6em clamp(1.6em,5vw,4em)}
+.spot-ic .major{margin-bottom:.6em}
+.spot-ic h3{display:inline-block;margin:0;color:#fff;font:600 clamp(25px,2.6vw,34px)/1.1 var(--f-baslik)}
+.spot-ic .major>p{margin:0;color:var(--f-vurgu);font:700 12.5px/1 var(--f-govde);letter-spacing:.26em;text-transform:uppercase}
+.spot-ic>p{max-width:38em;margin:0 0 1.6em;color:rgba(255,255,255,.82);font-size:17px;line-height:1.6}
+@media (max-width:980px){
+  .spot,.spot:nth-of-type(even){flex-direction:column}
+  .spot-resim{flex:none;min-height:0;height:15em}
+  .spot-resim::after{display:none}
+}
+body.forty .kapi-hakkimizda{margin:0;padding:2.2em clamp(22px,5vw,64px);background:var(--f-gece);text-align:left}
+body.forty .kapi-hakkimizda a{background:none;border:0;padding:0 0 5px;color:#fff;font:700 13px/1 var(--f-govde);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;box-shadow:0 2px 0 var(--f-vurgu);padding-bottom:5px}
+body.forty .kapi-hakkimizda a:hover{color:var(--f-vurgu)}
+
+/* ---------- alt bilgi (Forty #footer) ---------- */
+body.forty .alt{padding:3em clamp(22px,5vw,64px) 3.4em;text-align:left;background:var(--f-gece-2);border-top:0;color:rgba(244,244,255,.6);font-size:15px}
+body.forty .alt p{margin:0 0 1.2em;max-width:60em}
+body.forty .alt .tasarim-atfi{margin:1.6em 0 0;font-size:12px;letter-spacing:.02em;color:rgba(244,244,255,.5)}
+body.forty .alt .tasarim-atfi a{color:inherit}
+.telif{display:flex;flex-wrap:wrap;gap:.6em 0;margin:0;padding:0;list-style:none;font:600 12px/1.6 var(--f-govde);letter-spacing:.14em;text-transform:uppercase;color:rgba(244,244,255,.42)}
+.telif li{padding:0 1em;border-left:1px solid var(--f-cizgi)}
+.telif li:first-child{padding-left:0;border-left:0}
+.telif a{color:rgba(244,244,255,.75);text-decoration:none;border-bottom:1px dotted rgba(244,244,255,.35)}
+.telif a:hover{color:var(--f-vurgu);border-bottom-color:var(--f-vurgu)}
+
+/* ---------- sayfaların içi: geri oku ve başlık çizgisi ---------- */
+body.forty .geri-ok{border:0;border-radius:0;box-shadow:inset 0 0 0 2px currentColor;background:rgba(36,41,67,.35)}
+body.forty .geri-ok:hover{color:var(--f-vurgu);background:rgba(36,41,67,.55)}
+body.forty .sahneler .geri-ok,body.forty .atolye .geri-ok{color:var(--lacivert);background:rgba(255,250,235,.6)}
+body.forty .sahneler .geri-ok:hover,body.forty .atolye .geri-ok:hover{color:#8d2016}
+body.forty .ses-dugme{border-radius:0}
+body.forty .hakkimizda .bolum-bas h2::after{content:"";display:block;height:2px;margin-top:.3em;background:currentColor}
+
+/* kapılar arasında nefes payı (17 Aralık): karolar birbirine yapışmasın */
+body.forty .kapi-listesi{--kapi-ara:clamp(12px,1.6vw,22px);gap:var(--kapi-ara);padding:0 var(--kapi-ara) var(--kapi-ara)}
+body.forty .kapi-listesi>li.karo{flex-basis:calc(40% - var(--kapi-ara) / 2);width:auto;border-radius:6px;box-shadow:0 10px 26px rgba(8,10,24,.35),inset 0 0 0 1px rgba(232,207,134,.22)}
+body.forty .kapi-listesi>li.karo:nth-child(4n-1),body.forty .kapi-listesi>li.karo:nth-child(4n-2){flex-basis:calc(60% - var(--kapi-ara) / 2);width:auto}
+@media (max-width:980px){
+  body.forty .kapi-listesi>li.karo,body.forty .kapi-listesi>li.karo:nth-child(4n-1),body.forty .kapi-listesi>li.karo:nth-child(4n-2){flex-basis:calc(50% - var(--kapi-ara) / 2);width:auto}
+}
+@media (max-width:640px){
+  body.forty .kapi-listesi>li.karo,body.forty .kapi-listesi>li.karo:nth-child(4n-1),body.forty .kapi-listesi>li.karo:nth-child(4n-2){flex-basis:100%;width:auto}
+}
+
+/* beş kapı: sonuncusu bütün satırı kaplar */
+body.forty .kapi-listesi>li.karo:nth-child(5){flex-basis:100%;width:auto}

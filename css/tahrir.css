@@ -1,0 +1,47 @@
+/* Nakkaşın İzinde — açılış: nakkaş önce tahrir çeker (altın çizgi), sonra boyar.
+   Kapının üstünde kısa bir perde; bitince kapıya yumuşakça devreder. Tıkla ya da bir tuşa bas: atlanır. */
+.tahrir{position:fixed;inset:0;z-index:400;background:#050a16;cursor:pointer;overflow:hidden;
+  --w:min(80vw,700px,82vh);--hiz:1;transition:opacity .8s ease,visibility 0s linear .8s;
+}
+/* betik hiç çalışmazsa perde 9 sn sonra kendiliğinden kalkar */
+.tahrir:not(.calisiyor){animation:tahrirKac .6s ease 9s forwards}
+@keyframes tahrirKac{to{opacity:0;visibility:hidden;pointer-events:none}}
+.tahrir.bitti{opacity:0;visibility:hidden;pointer-events:none}
+.tahrir-isik{position:absolute;left:50%;top:40%;width:calc(var(--w)*1.3);aspect-ratio:1;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(232,207,134,.16),transparent 70%);opacity:0;transition:opacity calc(1.4s*var(--hiz)) ease}
+.tahrir.boya .tahrir-isik{opacity:1}
+.tahrir-semse{position:absolute;left:50%;top:40%;width:var(--w);height:auto;transform:translate(-50%,-50%) rotate(-4deg) scale(.96);
+  transition:transform calc(3.6s*var(--hiz)) cubic-bezier(.2,.7,.1,1)}
+.tahrir.basla .tahrir-semse{transform:translate(-50%,-50%)}
+.tahrir-semse .ciz{fill:none;stroke:#c9a24a;stroke-width:1.3;stroke-linecap:butt;stroke-linejoin:round;
+  stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset calc(1.1s*var(--hiz)) cubic-bezier(.45,.1,.25,1) calc(var(--g,0s)*var(--hiz))}
+.tahrir.basla .tahrir-semse .ciz{stroke-dashoffset:0}
+.tahrir-semse .dol{fill:#c9a24a;fill-opacity:0;transition:fill-opacity calc(1s*var(--hiz)) ease calc(var(--g,0s)*var(--hiz))}
+.tahrir-semse .dol.lacivert{fill:#26396a}
+.tahrir.boya .tahrir-semse .dol{fill-opacity:.22}
+.tahrir.boya .tahrir-semse .dol.lacivert{fill-opacity:.35}
+.tahrir.boya .tahrir-semse .dol.al{fill:#b5452c;fill-opacity:.9}
+.tahrir-ad{position:absolute;left:50%;top:40%;width:min(86vw,640px);height:auto;transform:translate(-50%,-50%);overflow:visible}
+.tahrir-ad text{font:700 96px 'Cinzel Decorative',Georgia,serif;text-anchor:middle;letter-spacing:2px;
+  fill:url(#tahrirAltin);fill-opacity:0;stroke:#e8cf86;stroke-width:1.1;stroke-dasharray:1600;stroke-dashoffset:1600;
+  paint-order:stroke;transition:stroke-dashoffset calc(1.7s*var(--hiz)) cubic-bezier(.45,.1,.25,1) calc(var(--g,0s)*var(--hiz)),fill-opacity calc(.9s*var(--hiz)) ease,stroke-opacity calc(.9s*var(--hiz)) ease}
+.tahrir.yaz .tahrir-ad text{stroke-dashoffset:0}
+.tahrir.boya .tahrir-ad text{fill-opacity:1;stroke-opacity:.35}
+.tahrir-alt{position:absolute;left:0;right:0;top:calc(40% + var(--w)*.36);text-align:center;overflow:hidden;
+  font:italic 400 clamp(16px,1.9vw,20px)/1.4 var(--f-beyit,Georgia,serif);color:#e8cf86;letter-spacing:.08em}
+.tahrir-alt span{display:inline-block;transform:translateY(110%);transition:transform calc(.9s*var(--hiz)) cubic-bezier(.2,.7,.1,1)}
+.tahrir.boya .tahrir-alt span{transform:none}
+.tahrir-gec{position:absolute;left:0;right:0;bottom:max(3vh,16px);text-align:center;font:500 13px/1 var(--f-govde,system-ui);
+  letter-spacing:.2em;text-transform:uppercase;color:rgba(232,207,134,.55);opacity:0;transition:opacity .6s ease 1s}
+.tahrir.basla .tahrir-gec{opacity:1}
+.tahrir.bitti .tahrir-gec{opacity:0;transition-delay:0s}
+.tahrir-soz{position:absolute;left:0;right:0;bottom:max(9vh,64px);margin:0;text-align:center;font:italic 400 clamp(17px,2.1vw,22px)/1.5 var(--f-beyit,Georgia,serif);color:#f3e1bc}
+.tahrir-soz span{display:block;opacity:0;transform:translateY(8px);transition:opacity calc(.9s*var(--hiz)) ease,transform calc(.9s*var(--hiz)) ease}
+.tahrir-soz span+span{transition-delay:calc(.8s*var(--hiz));color:#e8cf86}
+.tahrir.soz .tahrir-soz span{opacity:1;transform:none}
+/* sona doğru sayfa seni içine çeker */
+.tahrir.icine .tahrir-semse{transform:translate(-50%,-50%) scale(3.2);opacity:0;transition:transform 1.1s cubic-bezier(.6,0,.4,1),opacity .9s ease .2s}
+.tahrir.icine .tahrir-ad,.tahrir.icine .tahrir-alt,.tahrir.icine .tahrir-soz{opacity:0;transition:opacity .5s ease}
+.tahrir.icine .tahrir-isik{transform:translate(-50%,-50%) scale(2.4);transition:transform 1.1s ease}
+@media (max-width:640px){.tahrir-ad{width:92vw}.tahrir-alt{top:calc(40% + var(--w)*.5)}}
+@media (prefers-reduced-motion:reduce){.tahrir{display:none}}

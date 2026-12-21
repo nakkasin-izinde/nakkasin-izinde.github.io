@@ -1,0 +1,111 @@
+/* Nakkaşın İzinde — Divan derinliği: lügat katmanı, Sûrnâme'den alıntılar, beytin ölçüsü, serlevha ayracı.
+   Renkler ve yazı tipleri tokens.css'ten. */
+
+/* ---------- Lügat: metin içindeki işaretli kelime ---------- */
+.lugat{
+  display:inline;position:relative;padding:0;margin:0;border:0;background:none;
+  font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;text-align:inherit;vertical-align:baseline;cursor:pointer;
+  text-decoration:underline dotted;text-decoration-color:rgba(232,207,134,.75);text-decoration-thickness:1.5px;text-underline-offset:.22em;
+  border-radius:1px;transition:text-decoration-color .15s,background-color .15s;
+}
+.lugat:hover,.lugat[aria-expanded="true"]{text-decoration-color:var(--varak-acik);background-color:rgba(201,162,74,.14)}
+.lugat:focus-visible{outline:2px solid var(--varak-acik);outline-offset:2px}
+/* dokunmatik için büyütülmüş basma alanı; satır komşularını örtmeyecek kadar */
+@media (pointer:coarse){.lugat::after{content:"";position:absolute;inset:-9px -3px}}
+/* açık zeminlerde (kâğıt sayfa, kart arka yüzü) koyu altın */
+.sahneler .lugat,.kart-arka .lugat,.sn-kutu .lugat{text-decoration-color:rgba(138,106,36,.8)}
+.sahneler .lugat:hover,.sahneler .lugat[aria-expanded="true"],.kart-arka .lugat:hover,.kart-arka .lugat[aria-expanded="true"]{text-decoration-color:#7a5a1a;background-color:rgba(138,106,36,.12)}
+.sahneler .lugat:focus-visible,.kart-arka .lugat:focus-visible{outline-color:#7a2a1c}
+
+/* lügat notu: küçük âhar kâğıdı pusula */
+.lugat-not{
+  position:fixed;z-index:250;left:0;top:0;width:300px;padding:12px 16px 11px;
+  background:var(--kagit-doku),linear-gradient(180deg,#f6eed6,var(--ahar));color:var(--murekkep);
+  border:1px solid var(--varak);outline:1px solid rgba(201,162,74,.55);outline-offset:3px;
+  box-shadow:0 14px 34px -10px rgba(5,10,20,.65);font:400 15px/1.45 var(--f-govde);
+  opacity:0;transform:translateY(4px);transition:opacity .16s var(--gecis),transform .16s var(--gecis);pointer-events:auto;
+}
+.lugat-not.acik{opacity:1;transform:none}
+.lugat-not::before{content:"";position:absolute;left:calc(var(--ok,50%) - 6px);top:-7px;width:11px;height:11px;background:#f6eed6;border-left:1px solid var(--varak);border-top:1px solid var(--varak);transform:rotate(45deg)}
+.lugat-not.ustte::before{top:auto;bottom:-7px;transform:rotate(225deg);background:var(--ahar)}
+.lugat-not p{margin:0}
+.ln-bas{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:4px!important;padding-bottom:5px;border-bottom:1px solid rgba(138,106,36,.35)}
+.ln-kelime{font:600 22px/1.1 var(--f-baslik);color:#7a2a1c}
+.ln-koken{font:italic 14px/1.2 var(--f-beyit);color:#6b5634}
+.ln-anlam{font-size:15.5px}
+.ln-kaynak{margin-top:6px!important;font-size:12.5px;color:#6b5634}
+.lugat-not[hidden]{display:none}
+
+/* ---------- Lügatçe (Hakkımızda) ---------- */
+.lugatce{margin-top:clamp(40px,5vw,64px)}
+.lugatce .hk-kaynak-bas{margin-top:0}
+.lc-giris{max-width:66ch;color:var(--yazi-2);font-size:16px}
+.lugatce summary{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:8px 18px 8px 14px;border:1px solid rgba(201,162,74,.55);cursor:pointer;list-style:none;color:var(--yazi);border-radius:2px}
+.lugatce summary::-webkit-details-marker{display:none}
+.lugatce summary::before{content:"";width:9px;height:9px;border-right:1.5px solid var(--varak-acik);border-bottom:1.5px solid var(--varak-acik);transform:rotate(-45deg);transition:transform .2s var(--gecis);margin-right:2px}
+.lugatce details[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+.lugatce summary:hover{background:rgba(201,162,74,.1)}
+.lc-sayi{font-size:14px;color:var(--yazi-2)}
+.lc-liste{margin:22px 0 0;columns:2 340px;column-gap:clamp(28px,4vw,56px)}
+.lc-liste dt{break-after:avoid;margin:0}
+.lc-liste dt:not(.lc-harf){padding-top:10px}
+.lc-liste .lc-harf{font:600 30px/1 var(--f-baslik);color:var(--varak);padding:18px 0 2px;border-bottom:1px solid rgba(201,162,74,.3);margin-bottom:2px}
+.lc-liste .lc-harf:first-child{padding-top:0}
+.lc-kelime{font:600 20px/1.2 var(--f-baslik);color:var(--varak-acik)}
+.lc-koken{font:italic 14px var(--f-beyit);color:var(--yazi-2)}
+.lc-liste dd{margin:2px 0 0;break-inside:avoid;font-size:15.5px;line-height:1.5;color:var(--yazi)}
+.lc-kaynak{display:block;font-size:12.5px;color:var(--yazi-2)}
+
+/* ---------- Sûrnâme'den: minyatürün altında Vehbî'nin kendi nesri ---------- */
+.sn-kutu{position:relative;margin-top:26px;padding:30px 24px 18px;background:var(--kagit-doku),linear-gradient(180deg,rgba(255,250,235,.55),rgba(241,230,200,.4));border:1px solid rgba(138,106,36,.55);outline:1px solid rgba(138,106,36,.25);outline-offset:4px;color:var(--murekkep)}
+.sn-kutu .kosebent{position:absolute;width:34px;height:34px;pointer-events:none}
+.sn-kutu .sn-k1{left:-1px;top:-1px}
+.sn-kutu .sn-k2{right:-1px;bottom:-1px;transform:scale(-1,-1)}
+.sn-bas{font:600 21px/1.2 var(--f-baslik);color:#7a2a1c;margin:0 0 6px}
+.sn-baglam{font-size:14.5px;line-height:1.5;color:#5a4a33;margin-bottom:12px}
+.sn-metin{margin:0 0 12px;padding:2px 0 2px 16px;border-left:2px solid var(--varak)}
+.sn-metin p{margin:0;font:italic 400 18px/1.6 var(--f-beyit);color:var(--murekkep);hyphens:auto}
+.sn-sade{font-size:15.5px;line-height:1.55;margin-bottom:10px}
+.sn-etiket{font-weight:600;color:#5a4a33}
+.sn-kunye{margin:0;font-size:12.5px;line-height:1.45;color:#6b5634}
+
+/* ---------- Beytin ölçüsü (Mazmun bölümü) ---------- */
+.aruz{margin-top:clamp(48px,6vw,80px);padding:clamp(22px,3vw,36px) clamp(16px,3vw,40px);position:relative;border-top:1px solid rgba(201,162,74,.45);border-bottom:1px solid rgba(201,162,74,.45);background:rgba(5,20,21,.4)}
+.aruz h3{font:600 30px/1.2 var(--f-baslik);color:var(--varak-acik);text-align:center;margin-bottom:14px}
+.aruz-giris{max-width:66ch;margin:0 auto 26px}
+.aruz-giris p{font-size:16.5px;line-height:1.65;color:var(--yazi)}
+.aruz-giris p:last-child{margin-bottom:0}
+.aruz-kalip{font:italic 17.5px var(--f-beyit);color:var(--ahar);white-space:nowrap}
+.aruz-beyit{display:flex;flex-direction:column;align-items:center;gap:18px;margin:0 auto 22px}
+.aruz-misra{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(10px,2vw,22px)}
+.aruz-tef{display:flex;flex-direction:column;align-items:stretch}
+.aruz-heceler{display:flex;justify-content:center}
+.aruz-hece{display:flex;flex-direction:column;align-items:center;min-width:clamp(30px,4.6vw,46px);padding:0 2px;border-radius:2px;transition:background-color .12s,color .12s}
+.aruz-isaret{font:600 22px/1 var(--f-govde);color:var(--varak);height:22px;display:flex;align-items:center}
+.aruz-hece.acik .aruz-isaret{font-size:28px}
+.aruz-h{font:italic 400 clamp(21px,2.4vw,27px)/1.35 var(--f-beyit);color:var(--ahar)}
+.aruz-ad{margin-top:6px;padding-top:5px;border-top:1px solid rgba(201,162,74,.55);text-align:center;font:500 14.5px/1.2 var(--f-baslik);color:var(--yazi-2);position:relative}
+.aruz-ad::before,.aruz-ad::after{content:"";position:absolute;top:-6px;width:1px;height:6px;background:rgba(201,162,74,.55)}
+.aruz-ad::before{left:0}.aruz-ad::after{right:0}
+.aruz-hece.calindi .aruz-h{color:var(--varak-acik)}
+.aruz-hece.calan{background:rgba(232,207,134,.18)}
+.aruz-hece.calan .aruz-isaret{color:var(--al)}
+.aruz-hece.calan .aruz-h{color:#fff6dc}
+.aruz-tef.calan .aruz-ad{color:var(--varak-acik);border-top-color:var(--varak-acik)}
+.aruz-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px;max-width:760px;margin:0 auto 14px}
+.aruz-dinle{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 20px 8px 16px;border:1px solid var(--varak);border-radius:3px;background:rgba(201,162,74,.08);color:var(--yazi);font:500 16px/1.2 var(--f-govde);cursor:pointer}
+.aruz-dinle svg{width:20px;height:20px;color:var(--varak-acik)}
+.aruz-dinle:hover{background:rgba(201,162,74,.18)}
+.aruz-dinle[aria-pressed="true"]{border-color:var(--varak-acik);background:rgba(201,162,74,.22)}
+.aruz-not{flex:1 1 320px;margin:0;font-size:14.5px;line-height:1.5;color:var(--yazi-2)}
+.aruz-kunye{max-width:760px;margin:0 auto;text-align:center;font-size:13.5px;color:var(--yazi-2)}
+@media (max-width:420px){.aruz-hece{min-width:27px;padding:0 1px}.aruz-h{font-size:19px}.aruz-misra{gap:4px 8px}}
+
+/* ---------- Serlevha ayracı: bölüm başında iki rumi arasında madalyon ---------- */
+.ayrac{position:absolute;left:0;right:0;top:clamp(26px,4vw,52px);display:flex;align-items:center;justify-content:center;gap:6px;pointer-events:none;z-index:1;padding:0 var(--kenar)}
+.ayrac-orta{width:clamp(88px,9vw,112px);height:auto;flex:none}
+.ayrac-cizgi{flex:0 1 220px;height:5px;border-top:1px solid rgba(201,162,74,.6);border-bottom:1px solid rgba(201,162,74,.35)}
+.ayrac-cizgi:first-child{-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%)}
+.ayrac-cizgi:last-child{-webkit-mask:linear-gradient(270deg,transparent,#000 70%);mask:linear-gradient(270deg,transparent,#000 70%)}
+.sahneler .ayrac-cizgi{border-top-color:rgba(138,106,36,.6);border-bottom-color:rgba(138,106,36,.35)}
+.ln-kaynak:empty{display:none}

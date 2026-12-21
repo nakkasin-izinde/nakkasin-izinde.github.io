@@ -1,0 +1,29 @@
+/* Nakkaşın İzinde (Forty) — imleç ve harf hareketleri
+   1) nakış izi: giriş ve Sûr meydanında imleç geçtikçe çini/tezhip şekilleri belirip söner
+   2) kapı rozeti: karonun üstünde imleci izleyen yuvarlak "Kapıdan gir" mührü
+   3) harf harf: karo başlıkları ve menü bağlantıları görünürken harf harf yükselir, üstüne gelince harfler yuvarlanır */
+.nakis-izi{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
+
+.karo-muhur{position:absolute;left:0;top:0;z-index:5;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;
+  display:grid;place-items:center;pointer-events:none;opacity:0;transform:translate3d(var(--mx,50%),var(--my,50%),0);scale:.4;
+  transition:opacity .35s ease,scale .45s cubic-bezier(.2,.8,.2,1);background:radial-gradient(circle,rgba(12,24,48,.92) 58%,rgba(12,24,48,.6));
+  box-shadow:0 0 0 1px rgba(232,207,134,.55),0 10px 24px rgba(0,0,0,.45);color:#f3e1bc;font:700 11px/1.15 var(--f-govde);letter-spacing:.16em;text-transform:uppercase;text-align:center}
+.karo-muhur svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:muhurDon 14s linear infinite}
+.karo-muhur b{position:relative;display:block;font-weight:700}
+.karo-muhur b i{display:block;font:italic 500 17px/1 var(--f-baslik);letter-spacing:0;text-transform:none;color:#e8cf86;margin-top:3px}
+.karo.muhurlu .karo-muhur{opacity:1;scale:1}
+.karo.muhurlu,.karo.muhurlu a{cursor:none}
+@keyframes muhurDon{to{transform:rotate(360deg)}}
+
+.harfli{display:inline}
+.harfli .hk{display:inline-block;white-space:nowrap}
+.harfli .hf{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em 0;margin:-.14em 0}
+.harfli .hr{display:inline-block;transition:transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*28ms)}
+.harfli .hh{display:inline-block;position:relative;transition:transform .45s cubic-bezier(.6,0,.2,1) calc(var(--i)*16ms)}
+.harfli .hh::after{content:attr(data-h);position:absolute;left:0;top:calc(100% + .35em);color:var(--f-vurgu,#e8cf86)}
+.harf-bekle .harfli .hr{transform:translateY(115%)}
+a:hover>.harfli .hh,a:focus-visible>.harfli .hh,.kapi-kart:hover .harfli .hh,.kapi-kart:focus-visible .harfli .hh{transform:translateY(calc(-100% - .35em))}
+.gizli-yazi{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (hover:none),(pointer:coarse){.karo-muhur{display:none}.karo.muhurlu,.karo.muhurlu a{cursor:auto}}
+@media (prefers-reduced-motion:reduce){.nakis-izi,.karo-muhur{display:none}.harf-bekle .harfli .hr{transform:none}.harfli .hh{transition:none}a:hover>.harfli .hh,.kapi-kart:hover .harfli .hh{transform:none}}

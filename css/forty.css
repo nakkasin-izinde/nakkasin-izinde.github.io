@@ -111,6 +111,7 @@ body.forty .kapi-listesi>li.karo::before{content:"";position:absolute;top:0;righ
 body.forty .kapi-listesi>li.karo::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;width:auto;height:auto;transform:none;filter:none;z-index:1;background:linear-gradient(0deg,rgba(36,41,67,.6),rgba(36,41,67,.15) 55%,rgba(36,41,67,0));pointer-events:none}
 body.forty .kapi-listesi>li.karo:hover::before,body.forty .kapi-listesi>li.karo:focus-within::before{opacity:.4}
 .karo:hover .karo-resim,.karo:focus-within .karo-resim{transform:scale(1.06)}
+.karo-girizgah{--renk:#8f6c28}
 .karo-hareketli{--renk:#2f8f8a}
 .karo-sahneler{--renk:#33508f}
 .karo-kartlar{--renk:#a8412b}
@@ -203,5 +204,3 @@ body.forty .kapi-listesi>li.karo:nth-child(4n-1),body.forty .kapi-listesi>li.kar
   body.forty .kapi-listesi>li.karo,body.forty .kapi-listesi>li.karo:nth-child(4n-1),body.forty .kapi-listesi>li.karo:nth-child(4n-2){flex-basis:100%;width:auto}
 }
 
-/* beş kapı: sonuncusu bütün satırı kaplar */
-body.forty .kapi-listesi>li.karo:nth-child(5){flex-basis:100%;width:auto}

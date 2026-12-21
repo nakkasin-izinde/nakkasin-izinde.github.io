@@ -26,7 +26,7 @@
     if (e.key === 'Escape' && body.classList.contains('menu-acik')) { sekme(false); goster(false); }
   });
 
-  // Dört minyatür: "Sahneyi oku" Sahneler sayfasını o minyatürde açar (kapı kilitliyse açmaz)
+  // Dört minyatür: "Sahneyi oku" Nakış Rehberi sayfasını o minyatürde açar (kapı kilitliyse açmaz)
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-min]'); if (!a) return;
     var id = a.getAttribute('data-min');

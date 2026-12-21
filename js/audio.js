@@ -3,7 +3,7 @@
 // Kullanım:
 //   import audio from './audio.js'  (ya da window.NI.audio)
 //   audio.unlock()            -> ilk tıklamada çağır (tarayıcı kuralı)
-//   audio.music('mehter')     -> 'ney' 'mehter' 'fasil' 'gece' 'halic' 'kartlar' 'saray' 'sessiz'
+//   audio.music('mehter')     -> 'ney' 'girizgah' 'mehter' 'fasil' 'gece' 'halic' 'kartlar' 'saray' 'sessiz'
 //   audio.sfx('cevir')        -> 'tik' 'zil' 'cevir' 'sayfa' 'kalem' 'fisek' 'patlama' 'kos' 'gecis' 'su' 'ding' 'esik'(kapi)
 //                                'davul' 'zurna' 'alkis' 'fil' 'savrul' 'ates' 'selam' 'nakkare' 'cingene'
 //   audio.sfx('fisek',{pan:-.4,gain:.6})
@@ -44,7 +44,10 @@ function init() {
   if (ctx) return;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
-  ctx = new AC({ latencyHint: 'interactive' });
+  hatKur(new AC({ latencyHint: 'interactive' }));
+}
+function hatKur(c) {
+  ctx = c; for (const k in waves) delete waves[k];
   comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.knee.value = 14; comp.ratio.value = 2.6; comp.attack.value = 0.006; comp.release.value = 0.25;
   // ton: alçak uğultuyu ve sert tizleri al, sesi sıcak tut
   const lowcut = ctx.createBiquadFilter(); lowcut.type = 'highpass'; lowcut.frequency.value = 38;
@@ -94,16 +97,23 @@ function pluckBuffer(f, bright = 0.5, dur = 2.4) {
   for (let i = 0; i < 2000; i++) d[n - 1 - i] *= i / 2000;
   pluckCache.set(key, b); return b;
 }
-function pluck(t, f, { gain = 0.3, pan = 0, bright = 0.5, bus = musicBus, wet = 0.32, govde = 'ud' } = {}) {
+function pluck(t, f, { gain = 0.3, pan = 0, bright = 0.5, bus = musicBus, wet = 0.32, govde = 'ud', sure = 0 } = {}) {
   const s = ctx.createBufferSource(); s.buffer = pluckBuffer(f, bright);
+  // telin boyu tam örnek sayısına yuvarlanır, süzgeç de onu biraz uzatır: tiz seslerde perde kayıyordu; hız ile düzeltilir
+  const sr = ctx.sampleRate, N = Math.max(2, Math.round(sr / f)); s.playbackRate.value = f * (N + 0.5 - bright * 0.25) / sr;
   const g = out(bus, pan, wet); g.gain.value = gain;
+  if (sure) { g.gain.setValueAtTime(gain, t); g.gain.setTargetAtTime(0.0001, t + sure, 0.09); } // sonraki ses gelince tel susar, sesler birbirine karışmaz
   const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800 + bright * 4200; lp.Q.value = 0.5;
   if (govde === 'ud') {
     const b1 = ctx.createBiquadFilter(); b1.type = 'peaking'; b1.frequency.value = 140; b1.Q.value = 1.4; b1.gain.value = 5;
     const b2 = ctx.createBiquadFilter(); b2.type = 'peaking'; b2.frequency.value = 520; b2.Q.value = 1.6; b2.gain.value = 3;
     s.connect(b1).connect(b2).connect(lp).connect(g);
+  } else if (govde === 'tanbur') {
+    const b1 = ctx.createBiquadFilter(); b1.type = 'peaking'; b1.frequency.value = 850; b1.Q.value = 1.1; b1.gain.value = 5;
+    const b2 = ctx.createBiquadFilter(); b2.type = 'peaking'; b2.frequency.value = 2100; b2.Q.value = 1.6; b2.gain.value = 3;
+    s.connect(b1).connect(b2).connect(lp).connect(g);
   } else s.connect(lp).connect(g);
-  s.start(t); s.stop(t + 2.4);
+  s.start(t); s.stop(t + (sure ? Math.min(2.4, sure + 0.6) : 2.4));
 }
 const kanun = (t, f, o = {}) => pluck(t, f, { bright: 0.8, govde: 'kanun', gain: 0.16, ...o });
 
@@ -179,115 +189,148 @@ const RAST = [0, 204, 384, 498, 702, 906, 1086, 1200].map(c => cents(196, c));  
 const SEGAH = [0, 158, 362, 498, 702, 862, 1018, 1200].map(c => cents(164.8, c));
 const oct = (sc, i) => sc[((i % 7) + 7) % 7] * Math.pow(2, Math.floor(i / 7));
 
-// Ezgi cümleleri: [derece, süre(adım)] — seyre uygun: durağın çevresinde başlar, yükselir, durağa iner.
-// Cümleler sırayla ve arada küçük değişiklikle çalınır; rastgele yürüyüş yok.
-function cumleler(list) {
-  let ci = 0, ni = 0, kalan = 0, tur = 0;
-  return () => { // her adımda çağrılır; yeni nota başlıyorsa [derece, süre] döner
-    if (kalan > 1) { kalan--; return null; }
-    const c = list[ci]; const [d, s] = c[ni];
-    ni++; if (ni >= c.length) { ni = 0; ci = (ci + 1) % list.length; if (ci === 0) tur++; }
-    kalan = s; return [d + (tur % 2 && d >= 0 && d < 3 && Math.random() < 0.2 ? 1 : 0), s];
-  };
-}
-const NEY_HICAZ = [
-  [[3, 6], [4, 3], [3, 3], [2, 4], [1, 4], [2, 8], [-1, 4]],
-  [[0, 4], [1, 2], [2, 2], [3, 4], [4, 6], [5, 2], [4, 4], [3, 8], [-1, 4]],
-  [[4, 4], [5, 2], [6, 2], [7, 8], [6, 3], [5, 3], [4, 6], [-1, 4]],
-  [[5, 3], [4, 3], [3, 3], [2, 3], [1, 4], [2, 2], [1, 2], [0, 12], [-1, 8]],
-];
-const MEHTER_HICAZ = [ // yürüyüş: dört ölçülük cümleler (8'lik adımlar)
-  [[4, 2], [4, 1], [5, 1], [4, 2], [3, 2], [2, 2], [3, 2], [4, 4]],
-  [[5, 2], [6, 1], [5, 1], [4, 2], [3, 2], [2, 2], [1, 2], [2, 4]],
-  [[4, 2], [4, 1], [5, 1], [6, 2], [7, 2], [6, 2], [5, 2], [4, 4]],
-  [[3, 2], [4, 1], [3, 1], [2, 2], [1, 2], [2, 1], [1, 1], [0, 2], [0, 4]],
-];
-const UD_RAST = [
-  [[0, 2], [1, 1], [2, 1], [3, 2], [4, 2], [3, 1], [2, 1], [1, 2], [2, 4]],
-  [[4, 2], [5, 1], [4, 1], [3, 2], [2, 2], [3, 1], [4, 1], [3, 2], [2, 4]],
-  [[4, 1], [5, 1], [6, 1], [7, 1], [6, 2], [5, 2], [4, 2], [3, 2], [4, 4]],
-  [[3, 2], [2, 1], [1, 1], [2, 2], [1, 1], [0, 1], [-1, 2], [0, 6]],
-];
-const KANUN_SEGAH = [
-  [[2, 1], [4, 1], [7, 1], [4, 1], [2, 2], [3, 1], [2, 1], [1, 4]],
-  [[4, 1], [5, 1], [7, 1], [9, 1], [7, 2], [5, 1], [4, 1], [2, 4]],
-  [[0, 1], [2, 1], [4, 1], [5, 1], [4, 2], [3, 2], [2, 6]],
-];
-const SAZ_SEGAH = [
-  [[2, 3], [3, 1], [2, 2], [1, 2], [2, 4], [-1, 4]],
-  [[4, 3], [5, 1], [4, 2], [3, 2], [2, 4], [-1, 4]],
-  [[2, 2], [4, 2], [5, 2], [4, 2], [3, 2], [2, 2], [1, 4], [-1, 4]],
-];
-
 // ---------- Parçalar ----------
-// Her parça: step(t, n) -> n. adımı t zamanında çalar. bpm ve adım uzunluğu (16'lık).
+// Her parça tek makamda, tek usulde yazılmıştır: usul (düm-tek kalıbı) hiç bozulmaz, ezgi A-A-B-A' gibi
+// tekrar eden cümlelerle ilerler ve durakta biter, bas ve eşlik ezginin altındaki kök sesi çalar.
+// Ezgi yazımı: "derece:süre" (süre sekizlik; 0 = durak, 7 = üst durak, -1 = durağın altı, + = yeden, r = sus), "|" ölçü çizgisi.
+const DIZI = {
+  ussak: [220, [0, 145, 294, 498, 702, 792, 996]],
+  segah: [246.2, [0, 114, 318, 500, 702, 816, 1020]],
+  rast: [196, [0, 204, 384, 498, 702, 906, 1086]],
+  huseyni: [220, [0, 165, 294, 498, 702, 880, 996]],
+};
+// usuller: [sekizlik, vuruş, kuvvet]; d düm, t tek, k ke (hafif)
+const USUL = {
+  sofyan: [8, [[0, 'd', 1], [4, 't', .8], [6, 't', .65]]],
+  duyek: [8, [[0, 'd', 1], [1, 't', .55], [3, 't', .8], [4, 'd', .85], [6, 't', .8], [7, 'k', .4]]],
+  semai: [6, [[0, 'd', 1], [1, 't', .5], [2, 't', .6], [3, 'd', .8], [4, 't', .75]]],
+  aksak: [9, [[0, 'd', 1], [2, 't', .7], [4, 'd', .85], [6, 't', .85], [7, 'k', .4], [8, 'k', .5]]],
+  hindi: [7, [[0, 'd', 1], [1, 't', .5], [2, 't', .65], [3, 'd', .85], [5, 't', .8], [6, 'k', .4]]],
+};
+// dem: divan musikisi tek seslidir; tanbur yalnızca kök sesi, beşlisini ya da sekizlisini seyrek vurur. 0 kök, 1 beşli, 2 sekizli
+const ESLIK = { 8: [[0, 0], [4, 2]], 6: [[0, 0], [3, 2]], 9: [[0, 0], [4, 2], [6, 1]], 7: [[0, 0], [3, 2]] };
+const perde = ([d, c], n, art = 0) => { const o = Math.floor(n / 7); return d * Math.pow(2, o + (c[n - o * 7] + art) / 1200); };
+function oku(metin) { // -> [[başlangıç, derece, süre, yeden], …] ve toplam süre
+  const L = []; let p = 0;
+  metin.split(/[\s|]+/).filter(Boolean).forEach(x => { const [a, u] = x.split(':'), s = +u; if (a !== 'r') L.push([p, parseInt(a, 10), s, a.endsWith('+') ? 90 : 0]); p += s; });
+  return [L, p];
+}
+// ezgiyi çalan sesler; v kuvvet, ilk cümle başı
+const SES = {
+  ney: (t, f, s, v, ilk) => ney(t, f, s * 1.03, { gain: 0.125 * v, kayma: ilk, pan: -0.08 }),
+  ud: (t, f, s, v) => pluck(t, f, { gain: 0.34 * v, bright: 0.42, pan: -0.2, sure: s * 1.25 }),
+  // tanbur: uzun saplı, tınısı madenî ve uzayan telli çalgı
+  tanbur: (t, f, s, v) => pluck(t, f, { gain: 0.3 * v, bright: 0.66, pan: -0.22, govde: 'tanbur', sure: s * 1.5, wet: 0.42 }),
+  // kanunda uzun ses titretilerek tutulur
+  kanun: (t, f, s, v) => { const n = s > 0.75 ? Math.round(s / 0.14) : 1; for (let k = 0; k < n; k++) kanun(t + k * s / n, f, { gain: (k ? 0.075 : 0.17) * v, pan: 0.28, sure: n > 1 ? 0.3 : s * 1.3 }); },
+  zurna: (t, f, s, v) => { zurna(t, f, s * 0.93, { gain: 0.06 * v, pan: 0.18 }); zurna(t + 0.012, f * 1.004, s * 0.9, { gain: 0.034 * v, pan: -0.32 }); },
+};
+function parcaKur({ dizi, usul, hiz, ezgi, kok, duzen, vur = 'kudum', eslik = 'tanbur', kat = 1, basla, dur, ek }) {
+  const D2 = DIZI[dizi], [olcu, vurus] = USUL[usul], olay = []; // olay[sekizlik] = [işlev(t), …]
+  const sek = 60 / hiz / 2, koy = (n, f) => (olay[n] = olay[n] || []).push(f);
+  let n0 = 0;
+  duzen.forEach(({ b, cal, guc = 1, v = 1, sus }) => { v *= kat; guc *= kat;
+    const [L, uz] = oku(ezgi[b]), son = uz / olcu;
+    L.forEach(([p, d, s, art], i) => {
+      const bas = p % olcu === 0, kuv = v * (bas ? 1.08 : p % 2 ? 0.86 : 0.95), komsu = s >= 3 && !bas && i % 2 === 0;
+      cal.forEach(([ad, okt], k) => {
+        const f = perde(D2, d + okt * 7, art);
+        koy(n0 + p, t => { if (komsu && ad !== 'zurna' && k === 0) SES[ad === 'ney' ? 'ney' : ad](t, perde(D2, d + 1 + okt * 7), sek * 0.35, kuv * 0.5, false); SES[ad](komsu && ad !== 'zurna' && k === 0 ? t + sek * 0.3 : t, f, s * sek, kuv * (k ? 0.62 : 1), i === 0); });
+      });
+    });
+    for (let m = 0; m < son; m++) {
+      const kd = kok[b][m % kok[b].length], a0 = n0 + m * olcu, sonOlcu = m === son - 1;
+      // eşlik: kök, beşli, sekizli (beşlisi tam olmayan kökte yalnızca sekizli)
+      if (!sus) {
+        const f0 = perde(D2, kd), f5 = perde(D2, kd + 4), oran = 1200 * Math.log2(f5 / f0), bes = oran > 670 && oran < 730 ? f5 : f0 * 2;
+        ESLIK[olcu].forEach(([p, w], q) => koy(a0 + p, t => { const f = [f0, bes, f0 * 2][w] / 2; pluck(t, f, { gain: (q ? 0.1 : 0.2) * v, bright: q ? 0.5 : 0.42, pan: 0.12, govde: eslik, sure: sek * (q ? 2.2 : 4) }); }));
+      }
+      if (guc) {
+        const liste = sonOlcu ? [...vurus, [olcu - 2.5, 'k', .5], [olcu - 1.5, 'k', .55]] : vurus; // cümle sonunda küçük geçiş
+        liste.forEach(([p, h, kv]) => koy(a0 + Math.floor(p), t0 => { const t = t0 + (p % 1) * sek, g = kv * guc; VUR[vur](t, h, g, m); }));
+      }
+    }
+    n0 += uz;
+  });
+  return { bpm: hiz, start: basla, stop: dur, uzun: n0, olcu, step(t, n) { if (n % 2) return; const k = (n / 2) % n0; ek && ek(t, k); const o = olay[k]; if (o) for (const f of o) f(t); } };
+}
+const VUR = {
+  // kudüm: iki küçük bakır davul; düm pes, tek tiz, ikisi de yumuşak tokmakla
+  kudum: (t, h, g) => { if (h === 'd') drum(t, { f0: 138, f1: 92, dec: 0.34, gain: 0.3 * g, nz: 0.12, nf: 700, wet: 0.4, pan: -0.06 }); else drum(t, { f0: 214, f1: 168, dec: h === 'k' ? 0.12 : 0.2, gain: (h === 'k' ? 0.06 : 0.13) * g, nz: 0.16, nf: 1100, wet: 0.4, pan: 0.12 }); },
+  mehter: (t, h, g, m) => {
+    if (h === 'd') { davul(t, { gain: 0.5 * g }); if (g > 0.95) { kos(t, { gain: 0.55 * g }); if (m % 2 === 0) zil(t, { gain: 0.05, dec: 1.5 }); } }
+    else { tek(t, { gain: (h === 'k' ? 0.1 : 0.2) * g }); nakkare(t, { gain: 0.13 * g, pan: -0.35 }); nakkare(t + 0.09, { gain: 0.07 * g, pan: -0.25 }); }
+  },
+};
+const TEKRAR = (...d) => d;
 const PIECES = {
   sessiz: null,
-  ney: () => { // ney taksimi (hicaz) + hafif dem
-    const z = cumleler(NEY_HICAZ); const spb = 60 / 58 / 4;
-    return { bpm: 58, step(t, n) {
-      if (n % 32 === 0) ney(t, D / 2, 8.4, { gain: 0.035, kayma: false });
-      if (n % 2) return;
-      const r = z(); if (!r) return; const [d, s] = r; if (d < 0) return;
-      ney(t, oct(HICAZ, d + 3), s * 2 * spb * 1.05, { gain: 0.13 });
-    } };
-  },
-  mehter: () => { // mehter yürüyüşü: kös, davul, nakkare, zil, zurna (hicaz)
-    const z = cumleler(MEHTER_HICAZ); const spb = 60 / 96 / 4;
-    return { bpm: 96, step(t, n) {
-      const s = n % 16;
-      if (s === 0) { kos(t, { gain: 0.6 }); zil(t, { gain: 0.05, dec: 1.4 }); }
-      if (s === 0 || s === 8) davul(t);
-      if (s === 6 || s === 14) davul(t, { gain: 0.32 });
-      if (s === 4 || s === 12) tek(t);
-      if (s % 2 === 1) nakkare(t, { pan: -0.35 });
-      if (s % 2 === 0) { const r = z(); if (r) { const [d, u] = r; zurna(t, oct(HICAZ, d + 7), u * 2 * spb * 0.92); zurna(t, oct(HICAZ, d + 7) * 1.003, u * 2 * spb * 0.92, { gain: 0.035, pan: -0.3 }); } }
-    } };
-  },
-  fasil: () => { // ud + kanun + def, sofyan usulü (rast)
-    const z = cumleler(UD_RAST), k = cumleler(KANUN_SEGAH.map(c => c.map(([d, s]) => [d + 1, s])));
-    return { bpm: 100, step(t, n) {
-      const s = n % 8;
-      if (s === 0) def(t);
-      if (s === 4 || s === 6) tek(t, { gain: 0.12 });
-      if (s % 2 === 0) { const r = z(); if (r) pluck(t, oct(RAST, r[0] + 7), { gain: 0.3, bright: 0.35, pan: -0.25 }); }
-      if (n % 16 === 0) pluck(t, RAST[0] / 2, { gain: 0.22, bright: 0.2 });
-      if (n % 32 >= 16 && s % 2 === 1) { const r = k(); if (r) kanun(t, oct(RAST, r[0] + 7) * 2, { gain: 0.09, pan: 0.4 }); }
-    } };
-  },
-  gece: () => { // gece şenliği: dem, uzak davul (aksak 9/8), kanun, cırcır böceği
-    const z = cumleler(SAZ_SEGAH); const aksak = [0, 4, 6, 10, 14];
-    return { bpm: 84, step(t, n) {
-      const s = n % 18;
-      if (s === 0 && n % 36 === 0) ney(t, SEGAH[0] / 2, 9, { gain: 0.03, kayma: false });
-      if (aksak.includes(s)) drum(t, { f0: 90, f1: 52, dec: 0.5, gain: s === 0 ? 0.24 : 0.12, nz: 0.18, wet: 0.6, pan: 0.45, nf: 900 });
-      if (s % 2 === 0) { const r = z(); if (r && r[0] >= 0) kanun(t, oct(SEGAH, r[0] + 7), { gain: 0.12, pan: -0.35, wet: 0.55 }); }
-      if (Math.random() < 0.04) cricket(t);
-    } };
-  },
-  halic: () => { // Haliç: su sesi + ağır ud (rast) + kürek vuruşu
-    const z = cumleler(UD_RAST); let water;
-    return { bpm: 68, start() { water = waterLoop(); }, stop() { water && water(); }, step(t, n) {
-      if (n % 4 === 0) { const r = z(); if (r && r[0] >= 0) pluck(t, oct(RAST, r[0] + 7), { gain: 0.28, bright: 0.3 }); }
-      if (n % 16 === 8) drum(t, { f0: 170, f1: 120, dec: 0.15, gain: 0.08, nz: 0.6, pan: 0.6, nf: 1400 });
-      if (n % 64 === 0) ney(t, RAST[4], 4, { gain: 0.045 });
-    } };
-  },
-  kartlar: () => { // kanun cümleleri (segâh) — kavram kartları için sakin
-    const z = cumleler(KANUN_SEGAH);
-    return { bpm: 72, step(t, n) {
-      if (n % 2 === 0) { const r = z(); if (r && r[0] >= 0) kanun(t, oct(SEGAH, r[0] + 7), { gain: 0.13, pan: Math.sin(n / 7) * 0.4, wet: 0.5 }); }
-      if (n % 16 === 0) pluck(t, SEGAH[0], { gain: 0.18, bright: 0.25 });
-    } };
-  },
-  saray: () => { // saray: ney + kanun, ağır (hicaz)
-    const z = cumleler(NEY_HICAZ), k = cumleler(KANUN_SEGAH); const spb = 60 / 64 / 4;
-    return { bpm: 64, step(t, n) {
-      if (n % 2 === 0) { const r = z(); if (r && r[0] >= 0) ney(t, oct(HICAZ, r[0] + 3), r[1] * 2 * spb, { gain: 0.1 }); }
-      if (n % 4 === 2) { const r = k(); if (r && r[0] >= 0) kanun(t, oct(HICAZ, r[0] + 7), { gain: 0.07, pan: 0.3 }); }
-      if (n % 12 === 0) drum(t, { f0: 100, f1: 60, dec: 0.4, gain: 0.14, nz: 0.2, nf: 900 });
-    } };
-  },
+  // ana sayfa: uşşak, ağır düyek; ney söyler, tanbur aynı ezgiyi altından izler
+  ney: () => parcaKur({ kat: 1.15, dizi: 'ussak', usul: 'duyek', hiz: 64,
+    ezgi: {
+      A: '0:2 1:1 0:1 2:2 3:2 | 3:3 4:1 3:2 2:2 | 2:2 3:1 2:1 1:2 2:2 | 1:3 2:1 1:2 -1:2',
+      C: '0:2 1:1 0:1 2:2 3:2 | 3:3 4:1 3:2 2:2 | 2:1 1:1 2:1 3:1 2:2 1:2 | 0:6 r:2',
+      B: '4:3 5:1 4:2 3:2 | 3:1 4:1 5:1 4:1 3:4 | 6:2 5:1 4:1 5:2 4:2 | 3:3 2:1 3:4' },
+    kok: { A: [0, 3, 0, 6], C: [0, 3, 0, 0], B: [0, 3, 3, 3] },
+    duzen: TEKRAR({ b: 'A', cal: [['ney', 0]], guc: 0 }, { b: 'C', cal: [['ney', 0]], guc: .5 }, { b: 'B', cal: [['ney', 0], ['tanbur', 0]], guc: .65 }, { b: 'C', cal: [['ney', 0], ['tanbur', 0]], guc: .65 },
+      { b: 'A', cal: [['tanbur', 0]], guc: .5 }, { b: 'B', cal: [['ney', 0], ['kanun', 0]], guc: .7 }, { b: 'C', cal: [['ney', 0], ['tanbur', 0]], guc: .6 }) }),
+  // Girizgâh: segâh, sofyan; tanbur kendi kendine okur gibi, ney cevap verir
+  girizgah: () => parcaKur({ kat: 1.3, dizi: 'segah', usul: 'sofyan', hiz: 66,
+    ezgi: {
+      A: '0:2 1:1 2:1 2:4 | 2:1 3:1 4:2 3:2 2:2 | 2:2 3:1 2:1 1:2 2:2 | 1:2 0:1 1:1 0:4',
+      C: '4:2 3:1 2:1 3:2 2:2 | 1:2 2:1 3:1 2:4 | 2:1 1:1 2:1 3:1 2:2 1:2 | 0:2 -1:2 0:4',
+      B: '4:3 5:1 4:4 | 6:2 5:1 4:1 5:2 4:2 | 4:1 3:1 2:1 3:1 4:2 3:2 | 2:3 3:1 2:4' },
+    kok: { A: [0, 2, 0, 0], C: [2, 1, 2, 0], B: [2, 2, 0, 2] },
+    duzen: TEKRAR({ b: 'A', cal: [['tanbur', 0]], guc: 0 }, { b: 'C', cal: [['tanbur', 0]], guc: .45 }, { b: 'B', cal: [['ney', 0]], guc: .6 }, { b: 'C', cal: [['ney', 0], ['tanbur', 0]], guc: .65 }, { b: 'B', cal: [['ney', 0], ['kanun', 0]], guc: .65 }, { b: 'A', cal: [['tanbur', 0], ['kanun', 0]], guc: .55 }) }),
+  // Haliç: rast, yürük semai; kürek gibi sallanan altılı
+  halic: () => { let su; return parcaKur({ dizi: 'rast', usul: 'semai', hiz: 86, basla() { su = waterLoop(); }, dur() { su && su(); },
+    ezgi: {
+      A: '4:2 5:1 4:2 3:1 | 2:2 3:1 4:3 | 3:2 4:1 3:2 2:1 | 1:5 r:1',
+      C: '4:2 5:1 4:2 3:1 | 2:2 3:1 4:3 | 3:1 2:1 1:1 2:2 1:1 | 0:5 r:1',
+      B: '7:3 6:2 5:1 | 4:2 5:1 6:3 | 5:2 6:1 5:2 4:1 | 3:3 2:3' },
+    kok: { A: [0, 0, 3, 4], C: [0, 0, 4, 0], B: [0, 4, 3, 0] },
+    duzen: TEKRAR({ b: 'A', cal: [['tanbur', 0]], guc: .5 }, { b: 'C', cal: [['tanbur', 0]], guc: .6 }, { b: 'A', cal: [['ney', 1], ['tanbur', 0]], guc: .7 }, { b: 'C', cal: [['ney', 1], ['tanbur', 0]], guc: .7 },
+      { b: 'B', cal: [['kanun', 1]], guc: .8 }, { b: 'C', cal: [['kanun', 1]], guc: .8 }, { b: 'B', cal: [['ney', 1], ['kanun', 1]], guc: .9 }, { b: 'C', cal: [['ney', 1], ['tanbur', 0]], guc: .8 }) }); },
+  // Saray: hüseynî, ağır düyek; tören yürüyüşü
+  saray: () => parcaKur({ dizi: 'huseyni', usul: 'duyek', hiz: 68,
+    ezgi: {
+      A: '4:3 5:1 7:2 6:2 | 5:2 6:1 5:1 4:4 | 3:2 4:1 5:1 4:2 3:2 | 2:2 3:1 2:1 1:4',
+      C: '4:3 5:1 7:2 6:2 | 5:2 6:1 5:1 4:4 | 3:1 4:1 3:1 2:1 3:2 2:2 | 1:2 2:1 1:1 0:4',
+      B: '0:2 1:1 2:1 3:4 | 2:1 3:1 4:2 3:2 2:2 | 4:2 5:1 6:1 7:4 | 6:2 5:1 6:1 4:4' },
+    kok: { A: [0, 3, 3, 6], C: [0, 3, 3, 0], B: [0, 0, 3, 0] },
+    duzen: TEKRAR({ b: 'A', cal: [['ney', 0]], guc: .55 }, { b: 'C', cal: [['ney', 0]], guc: .65 }, { b: 'B', cal: [['kanun', 1]], guc: .7 }, { b: 'C', cal: [['ney', 0], ['kanun', 1]], guc: .75 }, { b: 'B', cal: [['ney', 0], ['tanbur', 0]], guc: .7 }, { b: 'C', cal: [['ney', 0], ['kanun', 1]], guc: .8 }) }),
+  // Kavram Sandığı: rast, sofyan; kanun önde, ney arkasında
+  kartlar: () => parcaKur({ kat: 1.7, dizi: 'rast', usul: 'sofyan', hiz: 74,
+    ezgi: {
+      A: '4:2 3:1 2:1 4:2 3:2 | 2:2 1:1 0:1 2:2 1:2 | 0:1 1:1 2:1 3:1 4:2 5:2 | 4:6 r:2',
+      C: '4:2 3:1 2:1 4:2 3:2 | 2:2 1:1 0:1 2:2 1:2 | 3:1 2:1 1:1 2:1 1:2 -1:2 | 0:6 r:2',
+      B: '7:2 6:1 5:1 7:2 6:2 | 5:2 4:1 3:1 5:2 4:2 | 3:1 4:1 5:1 4:1 3:2 2:2 | 1:3 2:1 1:4' },
+    kok: { A: [0, 2, 3, 4], C: [0, 2, 4, 0], B: [2, 5, 3, 4] },
+    duzen: TEKRAR({ b: 'A', cal: [['kanun', 1]], guc: 0 }, { b: 'C', cal: [['kanun', 1]], guc: .45 }, { b: 'B', cal: [['kanun', 1]], guc: .55 }, { b: 'C', cal: [['kanun', 1], ['ney', 1]], guc: .6 }, { b: 'B', cal: [['ney', 1], ['kanun', 1]], guc: .65 }, { b: 'C', cal: [['kanun', 1]], guc: .5 }) }),
+  // Nakkaş Sensin ve alay: hüseynî, aksak (9/8)
+  fasil: () => parcaKur({ dizi: 'huseyni', usul: 'aksak', hiz: 104,
+    ezgi: {
+      A: '4:2 4:1 5:1 4:2 3:3 | 2:2 3:1 4:1 3:2 2:3 | 3:2 3:1 4:1 3:2 2:3 | 1:2 2:1 1:1 0:5',
+      B: '7:2 7:1 6:1 5:2 4:3 | 5:2 6:1 5:1 4:2 3:3 | 4:2 5:1 4:1 3:2 2:3 | 1:2 2:1 1:1 0:5',
+      C: '0:1 1:1 2:1 3:1 4:2 4:3 | 5:1 4:1 3:1 4:1 2:2 2:3 | 3:1 2:1 1:1 2:1 3:2 2:1 1:2 | 1:2 2:1 1:1 0:5' },
+    kok: { A: [0, 0, 3, 0], B: [0, 3, 0, 0], C: [0, 0, 3, 0] },
+    duzen: TEKRAR({ b: 'A', cal: [['tanbur', 0]], guc: .7 }, { b: 'A', cal: [['tanbur', 0], ['kanun', 1]], guc: .85 }, { b: 'B', cal: [['kanun', 0], ['tanbur', 0]], guc: .9 }, { b: 'B', cal: [['ney', 0], ['kanun', 0]], guc: .9 }, { b: 'C', cal: [['tanbur', 0], ['kanun', 1]], guc: .85 }, { b: 'C', cal: [['ney', 0], ['tanbur', 0]], guc: .9 }, { b: 'A', cal: [['ney', 0], ['kanun', 0]], guc: 1 }) }),
+  // Gece şenliği ve kale: hüseynî, devr-i hindî (7/8)
+  gece: () => parcaKur({ kat: 1.15, dizi: 'huseyni', usul: 'hindi', hiz: 82, ek(t, k) { if (k % 23 === 11) cricket(t); },
+    ezgi: {
+      A: '0:1 2:1 3:1 4:2 4:2 | 5:1 4:1 3:1 4:4 | 4:1 5:1 4:1 3:2 2:2 | 3:1 2:1 1:1 2:4',
+      C: '0:1 2:1 3:1 4:2 4:2 | 5:1 4:1 3:1 4:4 | 4:1 3:1 2:1 3:1 2:1 1:2 | 0:6 r:1',
+      B: '7:3 6:2 5:2 | 6:1 5:1 4:1 5:4 | 5:1 4:1 3:1 4:2 3:2 | 2:1 3:1 2:1 1:4' },
+    kok: { A: [0, 3, 3, 0], C: [0, 3, 1, 0], B: [0, 3, 3, 1] },
+    duzen: TEKRAR({ b: 'A', cal: [['tanbur', 0]], guc: .5 }, { b: 'C', cal: [['tanbur', 0]], guc: .65 }, { b: 'A', cal: [['kanun', 1], ['tanbur', 0]], guc: .75 }, { b: 'C', cal: [['kanun', 1], ['tanbur', 0]], guc: .8 }, { b: 'B', cal: [['ney', 1]], guc: .85 }, { b: 'C', cal: [['ney', 1], ['kanun', 1]], guc: .9 }) }),
+  // Mehter: hüseynî, düyek; davul, kös, nakkare, zil ve çift zurna
+  mehter: () => parcaKur({ dizi: 'huseyni', usul: 'duyek', hiz: 104, vur: 'mehter',
+    ezgi: {
+      A: '4:2 4:1 3:1 4:2 5:2 | 4:2 3:1 2:1 3:4 | 3:2 3:1 2:1 3:2 4:2 | 3:2 2:1 1:1 2:4',
+      C: '4:2 4:1 3:1 4:2 5:2 | 4:2 3:1 2:1 3:4 | 2:2 3:1 4:1 3:2 2:2 | 1:2 2:1 1:1 0:4',
+      B: '7:2 7:1 6:1 7:4 | 6:2 5:1 6:1 4:4 | 5:2 6:1 5:1 4:2 3:2 | 2:2 3:1 2:1 4:4' },
+    kok: { A: [0, 3, 3, 0], C: [0, 3, 0, 0], B: [0, 0, 3, 0] },
+    duzen: TEKRAR({ b: 'A', cal: [['zurna', 0]], sus: true }, { b: 'C', cal: [['zurna', 0]], sus: true }, { b: 'B', cal: [['zurna', 0]], sus: true }, { b: 'C', cal: [['zurna', 0]], sus: true }) }),
 };
 function cricket(t) {
   const f = rnd(4200, 4800), p = rnd(-1, 1);
@@ -455,5 +498,14 @@ A.setMuted = m => {
   A.onchange && A.onchange(muted);
 };
 A.ctx = () => ctx;
+// yalnızca denemede: parçayı hoparlörsüz işleyip ses örneklerini verir (canlı çalma bozulmaz)
+A._ciz = async (ad, sn = 30, sr = 44100) => {
+  const eski = [ctx, master, musicBus, sfxBus, verb, comp, noiseBuf, muted], c = new OfflineAudioContext(2, sr * sn, sr);
+  muted = false; hatKur(c); const p = PIECES[ad](), adim = 60 / p.bpm / 4;
+  for (let n = 0, t = 0.05; t < sn - 0.1; n++, t += adim) p.step(t, n);
+  [ctx, master, musicBus, sfxBus, verb, comp, noiseBuf, muted] = eski; for (const k in waves) delete waves[k];
+  return { ses: await c.startRendering(), bpm: p.bpm, olcu: p.olcu, uzun: p.uzun };
+};
 window.NI = window.NI || {}; window.NI.audio = A;
+A._oku = oku; A._USUL = USUL;
 export default A;

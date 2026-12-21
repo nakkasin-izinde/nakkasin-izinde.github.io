@@ -1,4 +1,4 @@
-// Nakkaşın İzinde — 6. bölüm: Minyatürün içinde.
+// Nakkaşın İzinde — 6. bölüm: 3B Oyun.
 // Dört minyatür, bir murakka sayfası gibi yere serilir; resimlerdeki figürler ve nesneler resimde durdukları
 // noktada ayağa kalkar (açılır kitap gibi). Tepeden bakınca minyatürün kendisi görülür, yere inince içinde yürünür.
 // Dünyanın kenarı tezhipli bir cetvel; gece ile gündüz seçilir; uçulur; bölgelerde kısa görevler açılır.
@@ -164,7 +164,7 @@ export function mount(hedefEl) {
       </div>
       <div class="gz-giris">
         <div class="gz-yazi">
-          <h2 class="gz-baslik">Minyatürün içinde</h2>
+          <h2 class="gz-baslik">3B Oyun</h2>
           <p>Son kapı buraya açılıyor. Bu gece sahnesinde iki ateşçi fişek iskelesini yakıyor; yanda bir kale, önde bir ejderha, tepede seyirciler var.</p>
           <p class="gz-ozet">İçeri girince resim yere serilir ve figürler ayağa kalkar. Dört sayfadan geçip ejderhayı yenersen sayfanın kenarı açılır.</p>
           <p>İçine girince resim yere serilir ve içindeki her figür kendi yerinde ayağa kalkar. Dört minyatürden kurulan dört sayfadan geçeceksin. Her sayfa seni ancak işini bitirince bırakır. Sonuncusunda ejderhayı yenersen sayfanın kenarı aralanır; o ışık eve giden yol.</p>

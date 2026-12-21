@@ -1,4 +1,4 @@
-// Nakkaşın İzinde (Forty) — hikâye katmanı: ziyaretçi Levnî'nin sayfasına düşmüştür ve beş kapıdan geçerek eve dönmeye çalışır.
+// Nakkaşın İzinde (Forty) — hikâye katmanı: ziyaretçi Levnî'nin sayfasına düşmüştür ve altı kapıdan geçerek eve dönmeye çalışır.
 // Bu dosya her kapıya kendi atmosferini (renk, ışık, uçuşan şeyler) ve kısa bir eşik sahnesini ekler,
 // bölüm başlıklarına hikâyenin satırını yazar. İçeriğe dokunmaz; kilit ve anahtarlar anahtar.js'de.
 (function () {
@@ -11,15 +11,17 @@
   };
 
   var KAPI = {
-    hareketli: { no: 'Birinci kapı', yer: 'Haliç kıyısı', esik: 'Su kokusu, kürek sesleri. Düştüğün yer Haliç; şenlik çoktan başlamış.',
-      satir: 'Sayfaya düştüğün yer burası. Şenliği baştan sona izle; neye baktığını bilmeyen çıkış bulamaz.' },
-    sahneler: { no: 'İkinci kapı', yer: 'Sarayın merdiveni', esik: 'Mermer basamaklar, mum ışığı. Burada her ayrıntı bir şey anlatıyor.',
+    girizgah: { no: 'Birinci kapı', yer: 'Kitabın ilk yaprağı', esik: 'Mürekkep kokusu, âharlı kâğıt. Düştüğün yer bir şenlik kitabının ilk yaprağı.',
+      satir: 'Sayfaya düştüğün yer burası. Çıkmadan önce hangi kitabın içinde olduğunu öğren: kim yazdı, kim çizdi, neyi anlatıyor.' },
+    hareketli: { no: 'İkinci kapı', yer: 'Haliç kıyısı', esik: 'Su kokusu, kürek sesleri. Burası Haliç; şenlik çoktan başlamış.',
+      satir: 'Sayfa kıpırdamaya başladı. Şenliği baştan sona izle; neye baktığını bilmeyen çıkış bulamaz.' },
+    sahneler: { no: 'Üçüncü kapı', yer: 'Sarayın merdiveni', esik: 'Mermer basamaklar, mum ışığı. Burada her ayrıntı bir şey anlatıyor.',
       satir: 'Mum ışığında dört sayfa açık duruyor. Nakkaş her ayrıntıyı bir sebeple çizdi; büyüteçle bak, sayfanın anlattığını oku.' },
-    kartlar: { no: 'Üçüncü kapı', yer: 'Yıldızlı gece', esik: 'Gece çöktü. Gökteki her yıldız bu dünyada bir kelime.',
+    kartlar: { no: 'Dördüncü kapı', yer: 'Yıldızlı gece', esik: 'Gece çöktü. Gökteki her yıldız bu dünyada bir kelime.',
       satir: 'Her kart bu dünyada bir şeyin adı. Adlarını bilmeyen buradan çıkamaz.' },
-    atolye: { no: 'Dördüncü kapı', yer: 'Nakkaşhane', esik: 'Boyalar ezilmiş, fırça kurumamış. Nakkaş yok; masası senin.',
+    atolye: { no: 'Beşinci kapı', yer: 'Nakkaşhane', esik: 'Boyalar ezilmiş, fırça kurumamış. Nakkaş yok; masası senin.',
       satir: 'Levnî’nin masası boş. Bir sahne kur ve onu bir nakkaş gibi oku; kendi sahnesini çizen, sayfanın içinden geçebilir.' },
-    gezinti: { no: 'Beşinci kapı', yer: 'Minyatürün içi', esik: 'Sayfanın en içi. Ejderhayı geçersen kenarda bir ışık açılacak.',
+    gezinti: { no: 'Altıncı kapı', yer: 'Minyatürün içi', esik: 'Sayfanın en içi. Ejderhayı geçersen kenarda bir ışık açılacak.',
       satir: 'Dört sayfadan geç, ejderhayı yen ve açılan ışığa yürü. Işıktan geçen eve döner.' },
   };
 
@@ -41,7 +43,7 @@
     kart.insertBefore(u, kart.querySelector('.kapi-baslik'));
   });
 
-  /* ---------- eve dönüş: beş anahtar alınınca site gün ışığına döner ---------- */
+  /* ---------- eve dönüş: altı anahtar alınınca site gün ışığına döner ---------- */
   var kapilarP = document.querySelector('#kapilar .bolum-bas p');
   var kapilarAsil = kapilarP ? kapilarP.textContent : '';
   function anahtarSay() { try { return (JSON.parse(store.get('ni-anahtar') || '[]') || []).length; } catch (e) { return 0; } }
@@ -54,15 +56,15 @@
     if (ustSag) ustSag.insertBefore(ustAnahtar, ustSag.firstChild); else sesDugme.parentNode.insertBefore(ustAnahtar, sesDugme);
   }
   function donusDenetle() {
-    var n = anahtarSay(), dondu = n >= 5;
+    var n = anahtarSay(), dondu = n >= 6;
     if (ustAnahtar) {
-      ustAnahtar.querySelector('b').textContent = n + '/5';
-      var et = dondu ? 'Beş anahtar sende: eve döndün' : 'Eve dönüşe ' + (5 - n) + ' anahtar kaldı';
+      ustAnahtar.querySelector('b').textContent = n + '/6';
+      var et = dondu ? 'Altı anahtar sende: eve döndün' : 'Eve dönüşe ' + (6 - n) + ' anahtar kaldı';
       ustAnahtar.title = et; ustAnahtar.setAttribute('aria-label', et);
     }
     html.classList.toggle('donus', dondu);
     if (kapilarP) kapilarP.textContent = dondu
-      ? 'Beş anahtar sende. Kitap masanda açık duruyor; istediğin sayfaya yeniden girebilirsin, artık çıkışı biliyorsun.'
+      ? 'Altı anahtar sende. Kitap masanda açık duruyor; istediğin sayfaya yeniden girebilirsin, artık çıkışı biliyorsun.'
       : kapilarAsil;
   }
   donusDenetle();
@@ -89,6 +91,7 @@
   // her kapıda uçuşan şey
   var TUR = {
     ev: { n: 14, yeni: function () { return { x: rnd(0, W), y: rnd(0, H), vx: rnd(-4, 4), vy: rnd(-10, -3), r: rnd(0.8, 2), f: rnd(0, 6.3), renk: '232,207,134' }; } },
+    girizgah: { n: 16, yeni: function () { return { x: rnd(0, W), y: rnd(0, H), vx: rnd(-4, 4), vy: rnd(-7, -2), r: rnd(0.8, 2.2), f: rnd(0, 6.3), renk: rnd(0, 1) < 0.7 ? '236,204,140' : '214,120,84' }; } },
     hareketli: { n: 18, yeni: function () { return { x: rnd(0, W), y: rnd(H * 0.35, H), vx: rnd(6, 16), vy: rnd(-6, -1), r: rnd(1, 2.4), f: rnd(0, 6.3), renk: rnd(0, 1) < 0.6 ? '150,226,214' : '240,250,245', cizgi: rnd(0, 1) < 0.5 }; } },
     sahneler: { n: 22, yeni: function () { return { x: rnd(0, W), y: rnd(0, H), vx: rnd(-3, 3), vy: rnd(-4, 2), r: rnd(0.8, 2.2), f: rnd(0, 6.3), renk: rnd(0, 1) < 0.5 ? '255,196,120' : '240,170,90' }; } },
     kartlar: { n: 26, yeni: function () { return { x: rnd(0, W), y: rnd(0, H * 0.9), vx: 0, vy: 0, r: rnd(0.8, 2), f: rnd(0, 6.3), renk: rnd(0, 1) < 0.7 ? '240,214,142' : '255,255,255', yildiz: true }; } },
@@ -134,7 +137,7 @@
   function baslat() { if (!raf && calisabilir()) { son = 0; raf = requestAnimationFrame(ciz); } }
 
   /* ---------- kapıda ilerleyince sayfa karşılık verir: kenarlardan kapının renginde bir parıltı ---------- */
-  var RENK = { hareketli: '150,226,214', sahneler: '255,196,120', kartlar: '255,236,170', atolye: '232,190,100', gezinti: '255,180,90' };
+  var RENK = { girizgah: '236,204,140', hareketli: '150,226,214', sahneler: '255,196,120', kartlar: '255,236,170', atolye: '232,190,100', gezinti: '255,180,90' };
   addEventListener('ni:ilerleme', function (e) {
     var ad = e.detail && e.detail.ad; if (az || ad !== tur || !RENK[ad]) return;
     var n = telefon ? 8 : 16;

@@ -1,4 +1,4 @@
-// 2. bölüm: Minyatür sahneleri — âhar kâğıt üstünde açık kitap; büyüteç, işaretler, sayfa çevirme.
+// 3. bölüm: Nakış Rehberi — âhar kâğıt üstünde açık kitap; büyüteç, işaretler, sayfa çevirme.
 import audio from './audio.js';
 import { reduced, kosebentSVG } from './fx.js';
 

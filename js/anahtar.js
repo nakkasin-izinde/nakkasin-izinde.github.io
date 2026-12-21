@@ -3,9 +3,10 @@
 // tek fark, anahtarla gezide kilitli kapıdan içeri girilemez.
 import audio from './audio.js';
 
-const SIRA = ['hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti'];
-const AD = { hareketli: 'Hareketli minyatürler', sahneler: 'Sahneler', kartlar: 'Kavram kartları', atolye: 'Minyatür atölyesi', gezinti: 'Minyatürün içinde' };
+const SIRA = ['girizgah', 'hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti'];
+const AD = { girizgah: 'Girizgâh', hareketli: 'Canlı Nakış', sahneler: 'Nakış Rehberi', kartlar: 'Kavram Sandığı', atolye: 'Nakkaş Sensin', gezinti: '3B Oyun' };
 const GOREV = {
+  girizgah: 'Beş yaprağı oku, sonda resmi aç',
   hareketli: 'Haliç videosunu sonuna kadar izle',
   sahneler: 'Dört minyatürün sayfasını da aç',
   kartlar: 'Altı kavram kartını çevir',
@@ -13,21 +14,23 @@ const GOREV = {
   gezinti: 'Ejderhayı yen, ışıktan geçip eve dön',
 };
 // Hikâye: ziyaretçi Levnî'nin sayfasına düşmüştür; her kapı bir şey öğretir ve bir anahtar verir,
-// beşinci kapının sonunda sayfadan çıkılır.
+// altıncı kapının sonunda sayfadan çıkılır.
 export const HIKAYE = {
-  hareketli: { no: 'Birinci kapı', yer: 'Haliç kıyısı', anahtar: 'Haliç’in sesi artık yabancı değil. Sayfa seni fark etti; ikinci kapı sarayın merdivenine açılıyor.' },
-  sahneler: { no: 'İkinci kapı', yer: 'Sarayın merdiveni', anahtar: 'Sayfayı okumayı öğrendin. Mumlar sönüyor, gece çöküyor; üçüncü kapı yıldızlara açılıyor.' },
-  kartlar: { no: 'Üçüncü kapı', yer: 'Yıldızlı gece', anahtar: 'Bu dünyanın kelimeleri artık sende. Dördüncü kapının ardında nakkaşın boş masası bekliyor.' },
-  atolye: { no: 'Dördüncü kapı', yer: 'Nakkaşhane', anahtar: 'Kendi sahneni çizdin ve sayfa seni tanıdı. Son kapı minyatürün içine, çıkışa açılıyor.' },
-  gezinti: { no: 'Beşinci kapı', yer: 'Minyatürün içi', anahtar: 'Ejderha düştü, sayfanın kenarı aralandı ve ışıktan geçtin.' },
+  girizgah: { no: 'Birinci kapı', yer: 'Kitabın ilk yaprağı', anahtar: 'Artık hangi kitabın içinde olduğunu biliyorsun. Sayfa seni fark etti; ikinci kapı Haliç kıyısına açılıyor.' },
+  hareketli: { no: 'İkinci kapı', yer: 'Haliç kıyısı', anahtar: 'Haliç’in sesi artık yabancı değil. Üçüncü kapı sarayın merdivenine açılıyor.' },
+  sahneler: { no: 'Üçüncü kapı', yer: 'Sarayın merdiveni', anahtar: 'Sayfayı okumayı öğrendin. Mumlar sönüyor, gece çöküyor; dördüncü kapı yıldızlara açılıyor.' },
+  kartlar: { no: 'Dördüncü kapı', yer: 'Yıldızlı gece', anahtar: 'Bu dünyanın kelimeleri artık sende. Beşinci kapının ardında nakkaşın boş masası bekliyor.' },
+  atolye: { no: 'Beşinci kapı', yer: 'Nakkaşhane', anahtar: 'Kendi sahneni çizdin ve sayfa seni tanıdı. Son kapı minyatürün içine, çıkışa açılıyor.' },
+  gezinti: { no: 'Altıncı kapı', yer: 'Minyatürün içi', anahtar: 'Ejderha düştü, sayfanın kenarı aralandı ve ışıktan geçtin.' },
 };
 const DEFTER = [
   'Sayfanın içindesin. Kapılar kilitli.',
   'Bir anahtar. Sayfa seni fark etti.',
-  'İki anahtar. Gece yaklaşıyor.',
-  'Üç anahtar. Bu dünyanın kelimeleri sende.',
-  'Dört anahtar. Son kapı aralandı.',
-  'Beş anahtar. Eve döndün.',
+  'İki anahtar. Şenliğin sesi yakında.',
+  'Üç anahtar. Gece yaklaşıyor.',
+  'Dört anahtar. Bu dünyanın kelimeleri sende.',
+  'Beş anahtar. Son kapı aralandı.',
+  'Altı anahtar. Eve döndün.',
 ];
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -47,7 +50,7 @@ export const sira = SIRA;
 export function modu() { return mod; }
 export function acikMi(ad) {
   const i = SIRA.indexOf(ad);
-  return i <= 0 || mod === 'serbest' || kazanilan.has(SIRA[i - 1]);
+  return i <= 0 || mod === 'serbest' || kazanilan.has(ad) || kazanilan.has(SIRA[i - 1]);
 }
 function kaydet() { store.set('ni-anahtar', JSON.stringify([...kazanilan])); }
 
@@ -154,10 +157,10 @@ function anahtarGoster(ad, sonraki) {
     p.classList.add('ap-son');
     baslik = 'Eve döndün';
     metin = 'Işık söndüğünde masandaydın. Kitap hâlâ açıktı ve Levnî’nin şenliği sayfada duruyordu. Ama artık o sayfada neler olduğunu biliyorsun: Haliç’te ipteki cambazları, alayda yürüyen fili, merdivende bekleyen erkânı, gece uyanan ejderhayı.';
-    alt = '1720 İstanbul’undan dönüş · beş anahtar';
+    alt = '1720 İstanbul’undan dönüş · altı anahtar';
   } else if (ad === 'gezinti') {
     baslik = 'Işık seni geri bıraktı';
-    metin = `Çıkışı buldun ama ${eksik} anahtar eksik. Eksik kapılara dön; beş anahtar tamamlanınca ışık seni eve götürür.`;
+    metin = `Çıkışı buldun ama ${eksik} anahtar eksik. Eksik kapılara dön; altı anahtar tamamlanınca ışık seni eve götürür.`;
   } else {
     baslik = `${h.no || 'Bir kapı'}: anahtar senin`;
     metin = h.anahtar || `${AD[ad]} tamam.`;
@@ -182,7 +185,7 @@ function anahtarGoster(ad, sonraki) {
   $('.ap-git', p).addEventListener('click', () => {
     kapat();
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
-    setTimeout(() => { location.hash = 'kapilar'; }, reduced() ? 0 : 260);
+    setTimeout(() => { location.hash = 'kapilar'; if (hepsi) window.dispatchEvent(new CustomEvent('ni:bitti')); }, reduced() ? 0 : 260);
   });
   try { audio.unlock(); audio.sfx('zil', { gain: 0.14 }); setTimeout(() => audio.sfx('ding', { gain: 0.2 }), 380); } catch (e) {}
   requestAnimationFrame(() => p.classList.add('acik'));
@@ -269,7 +272,7 @@ function modSec(m, sessiz) {
   mod = m; store.set('ni-mod', m); kapilariCiz();
   if (!sessiz) {
     try { audio.sfx('tik', { gain: 0.16 }); } catch (e) {}
-    const u = $('.mod-uyari'); if (u) { u.textContent = m === 'kilit' ? 'Kapılar birer birer açılır. Her kapı bir anahtar verir.' : 'Bütün kapılar açık. Eve dönmek yine beş anahtar ister.'; u.classList.add('gor'); clearTimeout(uyariT); uyariT = setTimeout(() => u.classList.remove('gor'), 3200); }
+    const u = $('.mod-uyari'); if (u) { u.textContent = m === 'kilit' ? 'Kapılar birer birer açılır. Her kapı bir anahtar verir.' : 'Bütün kapılar açık. Eve dönmek yine altı anahtar ister.'; u.classList.add('gor'); clearTimeout(uyariT); uyariT = setTimeout(() => u.classList.remove('gor'), 3200); }
   }
 }
 export function _anahtarTest() { return { mod, kazanilan: [...kazanilan], acikMi, kazan, bekleyen }; }

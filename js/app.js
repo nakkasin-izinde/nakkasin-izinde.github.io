@@ -3,13 +3,15 @@ import audio from './audio.js';
 import { kapakKur } from './kapak.js';
 import { inkWrite, boyut, reduced, semseSVG, salbekSVG, kosebentSVG, cicekKoseSVG, ayracSVG } from './fx.js';
 import { kur as lugatKur } from './lugat.js';
+import * as s0 from './s0-girizgah.js';
 import * as s1 from './s1-hareketli.js';
 import * as s2 from './s2-sahneler.js';
 import * as s3 from './s3-kartlar.js';
 import * as anahtar from './anahtar.js';
+import * as anket from './anket.js';
 
 // Yayın adresi belli olunca buraya yazılır; karekod bu adresten üretilir.
-const SITE_URL = /^https?:$/.test(location.protocol) ? location.origin + '/' : ''; // karekod sitenin kendi adresini gösterir
+const SITE_URL = /^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, '') : ''; // karekod sitenin kendi adresini gösterir
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -32,11 +34,11 @@ async function yukle(asil, ornek) {
 }
 
 /* ---------------- Bölümler ve modüller ---------------- */
-const SAYFALAR = ['hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti', 'hakkimizda'];
-const SIRA = ['hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti'];
-const AD = { hareketli: 'Hareketli minyatürler', sahneler: 'Sahneler', kartlar: 'Kavram kartları', atolye: 'Minyatür atölyesi', gezinti: 'Minyatürün içinde', hakkimizda: 'Hakkımızda' };
-const MUZIK = { giris: 'ney', sahneler: 'saray', kartlar: 'kartlar', hakkimizda: 'ney' };
-const MODUL = { hareketli: s1, sahneler: s2, kartlar: s3 };
+const SAYFALAR = ['girizgah', 'hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti', 'hakkimizda'];
+const SIRA = ['girizgah', 'hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti'];
+const AD = { girizgah: 'Girizgâh: Nesir ve Sûrnâme', hareketli: 'Canlı Nakış', sahneler: 'Nakış Rehberi', kartlar: 'Kavram Sandığı', atolye: 'Nakkaş Sensin', gezinti: '3B Oyun', hakkimizda: 'Hakkımızda' };
+const MUZIK = { giris: 'ney', girizgah: 'girizgah', sahneler: 'saray', kartlar: 'kartlar', hakkimizda: 'ney' };
+const MODUL = { girizgah: s0, hareketli: s1, sahneler: s2, kartlar: s3 };
 const sonEfekt = {};
 
 function guvenli(fn) { try { fn && fn(); } catch (e) { console.warn(e); } }
@@ -100,6 +102,7 @@ function kapiyiAc(sesli) {
     setTimeout(() => {
       kapi.hidden = true;
       basla();
+      guvenli(() => anket.acilista()); // giriş anketi: siteye girmeden önce bir kez sorulur
     }, reduced() ? 10 : 450);
   }, sure);
 }
@@ -262,7 +265,7 @@ function kaynakEkle(liste) {
    Seçilen kapının kemeri büyüyerek ekranı kaplar: önce kapıya özgü hareket
    (perde açılır, kartlar savrulur, büyüteç yaklaşır…), eşikte kapının kendi
    sesi, ardından bölümün müziği. Yalnızca transform ve opacity kullanılır. */
-const KAPI_MUZIK = { hareketli: 'halic', sahneler: 'saray', kartlar: 'kartlar', atolye: 'fasil', gezinti: 'gece' };
+const KAPI_MUZIK = { girizgah: 'girizgah', hareketli: 'halic', sahneler: 'saray', kartlar: 'kartlar', atolye: 'fasil', gezinti: 'gece' };
 let iceriT = 0;
 function kapidanGir(e) {
   const a = e.target.closest && e.target.closest('.kapi-kart');
@@ -352,6 +355,7 @@ async function hazirla() {
   sesDugmesi();
 
   guvenli(() => anahtar.kur());
+  guvenli(() => anket.kur());
   { const h = hashAd(); gorunurluk(SAYFALAR.includes(h) && anahtar.acikMi(h) ? h : 'giris'); }
   addEventListener('ni:kart', e => { if (aktif !== 'kartlar') guvenli(() => yanKartAc(+(e.detail && e.detail.no))); });
   addEventListener('ni:minyatur', () => sayfayaGec('sahneler'));
@@ -370,6 +374,7 @@ async function hazirla() {
   window.NI = window.NI || {}; window.NI.veri = veriler;
   if (sh.ornek || mz.ornek) console.info('Nakkaşın İzinde: örnek veri kullanılıyor', veriler.ornek);
 
+  guvenli(() => s0.mount($('[data-mount="girizgah"]'), veriler));
   guvenli(() => s1.mount($('[data-mount="hareketli"]'), veriler));
   guvenli(() => s2.mount($('[data-mount="sahneler"]'), veriler));
   guvenli(() => s3.mount($('[data-mount="kartlar"]'), veriler));

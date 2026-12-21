@@ -1,4 +1,4 @@
-// 3. bölüm: Etkileşimli kavram kartları — ekibin tasarımı: lacivert zemin, âhar kart, varak çerçeve.
+// 4. bölüm: Kavram Sandığı, dönen kavram kartları — ekibin tasarımı: lacivert zemin, âhar kart, varak çerçeve.
 import audio from './audio.js';
 import { lobedPath, RUMI, reduced } from './fx.js';
 

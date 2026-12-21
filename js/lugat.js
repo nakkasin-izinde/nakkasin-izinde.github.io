@@ -4,12 +4,12 @@
 import audio from './audio.js';
 
 const KOKLER = [
-  '[data-mount="hareketli"]', '[data-mount="sahneler"]', '[data-mount="kartlar"]', '[data-mount="mazmun"]',
+  '[data-mount="girizgah"]', '[data-mount="hareketli"]', '[data-mount="sahneler"]', '[data-mount="kartlar"]', '[data-mount="mazmun"]',
   '.bolum-bas p', '.giris-sunus', '.hk-ana', '.hk-yan',
 ];
 // bu öğelerin içindeki metne dokunulmaz
-const DISLA = 'a,button,h1,h2,h3,h4,label,input,textarea,select,script,style,svg,canvas,video,figcaption,.gizli,.murekkep,.lugat,.kunye,.kaynakca,.s2-balon,.s2-sekme,.s1-serit,.s3-suzgec,.s4-sekme,.s4-bag,.s4-sayi,.s4-gez,.aruz-beyit,.aruz-kalip,.aruz-kunye,.aruz-dinle,.sn-etiket,.sn-kunye,.teyit,[data-lugat-yok]';
-const BLOK = '.kart-arka,.beyit,.s4-yaka,.s4-giris,.s2-sayfa,.sn-kutu,.bolum-bas,.aruz-giris,.aruz-alt,.s1-hikaye,.hk-ana,.hk-yan,.giris-sunus,[data-mount]';
+const DISLA = 'a,button,.gr-alinti,.gr-karsi,.anket,h1,h2,h3,h4,label,input,textarea,select,script,style,svg,canvas,video,figcaption,.gizli,.murekkep,.lugat,.kunye,.kaynakca,.s2-balon,.s2-sekme,.s1-serit,.s3-suzgec,.s4-sekme,.s4-bag,.s4-sayi,.s4-gez,.aruz-beyit,.aruz-kalip,.aruz-kunye,.aruz-dinle,.sn-etiket,.sn-kunye,.teyit,[data-lugat-yok]';
+const BLOK = '.gr-yaprak,.kart-arka,.beyit,.s4-yaka,.s4-giris,.s2-sayfa,.sn-kutu,.bolum-bas,.aruz-giris,.aruz-alt,.s1-hikaye,.hk-ana,.hk-yan,.giris-sunus,[data-mount]';
 const HARF = 'A-Za-zÇĞİÖŞÜÂÎÛçğıöşüâîûāīūḥṣẓżḳṭẕṡġḫ';
 
 let sozluk = [], bul = null, formHarita = new Map(), kaynakAd = {}, not = null, acik = null, sabit = false, gosterT = 0, gizleT = 0, sonTik = 0, sayac = 0;

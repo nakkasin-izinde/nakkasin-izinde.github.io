@@ -1,4 +1,4 @@
-// 1. bölüm: Hareketli minyatürler — hayal perdesi sahnesi.
+// 2. bölüm: Canlı Nakış — hayal perdesi sahnesi.
 // Haliç için ekibin yapay zekâ ile hareketlendirdiği video; diğer dördü için canvas canlandırma.
 import audio from './audio.js';
 import { inkWrite, inkCancel, reduced } from './fx.js';

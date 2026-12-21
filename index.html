@@ -6,7 +6,7 @@
 (function(){var h=document.documentElement,n=navigator;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||(n.connection&&n.connection.saveData)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=4))h.classList.add('yavas');}catch(e){}
 addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s(t){if(l)f.push(t-l);l=t;if(f.length<90&&!document.hidden)requestAnimationFrame(s);else if(f.length>=60){f.sort(function(a,b){return a-b});if(f[f.length>>1]>25)h.classList.add('yavas');}}requestAnimationFrame(s);},2500);});})();</script>
 <title>Nakkaşın İzinde</title>
-<meta name="claude:search" content="Nakkaşın İzinde, Sûrnâme-i Vehbî ve Levnî'nin minyatürleri üzerinden Divan edebiyatını anlatan beş bölümlü etkileşimli bir lise projesi sitesidir. Ziyaretçi hareketlendirilmiş minyatürleri izler, sahneleri büyüteçle okur, dönen kavram kartlarını çevirir, kendi sahnesini kurar ve minyatürün içinde üç boyutlu gezinir. Tezhipli bir kitap kapağıyla açılır; gece laciverdi, âhar kâğıt ve varak altın renklerinde, tarayıcıda sentezlenen dönem müziği ve ses efektleriyle.">
+<meta name="claude:search" content="Nakkaşın İzinde, Sûrnâme-i Vehbî ve Levnî'nin minyatürleri üzerinden Divan edebiyatını anlatan altı bölümlü etkileşimli bir lise projesi sitesidir. Ziyaretçi nesri ve sûrnâmeyi tanır, hareketlendirilmiş minyatürleri izler, sahneleri büyüteçle okur, dönen kavram kartlarını çevirir, kendi sahnesini kurar ve minyatürün içinde üç boyutlu gezinir. Tezhipli bir kitap kapağıyla açılır; gece laciverdi, âhar kâğıt ve varak altın renklerinde, tarayıcıda sentezlenen dönem müziği ve ses efektleriyle.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c1830">
 <link rel="icon" href="data:,">
@@ -28,13 +28,15 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
 <link rel="stylesheet" href="css/hikaye.css">
 <link rel="stylesheet" href="css/tahrir.css">
 <link rel="stylesheet" href="css/hareket.css">
+<link rel="stylesheet" href="css/girizgah.css">
+<link rel="stylesheet" href="css/anket.css">
 </head>
 <body class="kapali forty">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <linearGradient id="varakG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d98f"/><stop offset=".45" stop-color="#c9a24a"/><stop offset=".7" stop-color="#9c7a2c"/><stop offset="1" stop-color="#e3c46e"/></linearGradient>
 </defs></svg>
 
-<a class="atla" href="#hareketli">İçeriğe geç</a>
+<a class="atla" href="#girizgah">İçeriğe geç</a>
 
 <!-- Açılış perdesi: nakkaş önce tahrir çeker, sonra boyar (tıkla ya da bir tuşa bas: atlanır) -->
 <div class="tahrir" id="tahrir" aria-hidden="true">
@@ -57,12 +59,12 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
   </div>
   <div class="kapi-alt">
     <svg class="kapi-ayrac" viewBox="0 0 160 14" aria-hidden="true"><path d="M2 7h58M100 7h58" stroke="#b5452c" stroke-width="1.4"/><circle cx="66" cy="7" r="2.2" fill="#b5452c"/><circle cx="94" cy="7" r="2.2" fill="#b5452c"/><path d="M80 1l9 6-9 6-9-6z" fill="#b5452c"/></svg>
-    <p class="kapi-sunus">1720 İstanbul. Levnî'nin sayfasına düştün; eve dönüş beş kapının ardında.</p>
+    <p class="kapi-sunus">1720 İstanbul. Levnî'nin sayfasına düştün; eve dönüş altı kapının ardında.</p>
     <div class="kapi-dugmeler">
       <button type="button" class="dugme altin" data-gir="ses" data-mod="kilit">Hikâyeyle gez</button>
       <button type="button" class="dugme" data-gir="ses" data-mod="serbest">Serbest gez</button>
     </div>
-    <p class="kapi-mod-not">Hikâyede kapılar birer birer açılır. Serbest gezide hepsi açık, ama eve dönmek yine beş anahtar ister.</p>
+    <p class="kapi-mod-not">Hikâyede kapılar birer birer açılır. Serbest gezide hepsi açık, ama eve dönmek yine altı anahtar ister.</p>
   </div>
 </div>
 
@@ -81,12 +83,14 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
     <p class="menu-bas">Nakkaşın İzinde</p>
     <nav aria-label="Bölümler"><ul class="ust-nav menu-linkler">
       <li><a href="#giris">Ana sayfa</a></li>
-      <li><a href="#hareketli">Hareketli minyatürler</a></li>
-      <li><a href="#sahneler">Sahneler</a></li>
-      <li><a href="#kartlar">Kavram kartları</a></li>
-      <li><a href="#atolye">Minyatür atölyesi</a></li>
-      <li><a href="#gezinti">Minyatürün içinde</a></li>
+      <li><a href="#girizgah">Girizgâh: Nesir ve Sûrnâme</a></li>
+      <li><a href="#hareketli">Canlı Nakış</a></li>
+      <li><a href="#sahneler">Nakış Rehberi</a></li>
+      <li><a href="#kartlar">Kavram Sandığı</a></li>
+      <li><a href="#atolye">Nakkaş Sensin</a></li>
+      <li><a href="#gezinti">3B Oyun</a></li>
       <li><a href="#hakkimizda">Hakkımızda</a></li>
+      <li><a href="#cikis-anketi" data-anket="cikis">Çıkış anketi</a></li>
     </ul></nav>
     <button type="button" class="menu-kapat" aria-label="Menüyü kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -112,7 +116,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
       <p class="giris-sunus">1720'de İstanbul'da on beş gün süren bir şenlik yapıldı. Vehbî bu şenliği nesirle yazdı, Levnî resmetti. Sen o sayfaya fazla yakından baktın ve sayfa seni içine aldı. Eve dönmenin tek yolu sayfaları tanımak.</p>
       <div class="giris-dugmeler">
         <a class="dugme altin" href="#kapilar">Çıkış yolunu ara</a>
-        <a class="dugme" href="#hareketli">Birinci kapıdan başla</a>
+        <a class="dugme" href="#girizgah">Birinci kapıdan başla</a>
       </div>
     </div>
   </div>
@@ -123,33 +127,50 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
   <div class="bolum-ic">
     <header class="bolum-bas">
       <h2 id="kapilar-baslik">Sûr meydanı</h2>
-      <p>Beş kapı, beş anahtar. Her kapı şenliğin bir köşesini öğretir; beşincinin ardında eve dönüş var.</p>
+      <p>Altı kapı, altı anahtar. Her kapı şenliğin bir köşesini öğretir; altıncının ardında eve dönüş var.</p>
     </header>
     <ul class="kapi-listesi">
-      <li class="karo karo-hareketli"><span class="karo-resim" aria-hidden="true" style="background-image:url(assets/forty/t-halic.webp)"></span><a class="kapi-kart k-hareketli" href="#hareketli" style="--i:0">
+      <li class="karo karo-girizgah"><span class="karo-resim" aria-hidden="true" style="background-image:url(assets/forty/b-giris.webp)"></span><a class="kapi-kart k-girizgah" href="#girizgah" style="--i:0">
+        <span class="kapi-cerceve"><span class="kapi-resim m-yarim"><span class="kitap" aria-hidden="true"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M100 24C78 8 42 8 10 18v112c32-10 68-10 90 6 22-16 58-16 90-6V18C158 8 122 8 100 24z" fill="#6e1f17"/><path d="M100 28C80 14 46 13 17 22v101c30-8 63-8 83 6z" fill="#f6e9c9"/><path d="M100 28c20-14 54-15 83-6v101c-30-8-63-8-83 6z" fill="#efdcb2"/><path d="M100 28v101" stroke="#a98a4e" stroke-width="1.4"/><g fill="none" stroke="#2b2a3a" stroke-width="2.2" stroke-linecap="round"><path class="satir" d="M28 38c18-4 40-4 60 3"/><path class="satir" d="M28 52c18-4 40-4 60 3"/><path class="satir" d="M28 66c18-4 40-4 60 3"/><path class="satir" d="M28 80c18-4 40-4 60 3"/><path class="satir" d="M28 94c12-3 26-3 40 0"/></g><g fill="none" stroke="#c39a52" stroke-width="2"><path d="M114 40c18-7 38-8 58-5v70c-20-3-40-2-58 5z"/></g><path d="M143 52c8 7 12 14 12 20s-4 13-12 20c-8-7-12-14-12-20s4-13 12-20z" fill="#b5452c"/><path d="M143 60c4 4 6 8 6 12s-2 8-6 12c-4-4-6-8-6-12s2-8 6-12z" fill="#e8cf86"/></svg></span></span><svg class="kemer-cizgi" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 400V150A150 150 0 0 1 300 150V400Z"/></svg></span>
+        <span class="kapi-baslik">Girizgâh: Nesir ve Sûrnâme</span><span class="kapi-not">Kitabın ilk yaprağını çevir, nesirle tanış.</span><span class="kapi-gir" aria-hidden="true">Kapıdan gir</span></a></li>
+      <li class="karo karo-hareketli"><span class="karo-resim" aria-hidden="true" style="background-image:url(assets/forty/t-halic.webp)"></span><a class="kapi-kart k-hareketli" href="#hareketli" style="--i:1">
         <span class="kapi-cerceve"><span class="kapi-resim m-yarim"><img src="assets/kapi/halic.webp" alt="" loading="lazy" decoding="async"><span class="perde sol"></span><span class="perde sag"></span><span class="sacak"></span><span class="oynat" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1f2d5a" stroke="#e0b456" stroke-width="2"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#e0b456" stroke-width=".8" stroke-dasharray="1.6 2.2"/><path d="M16 12.5l11 7.5-11 7.5z" fill="#f3e1bc"/></svg></span></span><svg class="kemer-cizgi" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 400V150A150 150 0 0 1 300 150V400Z"/></svg></span>
-        <span class="kapi-baslik">Hareketli minyatürler</span><span class="kapi-not">Perde açılır, minyatür canlanır.</span><span class="kapi-gir" aria-hidden="true">Kapıdan gir</span></a></li>
-      <li class="karo karo-sahneler"><span class="karo-resim" aria-hidden="true" style="background-image:url(assets/forty/t-merdiven.webp)"></span><a class="kapi-kart k-sahneler" href="#sahneler" style="--i:1">
+        <span class="kapi-baslik">Canlı Nakış</span><span class="kapi-not">Perde açılır, minyatür canlanır.</span><span class="kapi-gir" aria-hidden="true">Kapıdan gir</span></a></li>
+      <li class="karo karo-sahneler"><span class="karo-resim" aria-hidden="true" style="background-image:url(assets/forty/t-merdiven.webp)"></span><a class="kapi-kart k-sahneler" href="#sahneler" style="--i:2">
         <span class="kapi-cerceve"><span class="kapi-resim m-basik"><img decoding="async" src="assets/kart/kucuk-merdiven.webp" alt="" loading="lazy"><span class="lup" aria-hidden="true"><span class="lup-cam"></span><svg class="lup-cerceve" viewBox="0 0 100 130"><path d="M62 84l22 34" stroke="#5a3b12" stroke-width="11" stroke-linecap="round"/><path d="M62 84l22 34" stroke="#b5452c" stroke-width="6" stroke-linecap="round"/><path d="M70 96l5 8" stroke="#e8cf86" stroke-width="2.4"/><circle cx="44" cy="48" r="40" fill="none" stroke="#6b4f1a" stroke-width="7"/><circle cx="44" cy="48" r="40" fill="none" stroke="#e8cf86" stroke-width="2.4"/><circle cx="44" cy="48" r="35.5" fill="none" stroke="#c39a52" stroke-width="1"/><path d="M22 30a28 28 0 0 1 22-10" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.4" stroke-linecap="round"/></svg></span></span><svg class="kemer-cizgi" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 400.0V96.2Q4 41.5 70 28.4Q128 17.5 150 0.0Q172 17.5 230 28.4Q296 41.5 300 96.2V400.0Z"/></svg><svg class="kemer-cizgi ic" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 400.0V96.2Q4 41.5 70 28.4Q128 17.5 150 0.0Q172 17.5 230 28.4Q296 41.5 300 96.2V400.0Z"/></svg></span>
-        <span class="kapi-baslik">Sahneler</span><span class="kapi-not">Sayfayı büyüteçle oku.</span><span class="kapi-gir" aria-hidden="true">Kapıdan gir</span></a></li>
-      <li class="karo karo-kartlar"><span class="karo-resim" aria-hidden="true" style="background-image:url(assets/forty/t-kartlar.webp)"></span><a class="kapi-kart k-kartlar" href="#kartlar" style="--i:2">
+        <span class="kapi-baslik">Nakış Rehberi</span><span class="kapi-not">Sayfayı büyüteçle oku.</span><span class="kapi-gir" aria-hidden="true">Kapıdan gir</span></a></li>
+      <li class="karo karo-kartlar"><span class="karo-resim" aria-hidden="true" style="background-image:url(assets/forty/t-kartlar.webp)"></span><a class="kapi-kart k-kartlar" href="#kartlar" style="--i:3">
         <span class="kapi-cerceve"><span class="kapi-resim m-yonca"><span class="oyun o1"><span class="oy-on"><b class="oy-k oy-u">4<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M5 11V6M5 6C2 6 1 3 1.5 1L3.4 2.6 5 0.6 6.6 2.6 8.5 1C9 3 8 6 5 6z" fill="#b5452c" stroke="#b5452c" stroke-width=".6"/></svg></b><img decoding="async" src="assets/kart/kart-04.webp" alt="" loading="lazy"><i>Mehter</i><b class="oy-k oy-a">4<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M5 11V6M5 6C2 6 1 3 1.5 1L3.4 2.6 5 0.6 6.6 2.6 8.5 1C9 3 8 6 5 6z" fill="#b5452c" stroke="#b5452c" stroke-width=".6"/></svg></b></span></span><span class="oyun o3"><span class="oy-on"><b class="oy-k oy-u">12<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M5 11V6M5 6C2 6 1 3 1.5 1L3.4 2.6 5 0.6 6.6 2.6 8.5 1C9 3 8 6 5 6z" fill="#b5452c" stroke="#b5452c" stroke-width=".6"/></svg></b><img decoding="async" src="assets/kart/kart-12.webp" alt="" loading="lazy"><i>Fişek</i><b class="oy-k oy-a">12<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M5 11V6M5 6C2 6 1 3 1.5 1L3.4 2.6 5 0.6 6.6 2.6 8.5 1C9 3 8 6 5 6z" fill="#b5452c" stroke="#b5452c" stroke-width=".6"/></svg></b></span></span><span class="oyun o2"><span class="oy-on"><b class="oy-k oy-u">8<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M5 11V6M5 6C2 6 1 3 1.5 1L3.4 2.6 5 0.6 6.6 2.6 8.5 1C9 3 8 6 5 6z" fill="#b5452c" stroke="#b5452c" stroke-width=".6"/></svg></b><img decoding="async" src="assets/kart/kart-08.webp" alt="" loading="lazy"><i>Haliç</i><b class="oy-k oy-a">8<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M5 11V6M5 6C2 6 1 3 1.5 1L3.4 2.6 5 0.6 6.6 2.6 8.5 1C9 3 8 6 5 6z" fill="#b5452c" stroke="#b5452c" stroke-width=".6"/></svg></b></span></span></span><svg class="kemer-cizgi" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 400.0V171.4A55 62.9 0 0 1 55 108.6A95 108.6 0 0 1 245 108.6A55 62.9 0 0 1 300 171.4V400.0Z"/></svg></span>
-        <span class="kapi-baslik">Kavram kartları</span><span class="kapi-not">Kartları çevir, kavramları öğren.</span><span class="kapi-gir" aria-hidden="true">Kapıdan gir</span></a></li>
-      <li class="karo karo-atolye"><span class="karo-resim" aria-hidden="true" style="background-image:url(assets/forty/t-kapak.webp)"></span><a class="kapi-kart k-atolye" href="#atolye" style="--i:3">
+        <span class="kapi-baslik">Kavram Sandığı</span><span class="kapi-not">Kartları çevir, kavramları öğren.</span><span class="kapi-gir" aria-hidden="true">Kapıdan gir</span></a></li>
+      <li class="karo karo-atolye"><span class="karo-resim" aria-hidden="true" style="background-image:url(assets/forty/t-kapak.webp)"></span><a class="kapi-kart k-atolye" href="#atolye" style="--i:4">
         <span class="kapi-cerceve"><span class="kapi-resim m-kas"><img decoding="async" class="fg f1" src="assets/atolye/cadir-1.webp" alt="" loading="lazy"><img decoding="async" class="fg f2" src="assets/atolye/padisah-1.webp" alt="" loading="lazy"><img decoding="async" class="fg f3" src="assets/atolye/kocek-1.webp" alt="" loading="lazy"><img decoding="async" class="fg f4" src="assets/atolye/cambaz-1.webp" alt="" loading="lazy"><img decoding="async" class="fg f5" src="assets/atolye/leylek-1.webp" alt="" loading="lazy"><span class="hokka" aria-hidden="true"><svg viewBox="0 0 60 70"><path d="M58 4L24 52" stroke="#6b4f1a" stroke-width="4.5" stroke-linecap="round"/><path d="M58 4L24 52" stroke="#d9b779" stroke-width="2.4" stroke-linecap="round"/><path d="M27 48l-6 9 9-6z" fill="#2a1a0e"/><ellipse cx="22" cy="60" rx="17" ry="6" fill="#1f2d5a"/><path d="M5 60c0-9 6-14 17-14s17 5 17 14" fill="#26396a" stroke="#c39a52" stroke-width="1.4"/><ellipse cx="22" cy="47" rx="7" ry="2.4" fill="#0f1426" stroke="#c39a52" stroke-width="1"/><circle cx="46" cy="64" r="3" fill="#b5452c"/><circle cx="53" cy="60" r="2.4" fill="#3aa5a0"/><circle cx="52" cy="67" r="2" fill="#e0b456"/></svg></span></span><svg class="kemer-cizgi" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 400V185C0 100 135 95 150 0C165 95 300 100 300 185V400Z"/></svg></span>
-        <span class="kapi-baslik">Minyatür atölyesi</span><span class="kapi-not">Simgeleri seç, sahneni kur.</span><span class="kapi-gir" aria-hidden="true">Kapıdan gir</span></a></li>
-      <li class="karo karo-gezinti"><span class="karo-resim" aria-hidden="true" style="background-image:url(assets/forty/t-kale.webp)"></span><a class="kapi-kart k-gezinti" href="#gezinti" style="--i:4">
+        <span class="kapi-baslik">Nakkaş Sensin</span><span class="kapi-not">Simgeleri seç, sahneni kur.</span><span class="kapi-gir" aria-hidden="true">Kapıdan gir</span></a></li>
+      <li class="karo karo-gezinti"><span class="karo-resim" aria-hidden="true" style="background-image:url(assets/forty/t-kale.webp)"></span><a class="kapi-kart k-gezinti" href="#gezinti" style="--i:5">
         <span class="kapi-cerceve"><span class="kapi-resim m-dilimli"><span class="mini" aria-hidden="true"><span class="mini-gok"></span><span class="mini-zemin"><img decoding="async" src="assets/kapi/mini-zemin.webp" alt="" loading="lazy"></span><img decoding="async" class="mini-kale" src="assets/kapi/mini-kale.webp" alt="" loading="lazy"><img decoding="async" class="mini-fil" src="assets/kapi/mini-kosk.webp" alt="" loading="lazy"><span class="kivilcim"></span></span></span><svg class="kemer-cizgi" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 400.0V177.5A42 44.5 0 0 1 40 111.9A55 58.3 0 0 1 95 41.9A58 61.4 0 0 1 205 41.9A55 58.3 0 0 1 260 111.9A42 44.5 0 0 1 300 177.5V400.0Z"/></svg></span>
-        <span class="kapi-baslik">Minyatürün içinde</span><span class="kapi-not">Minyatürün içinde üç boyutlu gez.</span><span class="kapi-gir" aria-hidden="true">Kapıdan gir</span></a></li>
+        <span class="kapi-baslik">3B Oyun</span><span class="kapi-not">Minyatürün içinde üç boyutlu gez.</span><span class="kapi-gir" aria-hidden="true">Kapıdan gir</span></a></li>
     </ul>
+    <aside class="anket-serit" aria-labelledby="as-baslik">
+      <div><h3 id="as-baslik">Gezini bitirdin mi?</h3><p>Siteyi gezdikten sonra çıkış anketini doldur. Yaklaşık 5 dakika sürer, adın sorulmaz.</p></div>
+      <div class="anket-serit-dugme"><button type="button" class="dugme altin" data-anket="cikis">Çıkış anketi</button><button type="button" class="dugme" data-anket="giris">Giriş anketi</button></div>
+    </aside>
     <p class="kapi-hakkimizda"><a href="#hakkimizda">Hakkımızda, kaynakça ve karekod</a></p>
+  </div>
+</section>
+
+<section id="girizgah" class="bolum girizgah" aria-labelledby="girizgah-baslik">
+  <div class="bolum-ic">
+    <header class="bolum-bas">
+      <h2 id="girizgah-baslik" data-ink>Girizgâh: Nesir ve Sûrnâme</h2>
+      <p>Divan edebiyatı yalnızca şiir değildir. Beş yaprakta nesri ve Sûrnâme'yi tanı.</p>
+    </header>
+    <div data-mount="girizgah"></div>
   </div>
 </section>
 
 <section id="hareketli" class="bolum hareketli" aria-labelledby="hareketli-baslik">
   <div class="bolum-ic">
     <header class="bolum-bas">
-      <h2 id="hareketli-baslik" data-ink>Hareketli minyatürler</h2>
+      <h2 id="hareketli-baslik" data-ink>Canlı Nakış</h2>
       <p>Dört minyatür, müzik ve kısa bir hikâyeyle canlanıyor.</p>
     </header>
     <div data-mount="hareketli"></div>
@@ -159,7 +180,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
 <section id="sahneler" class="bolum sahneler" aria-labelledby="sahneler-baslik">
   <div class="bolum-ic">
     <header class="bolum-bas">
-      <h2 id="sahneler-baslik" data-ink>Minyatür sahneleri</h2>
+      <h2 id="sahneler-baslik" data-ink>Nakış Rehberi</h2>
       <p>Resmin üstünde gezinince büyüteç açılır; telefonda basılı tut. Altın işaretler kavramları gösterir.</p>
     </header>
     <div data-mount="sahneler"></div>
@@ -170,7 +191,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
   <div class="kose-suslu" aria-hidden="true"></div>
   <div class="bolum-ic">
     <header class="bolum-bas">
-      <h2 id="kartlar-baslik" data-ink>Kavram kartları</h2>
+      <h2 id="kartlar-baslik" data-ink>Kavram Sandığı</h2>
       <p>Minyatürlerde görülen on dört kavramı tanı. Kartı çevirince açıklaması çıkar.</p>
     </header>
     <div data-mount="kartlar"></div>
@@ -180,7 +201,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
 <section id="atolye" class="bolum atolye" aria-labelledby="atolye-baslik">
   <div class="bolum-ic">
     <header class="bolum-bas">
-      <h2 id="atolye-baslik" data-ink>Minyatür atölyesi</h2>
+      <h2 id="atolye-baslik" data-ink>Nakkaş Sensin</h2>
       <p>Sahneni kur, sonra minyatürünü bir nakkaş gözüyle oku.</p>
     </header>
     <div data-mount="atolye" class="modul-yer"></div>
@@ -190,7 +211,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
 <section id="gezinti" class="bolum gezinti" aria-labelledby="gezinti-baslik">
   <div class="bolum-ic">
     <header class="bolum-bas">
-      <h2 id="gezinti-baslik" data-ink>Minyatürün içinde</h2>
+      <h2 id="gezinti-baslik" data-ink>3B Oyun</h2>
       <p>Minyatürün içine gir ve üç boyutlu gez.</p>
     </header>
     <div data-mount="gezinti" class="modul-yer"></div>
@@ -212,7 +233,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
         <h3>Yöntem</h3><p data-hk="yontem"></p>
         <h3>Yapay zekâ kullanımı</h3><p data-hk="yapay_zeka"></p>
         <h3>Tasarım ve müzik notu</h3>
-        <p>Müzik ve efektler tarayıcıda kodla üretilir; hazır ses dosyası yalnızca Haliç videosunun kendi sesi. Ezgiler hicaz, rast ve segâha yakın dizilerle çalınır. Renkler Levnî paletinden ve ekibin kart tasarımından: gece laciverdi, âhar kâğıt, varak altın. Bu sürümün yerleşimi HTML5 UP'ın ücretsiz Forty şablonundan uyarlandı (CC BY 3.0); şablonun kodu ve görselleri kullanılmadı, düzeni sitenin kendi renkleri ve minyatürleriyle yeniden yazıldı.</p>
+        <p>Müzik ve efektler tarayıcıda kodla üretilir; hazır ses dosyası yalnızca Haliç videosunun kendi sesi. Ezgiler bu site için yazıldı; uşşak, segâh, rast ve hüseynî dizilerine yakındır, ağır düyek, sofyan, yürük semai, aksak ve devr-i hindî gibi usullerle, ney, tanbur, kanun ve kudüm tınılarıyla çalınır. Renkler Levnî paletinden ve ekibin kart tasarımından: gece laciverdi, âhar kâğıt, varak altın. Bu sürümün yerleşimi HTML5 UP'ın ücretsiz Forty şablonundan uyarlandı (CC BY 3.0); şablonun kodu ve görselleri kullanılmadı, düzeni sitenin kendi renkleri ve minyatürleriyle yeniden yazıldı.</p>
         <h3>Proje ekibi</h3>
         <p class="hk-ekip">Ekip üyeleri ve danışman öğretmen buraya eklenecek.</p>
       </div>

@@ -44,6 +44,7 @@ export function kapakKur() {
   function ciz(t) {
     dongu = 0;
     if (!gorunur) return;
+    if (document.documentElement.classList.contains('yavas')) { c.clearRect(0, 0, tuval.width, tuval.height); return; } // yavaş cihazda süs yaprakları yok
     if (son && t - son < 32) { dongu = requestAnimationFrame(ciz); return; } // yapraklar için saniyede ~30 kare yeter
     const dt = Math.min(0.05, (t - (son || t)) / 1000); son = t;
     const sinir = (kaba ? 7 : 12);

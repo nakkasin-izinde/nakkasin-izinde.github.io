@@ -47,34 +47,7 @@
   }
   if (az) return;
 
-  /* ---------- 2) kapı rozeti ---------- */
-  var SEMSE = '<svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="none" stroke="#c9a24a" stroke-width="1">' +
-    '<circle r="46" stroke-dasharray="1.5 4"/><circle r="41"/>' +
-    Array.from({ length: 12 }, function (_, i) { return '<path transform="rotate(' + i * 30 + ')" d="M0-41c3-3 3-6 0-8-3 2-3 5 0 8z" fill="#c9a24a" fill-opacity=".5"/>'; }).join('') +
-    '</g></svg>';
-  if (ince) document.querySelectorAll('.kapi-listesi > li.karo').forEach(function (li) {
-    var m = document.createElement('span'); m.className = 'karo-muhur'; m.setAttribute('aria-hidden', 'true');
-    li.appendChild(m);
-    var x = 0, y = 0, hx = 0, hy = 0, raf = 0;
-    function yaz() {
-      var kilitli = li.querySelector('.kapi-kart.kilitli');
-      m.innerHTML = SEMSE + (kilitli ? '<b>Kilitli<i>anahtar gerek</i></b>' : '<b>Kapıdan<i>gir</i></b>');
-    }
-    function adim() {
-      raf = 0; x += (hx - x) * 0.22; y += (hy - y) * 0.22;
-      m.style.setProperty('--mx', x.toFixed(1) + 'px'); m.style.setProperty('--my', y.toFixed(1) + 'px');
-      if (Math.abs(hx - x) > 0.3 || Math.abs(hy - y) > 0.3) raf = requestAnimationFrame(adim);
-    }
-    li.addEventListener('pointerenter', function (e) {
-      var r = li.getBoundingClientRect(); x = hx = e.clientX - r.left; y = hy = e.clientY - r.top;
-      yaz(); adim(); li.classList.add('muhurlu');
-    });
-    li.addEventListener('pointermove', function (e) {
-      var r = li.getBoundingClientRect(); hx = e.clientX - r.left; hy = e.clientY - r.top;
-      if (!raf) raf = requestAnimationFrame(adim);
-    });
-    li.addEventListener('pointerleave', function () { li.classList.remove('muhurlu'); });
-  });
+  /* ---------- 2) kapı rozeti: kaldırıldı (imleci izleyen "Kilitli / Kapıdan gir" mührü istenmedi) ---------- */
 
   /* ---------- 1) nakış izi (yalnız fareyle; dokunmatikte ve tıklamada şekil çıkmaz) ---------- */
   if (!ince) return;
@@ -87,7 +60,7 @@
   var RENK = ['#e0b456', '#e8cf86', '#c9a24a', '#b5452c', '#3aa5a0', '#f3e3c0'];
   var SEKIL = ['yildiz', 'karo', 'lale', 'damla', 'nokta', 'yildiz', 'karo'];
   function izinli(el) {
-    if (!el || !el.closest || html.classList.contains('tek-ekran') || body.classList.contains('menu-acik') || body.classList.contains('kapali')) return false;
+    if (!el || !el.closest || html.classList.contains('yavas') || html.classList.contains('tek-ekran') || body.classList.contains('menu-acik') || body.classList.contains('kapali')) return false;
     if (document.getElementById('tahrir')) return false;
     if (el.closest('#giris')) return true;
     return !!(el.closest('#kapilar') && !el.closest('.karo'));

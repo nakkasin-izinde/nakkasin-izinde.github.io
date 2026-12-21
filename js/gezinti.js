@@ -265,8 +265,12 @@ export function leave() {
 }
 
 // ============================================================ yükleme
+// her çağrıda yeni bir WebGL bağlamı açmasın: sonuç bir kez bulunur
+let _gl2 = null;
 function webgl2Var() {
-  try { const c = document.createElement('canvas'); return !!(window.WebGL2RenderingContext && c.getContext('webgl2')); } catch (e) { return false; }
+  if (_gl2 !== null) return _gl2;
+  try { const c = document.createElement('canvas'); const g = window.WebGL2RenderingContext && c.getContext('webgl2'); _gl2 = !!g; if (g) { const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } } catch (e) { _gl2 = false; }
+  return _gl2;
 }
 // yükleme sözleri: "yükleniyor" yerine şenliğin hazırlığı
 const YUK_SOZ = ['Sayfa seni içine çekiyor…', 'Şenlik kuruluyor…', 'Nakkaş hazırlanıyor…', 'Fişekler iskeleye diziliyor…', 'Mehter yerini alıyor…', 'Kandiller yakılıyor…', 'Nahıllar meydana taşınıyor…', 'Kayıklar Haliç’e iniyor…'];
@@ -305,7 +309,7 @@ async function gir() {
   const bekle = setTimeout(() => el.ilerleme.classList.add('gorunur'), 120);
   try {
     await hazirla();
-    if (!dunyaKuruldu) dunyaKur();
+    if (!dunyaKuruldu) await dunyaKur();
   } catch (e) {
     console.warn('gezinti: 3B görünüm açılamadı', e);
     clearTimeout(bekle); el.ilerleme.classList.remove('gorunur'); el.gir.disabled = false;
@@ -477,7 +481,9 @@ function figurYeri(ad) {
 const IP_Y = 6.2, SU_Y = -0.38;
 
 let lvGrup = {};
-function dunyaKur() {
+let kurulum = null;
+const nefes = () => new Promise(r => { let bitti = false; const git = () => { if (!bitti) { bitti = true; setTimeout(r, 0); } }; requestAnimationFrame(git); setTimeout(git, 50); });
+async function dunyaKurIc() {
   yerlesim();
   // telefonda kenar yumuşatma kapalı: yüksek çözünürlüklü küçük ekranda fark görünmez, kare hızı belirgin artar
   R = new T.WebGLRenderer({ canvas: el.tuval, antialias: !kaba.matches, powerPreference: 'high-performance' });
@@ -498,19 +504,25 @@ function dunyaKur() {
   Object.values(doku).forEach(t => { t.anisotropy = kaba.matches ? 2 : 4; }); // telefonda doku süzgeci hafif
   ['zemin', 'su'].forEach(a => { if (doku[a]) { doku[a].wrapS = doku[a].wrapT = T.RepeatWrapping; doku[a].needsUpdate = true; } });
 
-  gokKur(); zeminKur(); sayfalarKur(); kesmelerKur(); kandilKur();
+  // dünya tek seferde kurulunca sayfa 1-2,5 sn donuyordu: adımlar arasında tarayıcıya nefes aldırılır, yükleme çubuğu akar
+  gokKur(); await nefes(); zeminKur(); await nefes(); sayfalarKur(); kesmelerKur(); kandilKur();
   havaiFisek = fisekSistemi();
-  havaTozuKur();
+  if (!document.documentElement.classList.contains('yavas')) havaTozuKur(); // süzülen toz: yavaş cihazda yok
+  await nefes();
   fig = figurlerKur({ T, dunya, ortak, GL: GL_ORTAK, carp: carpFigur, yer: figurYeri,
     alan: { x0: MEYDAN_K.x0 + 1, x1: MEYDAN_K.x1 - 1, z0: MEYDAN_K.z0 + 1, z1: MEYDAN_K.z1 - 1 },
     kivilcim: havaiFisek.kivilcim, fisekAt: havaiFisek.fisekAt, suAt: havaiFisek.suAt, ses: sesCal });
-  yapilarKur(fig.yapi);
-  hedefIsaretKur();
-  golgeKur();
+  await nefes();
+  await yapilarKur(fig.yapi);
+  hedefIsaretKur(); await nefes();
+  golgeKur(); await nefes();
   geceUygula(true);
-  dunyaKuruldu = true;
   boyutla();
+  // gölgelendiriciler arka planda derlenir (ilk karede topluca derlenip ekranı dondurmasın)
+  try { if (R.compileAsync) await Promise.race([R.compileAsync(sahne, kamera), new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
+  dunyaKuruldu = true;
 }
+function dunyaKur() { return kurulum || (kurulum = dunyaKurIc().catch(e => { kurulum = null; throw e; })); }
 
 // ---------- temas gölgeleri: minyatür gibi ışıksız kalsın diye gölge haritası yok; dipte yumuşak, sıcak bir koyuluk ----------
 const golgeU = { value: null };
@@ -892,7 +904,7 @@ function kesmelerKur() {
 
 // ---------- yapılar ve doğa: ağaçlar, direkler, ipler, köşk, teras, çadırlar (oyun için düzenlenmiş, simetrik) ----------
 let ipCizgi = [];
-function yapilarKur(Y) {
+async function yapilarKur(Y) {
   const { P, mt: mt0, Kur, Sil, Tor, Kut, Tor2 } = Y;
   // tasarım koordinatı -> dünya: konum yayılır, boy aynı kalır; mtR: bir öbek bütün halinde taşınır
   const zeminY = zeminY0;
@@ -977,6 +989,7 @@ function yapilarKur(Y) {
     }
     lvGrup[lv].add(Y.parca(L));
   }
+  await nefes();
   // ---- Fil: alay yolu, iki yanda servi sıraları, tepelerde çadırlar ve fişek direkleri
   {
     const lv = 'fil', s = SAYFA[lv];
@@ -1007,6 +1020,7 @@ function yapilarKur(Y) {
     }
     lvGrup[lv].add(Y.parca(L));
   }
+  await nefes();
   // ---- Merdiven: teras, geniş merdiven, köşkün arkası, kafesler, servi sıraları
   {
     const lv = 'merdiven', s = SAYFA[lv], L = [];
@@ -1085,6 +1099,7 @@ function yapilarKur(Y) {
     const M = []; for (let i = 0; i < 70; i++) { const a = i * 2.399, r = 3 + (i * 37 % 19) * 0.9; const x = s.cx + Math.cos(a) * r * 1.2, z = -2 + Math.sin(a) * r * 0.7; M.push(mt(x, 0.03, z, 0, a, 0)); }
     lvGrup[lv].add(Y.coklu([{ g: Sil(0.12, 0.12, 0.03, 8), r: P.altin }], M, null, 0));
   }
+  await nefes();
   // ---- Kale: tepe, arena çevresi, servi sıraları
   {
     const lv = 'kale', s = SAYFA[lv], L = [];
@@ -1097,6 +1112,7 @@ function yapilarKur(Y) {
     }
     lvGrup[lv].add(Y.parca(L));
   }
+  await nefes();
   // ---- doğa serpintisi: dünya koordinatında, eksene göre aynalı; yollar, su, meydan ve yapılar boş kalır
   const zW = zeminDunya;
   const bos = (lv, lx, z) => {
@@ -1303,6 +1319,7 @@ function yapilarKur(Y) {
     { g: Sil(0.05, 0.14, 1.6, 6), r: 0x2f5a35, m: mt0(0, 0.9, 0) }, { g: Kur(0.45, 8, 6), r: 0x2f5a35, m: mt0(0, 1.9, 0, 0, 0, 0, 0.7, 1.5, 0.7) },
   ];
   const Z = OL;
+  await nefes();
   // Haliç: kanalda kayıklar, kıyıda seyirci halıları, çadırlar, flamalar, karşı kıyıda ikinci sıra evler
   koy('halic', kayikG, [[22, 24, 0.08], [9, 4, -0.1], [24, -26, 0.05], [9, -52, 0.12], [24, -84, -0.06], [10, -112, 0.1], [23, -150, 0], [10, -190, -0.08]].map(p => [...p, 1, SU_Y + 0.1]));
   koy('halic', seyirciHali, [[40, 30, -1.45], [40, -10, -1.5], [40, -50, -1.55], [40, -90, -1.5], [72, 10, -1.5], [72, -70, -1.5]], 1.5);
@@ -1318,6 +1335,7 @@ function yapilarKur(Y) {
       ustEkle({ t: 'k', x0: x - 2.95, x1: x + 2.95, z0: z - 2.45, z1: z + 2.45, y: y + 3.95 });
       ustEkle({ t: 'p', x, z, hx: 2.79, hz: 2.23, y0: y + 3.95, y1: y + 5.42 });
     });
+  await nefes();
   // Fil: yolun iki yanında seyirci halıları, çadırlar ve flamalar; köşke yakın fişek iskeleleri
   koy('fil', seyirciHali, [[64, 100, -1.57], [64, 70, -1.57], [64, 40, -1.57], [64, 10, -1.57], [64, -20, -1.57]], 1.5);
   koy('fil', oBek, [[34, 90, -1.5], [34, -100, -1.5]], 1);
@@ -1325,12 +1343,14 @@ function yapilarKur(Y) {
   koy('fil', cadir(P.kirmizi), [[98, 60, -1.57], [98, -10, -1.57]], 2.4);
   koy('fil', flama(P.kirmizi), [[17, 110], [17, 80], [17, -40], [17, -80]], 0.3);
   koy('fil', iskele, [[34, -112], [48, -104]], 1.3);
+  await nefes();
   // Merdiven: avluda iki şadırvan, çimende çiçek tarhları, terasta seyirci halıları
   koy('merdiven', havuz(3.2), [[36, 26]], 3.4);
   koy('merdiven', tarh, [[98, 50, 1.57], [98, 20, 1.57], [98, -10, 1.57]], 3);
   koy('merdiven', seyirciHali, [[50, -78, 0], [78, -78, 0], [62, -104, 0]].map(([x, z, y]) => [x, z, y, 1, zW(SAYFA.merdiven.cx + x, z)]), 1.5);
   koy('merdiven', cadir(P.firuze), [[78, -110, 0]].map(([x, z]) => [x, z, 0, 1, zW(SAYFA.merdiven.cx + x, z)]), 2.4);
   koy('merdiven', flama(P.yesil), [[20, 60], [20, 30], [20, 0], [36, 60], [36, 0]], 0.3);
+  await nefes();
   // Kale: yamaçlarda seyirciler, fişek iskeleleri, toplar, arkada çadırlar
   koy('kale', seyirciHali, [[44, 40, -1.2], [52, 0, -1.4], [56, -40, -1.7], [76, 20, -1.5], [80, -30, -1.6]], 1.5);
   koy('kale', oBek, [[40, 70, -1.3], [62, -60, -1.8]], 1);
@@ -1339,6 +1359,7 @@ function yapilarKur(Y) {
   koy('kale', cadir(P.kirmizi), [[90, -80, -1.2], [100, -40, -1.4]], 2.4);
   koy('kale', cadir(P.lacivert), [[96, 30, -1.6]], 2.4);
   koy('kale', flama(P.kirmizi), [[10, 100], [10, 70], [10, 40], [10, 10]], 0.3);
+  await nefes();
   // nahıl: şenliklerde taşınan süslü ağaç; her levelin girişinde bir çift (oyun için eklendi)
   const nahil = [
     { g: Kut(2.2, 0.5, 2.2), r: P.krem, m: mt0(0, 0.25, 0) }, { g: Kut(2.4, 0.12, 2.4), r: P.altin, m: mt0(0, 0.52, 0) },
@@ -1358,6 +1379,7 @@ function yapilarKur(Y) {
   koy('fil', nahil, [[20, 40 * Z - 26]], 2);
   koy('merdiven', nahil, [[16, 34 * Z - 26]], 2);
   koy('kale', nahil, [[15, 38 * Z - 26]], 2);
+  await nefes();
   // ---- kâğıt kesmelerin yerine gerçek 3B modeller (minyatürdeki biçimlerine göre; yerleri, notları ve çarpışmaları aynı)
   {
     const V3 = (x, y, z) => new T.Vector3(x, y, z);
@@ -1546,6 +1568,7 @@ function yapilarKur(Y) {
       }
     }
   }
+  await nefes();
   const TEM = { halic: [1, 1, 1], fil: [0.95, 1, 0.95], merdiven: [1, 1, 1], kale: [0.8, 0.86, 0.82] };
   for (const lv of LV_AD) {
     const t = TEM[lv];
@@ -1557,6 +1580,7 @@ function yapilarKur(Y) {
     serp(lv, 120, cicek, [0.95, 0.42, 0.36], [0.8, 1.3], 0, 0.1);
     serp(lv, 90, cicek, [0.95, 0.95, 0.92], [0.8, 1.2], 0, 0.06);
     serp(lv, 70, tas, [1, 1, 1], [0.6, 1.6], 1, 0.15, 0.5);
+    await nefes();
   }
 }
 
@@ -1604,7 +1628,7 @@ function havaTozuKur() {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(poz, 3)); g.setAttribute('aTohum', new T.BufferAttribute(tohum, 1));
   const mat = new T.ShaderMaterial({
     uniforms: { uZaman: ortak.uZaman, uOlcek: ortak.uOlcek, uGece: ortak.uGece, uPop: ortak.uPop, uKam: { value: new T.Vector3() }, uRenk: { value: new T.Vector3(1, 0.9, 0.62) }, uIri: { value: 1 } },
-    vertexShader: `attribute float aTohum; uniform float uZaman,uOlcek,uPop; uniform vec3 uKam; varying float vA,vT;
+    vertexShader: `attribute float aTohum; uniform float uZaman,uOlcek,uPop,uIri; uniform vec3 uKam; varying float vA,vT;
       void main(){ vec3 p=position+vec3(sin(uZaman*0.21+aTohum*40.)*1.5+uZaman*0.35, sin(uZaman*0.17+aTohum*23.)*0.8+uZaman*0.12, cos(uZaman*0.19+aTohum*31.)*1.5);
         vec3 k=vec3(${K}.0, ${(K * 0.45).toFixed(1)}, ${K}.0);
         p=mod(p-uKam+k*0.5, k)-k*0.5+uKam; p.y+=0.4;

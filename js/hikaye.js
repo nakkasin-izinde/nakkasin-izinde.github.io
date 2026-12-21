@@ -101,7 +101,7 @@
     var n = Math.round(d.n * (telefon ? 0.45 : 1));
     for (var i = 0; i < n; i++) parca.push(d.yeni(true));
   }
-  function calisabilir() { return !az && !document.hidden && TUR[tur] && !html.classList.contains('gz-kilit') && !body.classList.contains('kapali') && !body.classList.contains('menu-acik'); }
+  function calisabilir() { return !az && !html.classList.contains('yavas') && !document.hidden && TUR[tur] && !html.classList.contains('gz-kilit') && !body.classList.contains('kapali') && !body.classList.contains('menu-acik'); }
   function ciz(t) {
     raf = 0;
     if (!calisabilir()) { c.clearRect(0, 0, tuval.width, tuval.height); return; }

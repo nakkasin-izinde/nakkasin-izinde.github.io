@@ -27,3 +27,7 @@ a:hover>.harfli .hh,a:focus-visible>.harfli .hh,.kapi-kart:hover .harfli .hh,.ka
 
 @media (hover:none),(pointer:coarse){.karo-muhur{display:none}.karo.muhurlu,.karo.muhurlu a{cursor:auto}}
 @media (prefers-reduced-motion:reduce){.nakis-izi,.karo-muhur{display:none}.harf-bekle .harfli .hr{transform:none}.harfli .hh{transition:none}a:hover>.harfli .hh,.kapi-kart:hover .harfli .hh{transform:none}}
+
+/* yavaş cihaz: süs katmanları çizilmez (html.yavas, index.html başındaki küçük denetim koyar) */
+.karo-muhur{display:none!important}
+html.yavas .atmosfer,html.yavas .nakis-izi,html.yavas .kp-yaprak,html.yavas .kp-parilti{display:none!important}

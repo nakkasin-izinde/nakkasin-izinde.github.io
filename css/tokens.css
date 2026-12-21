@@ -1,5 +1,5 @@
 /* Nakkaşın İzinde — tasarım dili (ortak). Tüm bölümler bu değişkenleri kullanır. */
-@import url(fonts.css);
+/* yazı tipleri index.html içinde doğrudan bağlanır (sıra beklemesin) */
 :root{
   color-scheme:dark;
   /* Renkler: Levnî paleti + ekibin kart tasarımı (lacivert zemin, âhar kâğıt, varak altın) */

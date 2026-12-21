@@ -1,0 +1,704 @@
+{
+ "aciklama": "Sitedeki metinlerde geçen Divan/Osmanlıca kelimelerin kısa lügati. Anlam ve köken bilgisi yalnızca belirtilen sözlüklerden doğrulanmış olanlardır; tanımlar kısaltılarak aktarılmıştır.",
+ "kaynaklar": [
+  {
+   "id": "tdk",
+   "kisa": "TDK Güncel Türkçe Sözlük",
+   "kunye": "Türk Dil Kurumu, Güncel Türkçe Sözlük (sozluk.gov.tr), erişim 14 Aralık 2026.",
+   "url": "https://sozluk.gov.tr"
+  },
+  {
+   "id": "kubbealti",
+   "kisa": "Kubbealtı Lugatı",
+   "kunye": "Ayverdi, İlhan. Kubbealtı Lugatı: Misalli Büyük Türkçe Sözlük (lugatim.com), erişim 14 Aralık 2026.",
+   "url": "https://lugatim.com"
+  },
+  {
+   "id": "nutku2006",
+   "kisa": "TDV İslâm Ansiklopedisi, “Nahıl”",
+   "kunye": "Özdemir Nutku, “Nahıl”, TDV İslâm Ansiklopedisi, c. 32, İstanbul 2006, s. 299-300.",
+   "url": "https://islamansiklopedisi.org.tr/nahil"
+  }
+ ],
+ "kelimeler": [
+  {
+   "kelime": "akçe",
+   "varyantlar": [
+    "akçelerdir",
+    "akçelerle"
+   ],
+   "anlam": "Küçük gümüş para; genel olarak madenî para.",
+   "koken": "Eski T. aġı+ça",
+   "kaynak": [
+    "tdk",
+    "kubbealti"
+   ]
+  },
+  {
+   "kelime": "alem",
+   "varyantlar": [],
+   "anlam": "Kubbe, minare ya da bayrak direğinin tepesindeki ay-yıldız veya lale biçimli süs; bayrak.",
+   "koken": "Ar. ʿalem",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "aruz",
+   "varyantlar": [
+    "aruzla",
+    "aruzun",
+    "aruzda",
+    "aruzu",
+    "aruzkur"
+   ],
+   "anlam": "Hecelerin açık-kapalı, uzun-kısa değerlerine göre kurulan kalıplardan oluşan Divan şiiri ölçüsü; aruz vezni.",
+   "koken": "Ar. ʿarūż",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "beyit",
+   "varyantlar": [
+    "beyt",
+    "beytinin",
+    "beyitte",
+    "beytini",
+    "beyitler",
+    "beyitlere",
+    "beyitleri",
+    "beyitlerini",
+    "beyitlerle",
+    "beyti",
+    "beytin"
+   ],
+   "anlam": "Anlamca birbirine bağlı iki dizeden (mısradan) oluşan şiir parçası.",
+   "koken": "Ar. beyt",
+   "kaynak": [
+    "tdk"
+   ],
+   "sik": true
+  },
+  {
+   "kelime": "bezm",
+   "varyantlar": [
+    "bezme"
+   ],
+   "anlam": "Eğlenceli sohbet meclisi; dostların bir araya gelip sohbet ettiği toplantı.",
+   "koken": "Fa. bezm",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "cambaz",
+   "varyantlar": [
+    "cambazlar",
+    "cambazları",
+    "cambazlık",
+    "cambazlığı"
+   ],
+   "anlam": "İp, tel, at gibi şeylerin üstünde dengeye dayanan, heyecan verici gösteriler yapan kimse; akrobat.",
+   "koken": "Fa. cānbāz",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "divan",
+   "varyantlar": [
+    "dîvân",
+    "divanı",
+    "divanı'nda",
+    "divanı'ndaki",
+    "divanında",
+    "divanının",
+    "dîvânı"
+   ],
+   "anlam": "Divan şairlerinin şiirlerini topladıkları eser. Divan edebiyatı: XIII-XIX. yüzyıllar arasında dil, konu ve işleniş bakımından Arap ve Fars etkisi altında gelişmiş Türk edebiyatı.",
+   "koken": "Ar. dīvān",
+   "kaynak": [
+    "tdk"
+   ],
+   "sik": true
+  },
+  {
+   "kelime": "erkân",
+   "varyantlar": [
+    "erkan",
+    "erkânı",
+    "erkânıdır",
+    "erkânının"
+   ],
+   "anlam": "Bir topluluğun ileri gelenleri, büyükleri.",
+   "koken": "Ar. erkān",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "hâtem",
+   "varyantlar": [
+    "hatem"
+   ],
+   "anlam": "Mühür; üzerinde mühür bulunan yüzük.",
+   "koken": "Ar. ḫātem",
+   "kaynak": [
+    "kubbealti"
+   ]
+  },
+  {
+   "kelime": "hümâyûn",
+   "varyantlar": [
+    "hümayun"
+   ],
+   "anlam": "Padişahla ilgili; mutlu.",
+   "koken": "Fa. humāyūn",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "kaftan",
+   "varyantlar": [
+    "kaftanlar",
+    "kaftanlı",
+    "kaftanıyla"
+   ],
+   "anlam": "Çoğu ipekten, uzun ve süslü üst giysisi; padişahın gönül almak ya da ödüllendirmek için giydirdiği değerli giysi.",
+   "koken": "Fa. ḫaftān",
+   "kaynak": [
+    "tdk",
+    "kubbealti"
+   ]
+  },
+  {
+   "kelime": "kaside",
+   "varyantlar": [
+    "kasîde",
+    "kasidede",
+    "kasidesi",
+    "kasideyi",
+    "kasîdesi"
+   ],
+   "anlam": "En az on beş beyitlik, bütün beyitlerin ikinci dizeleri ilk beyitle uyaklı nazım biçimi.",
+   "koken": "Ar. ḳaṣīde",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "kasır",
+   "varyantlar": [
+    "kasr",
+    "kasırlar"
+   ],
+   "anlam": "Köşk.",
+   "koken": "Ar. ḳaṣr",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "keştî",
+   "varyantlar": [
+    "keşti"
+   ],
+   "anlam": "Gemi.",
+   "koken": "Fa. keştī",
+   "kaynak": [
+    "kubbealti"
+   ]
+  },
+  {
+   "kelime": "kös",
+   "varyantlar": [
+    "kûs",
+    "kösler",
+    "kösünün",
+    "kûslar"
+   ],
+   "anlam": "Savaşlarda ve alaylarda at, deve ya da araba üstünde taşınan, işaret vermek için çalınan büyük davul.",
+   "koken": "Fa. kūs",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "köşk",
+   "varyantlar": [
+    "köşkler",
+    "köşklerden",
+    "köşkleri",
+    "köşkte",
+    "köşkten",
+    "köşkü",
+    "köşkün",
+    "köşkünün"
+   ],
+   "anlam": "Bahçe içindeki büyük, süslü ev; kasır.",
+   "koken": "Fa. kūşk",
+   "kaynak": [
+    "kubbealti"
+   ]
+  },
+  {
+   "kelime": "kudüm",
+   "varyantlar": [
+    "kudümün",
+    "kudümle",
+    "kudüme",
+    "kudümler"
+   ],
+   "anlam": "Mehter takımlarında ve tekkelerde kullanılan, metal kâseli, iki değnekle çalınan vurmalı çalgı.",
+   "koken": "Ar. ḳudūm",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "livâ",
+   "varyantlar": [
+    "liva"
+   ],
+   "anlam": "Sancak.",
+   "koken": "Ar. livā",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "matla",
+   "varyantlar": [],
+   "anlam": "Kaside ya da gazelin ilk beyti. Asıl anlamı, gök cisimlerinin doğduğu yerdir.",
+   "koken": "Ar. maṭlaʿ",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "mazmun",
+   "varyantlar": [
+    "mazmunlar",
+    "mazmunları",
+    "mazmunların",
+    "mazmunlarına",
+    "mazmunlarıyla"
+   ],
+   "anlam": "Divan edebiyatında bazı kavramları dolaylı anlatmak için kullanılan nükteli ve sanatlı söz.",
+   "koken": "Ar. mażmūn",
+   "kaynak": [
+    "tdk"
+   ],
+   "sik": true
+  },
+  {
+   "kelime": "mehter",
+   "varyantlar": [
+    "mehteri",
+    "mehterin",
+    "mehterler"
+   ],
+   "anlam": "Mehter takımında görevli kimse; kös, nakkare, zil, zurna ve borulardan kurulan askerî mızıka takımı.",
+   "koken": "Fa. mihter",
+   "kaynak": [
+    "tdk"
+   ],
+   "sik": true
+  },
+  {
+   "kelime": "minyatür",
+   "varyantlar": [
+    "minyatürde",
+    "minyatüre",
+    "minyatürle",
+    "minyatürler",
+    "minyatürlerde",
+    "minyatürlerden",
+    "minyatürleri",
+    "minyatürleridir",
+    "minyatürlerin",
+    "minyatürleriyle",
+    "minyatürlü",
+    "minyatürü",
+    "minyatürün",
+    "minyatüründe",
+    "minyatüründeki",
+    "minyatürünün"
+   ],
+   "anlam": "Çoğunlukla eski yazma kitaplarda görülen, ışık, gölge ve hacim duygusu verilmeyen küçük, renkli resim sanatı.",
+   "koken": "Fr. miniature",
+   "kaynak": [
+    "tdk"
+   ],
+   "sik": true
+  },
+  {
+   "kelime": "mısra",
+   "varyantlar": [
+    "mısraı",
+    "mısralar",
+    "mısraın",
+    "mısraları",
+    "mısralarda",
+    "mısrada"
+   ],
+   "anlam": "Dize; şiirin bir satırı.",
+   "koken": "Ar. miṣrāʿ",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "nahıl",
+   "varyantlar": [
+    "nahl",
+    "nahil",
+    "nahıl'a",
+    "nahılların",
+    "nahılın",
+    "nahılını"
+   ],
+   "anlam": "Özellikle saray düğünlerinde balmumundan yapılıp gelinin ya da sünnet çocuğunun önünde götürülen süslü ağaç.",
+   "koken": "Ar. nahl “hurma ağacı”",
+   "kaynak": [
+    "nutku2006"
+   ]
+  },
+  {
+   "kelime": "nakkaş",
+   "varyantlar": [
+    "nakkāş",
+    "nakkâş",
+    "nakkaşın"
+   ],
+   "anlam": "Yapıların duvar ve tavanlarını resim ve şekillerle süsleyen usta; nakışçı.",
+   "koken": "Ar. naḳḳāş",
+   "kaynak": [
+    "tdk"
+   ],
+   "sik": true
+  },
+  {
+   "kelime": "nakkâre",
+   "varyantlar": [
+    "nakkare",
+    "nekâre",
+    "nakkâremizin",
+    "nekâremüz"
+   ],
+   "anlam": "Mehterde yer alan, birbirine bağlı iki yarım küre biçiminde, iki değnekle çalınan bir davul türü.",
+   "koken": "Ar. naḳḳāre",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "nazım",
+   "varyantlar": [
+    "nazm",
+    "nazmı",
+    "nazımda",
+    "nazımla"
+   ],
+   "anlam": "Şiir; nesrin, yani düzyazının karşıtı.",
+   "koken": "Ar. naẓm",
+   "kaynak": [
+    "tdk"
+   ],
+   "sik": true
+  },
+  {
+   "kelime": "nesir",
+   "varyantlar": [
+    "nesr",
+    "nesirde",
+    "nesirle",
+    "nesri",
+    "nesrin",
+    "nesrinde",
+    "nesrinden",
+    "nesrinin"
+   ],
+   "anlam": "Düzyazı.",
+   "koken": "Ar. nes̱r",
+   "kaynak": [
+    "tdk"
+   ],
+   "sik": true
+  },
+  {
+   "kelime": "nevbet",
+   "varyantlar": [
+    "nevbeti",
+    "nevbetine",
+    "nevbetinin"
+   ],
+   "anlam": "Nöbet; sarayda, seferde ve padişahın otağı önünde günün belli vakitlerinde çalınan askerî müzik.",
+   "koken": "Ar.-Fa. nevbet",
+   "kaynak": [
+    "kubbealti"
+   ]
+  },
+  {
+   "kelime": "nisâr",
+   "varyantlar": [
+    "nisar",
+    "niśār"
+   ],
+   "anlam": "Saçma, serpme; düğün ve alaylarda saçılan para ve benzeri şeyler.",
+   "koken": "Ar. niṡār",
+   "kaynak": [
+    "kubbealti"
+   ]
+  },
+  {
+   "kelime": "râyet",
+   "varyantlar": [
+    "rayet"
+   ],
+   "anlam": "Sancak, bayrak.",
+   "koken": "Ar. rāyet",
+   "kaynak": [
+    "kubbealti"
+   ]
+  },
+  {
+   "kelime": "saçı",
+   "varyantlar": [
+    "saçısı"
+   ],
+   "anlam": "Düğün ve şenliklerde gelinin başından ya da ortaya saçılan para, inci, şeker, tahıl gibi şeyler.",
+   "koken": "T. saçu",
+   "kaynak": [
+    "kubbealti"
+   ]
+  },
+  {
+   "kelime": "sâki",
+   "varyantlar": [
+    "sâkî",
+    "saki",
+    "sakisi"
+   ],
+   "anlam": "İçkili toplantılarda içki dağıtan kimse.",
+   "koken": "Ar. sāḳī",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "semâ",
+   "varyantlar": [
+    "semâzen",
+    "semâı"
+   ],
+   "anlam": "Mevlevî dervişlerinin ney ve başka çalgılar eşliğinde, kollarını iki yana açıp dönerek yaptıkları ayin.",
+   "koken": "Ar. semāʿ",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "servi",
+   "varyantlar": [
+    "serv",
+    "servide",
+    "serviyi"
+   ],
+   "anlam": "Yapraklarını kışın dökmeyen, ince, piramit biçimli, uzun boylu ağaç.",
+   "koken": "Fa. serv",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "sûr",
+   "varyantlar": [
+    "sûrlarda",
+    "sûru",
+    "sûrunda",
+    "sûrundaki",
+    "sûrunu",
+    "sûrunun"
+   ],
+   "anlam": "Düğün.",
+   "koken": "Fa. sūr",
+   "kaynak": [
+    "kubbealti"
+   ],
+   "sik": true
+  },
+  {
+   "kelime": "sûrnâme",
+   "varyantlar": [
+    "surnâme",
+    "sûr-nâme",
+    "surname",
+    "surnamelerimiz",
+    "sûrnâme'deki",
+    "sûrnâme'den",
+    "sûrnâme'nin",
+    "sûrnâme'si",
+    "sûrnâme'sinde",
+    "sûrnâme'sindeki",
+    "sûrnâmede",
+    "sûrnâmeler",
+    "sûrnâmelerde",
+    "sûrnâmeleri",
+    "sûrnâmelerin",
+    "sûrnâmenin",
+    "sûrnâmesi'nde"
+   ],
+   "anlam": "Şehzadelerin sünnet düğünlerini, padişah kızlarının doğum ve evlenmeleri için yapılan tören ve şenlikleri anlatan manzum ya da mensur eser.",
+   "koken": "Fa. sūr “düğün” + nāme “yazılı şey”",
+   "kaynak": [
+    "kubbealti"
+   ],
+   "sik": true
+  },
+  {
+   "kelime": "şerare",
+   "varyantlar": [
+    "şerâre"
+   ],
+   "anlam": "Kıvılcım.",
+   "koken": "Ar. şerāre",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "şule",
+   "varyantlar": [
+    "şûle",
+    "şu‘le"
+   ],
+   "anlam": "Alev; parıltı.",
+   "koken": "Ar. şuʿle",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "taktî",
+   "varyantlar": [
+    "takti",
+    "taktîsi",
+    "taktîi",
+    "taktîde"
+   ],
+   "anlam": "Vezinli bir mısraı, vezin kalıbının parçalarına göre ayırma.",
+   "koken": "Ar. taḳṭīʿ",
+   "kaynak": [
+    "kubbealti"
+   ]
+  },
+  {
+   "kelime": "tasvir",
+   "varyantlar": [
+    "tasvîr",
+    "tasviri",
+    "tasvirine"
+   ],
+   "anlam": "Betimleme, betim.",
+   "koken": "Ar. taṣvīr",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "tef‘ile",
+   "varyantlar": [
+    "tef'ile",
+    "tefile",
+    "tef’ile",
+    "tef‘ileler",
+    "tef‘ileleri",
+    "tef‘ilelere",
+    "tef‘ilesi",
+    "tef’ileler",
+    "tef’ileleri"
+   ],
+   "anlam": "Aruzla yazılan bir mısradaki fâilâtün, mefâilün, mef‘ûlü gibi vezin parçalarının her biri; cüz.",
+   "koken": "Ar. tefʿile",
+   "kaynak": [
+    "kubbealti"
+   ]
+  },
+  {
+   "kelime": "temâşâ",
+   "varyantlar": [
+    "temaşa"
+   ],
+   "anlam": "Hoşlanarak bakma, seyretme; seyredilecek görüntü.",
+   "koken": "Fa. temāşā",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "teşrifat",
+   "varyantlar": [
+    "teşrîfât",
+    "teşrifatı",
+    "teşrifatının"
+   ],
+   "anlam": "Resmî günlerde ve toplantılarda devlet büyüklerinin makam ve mevki sırasına göre kabulü.",
+   "koken": "Ar. teşrīfāt",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "tûbâ",
+   "varyantlar": [
+    "tuba"
+   ],
+   "anlam": "Cennette bulunduğuna inanılan, kökü yukarıda, dalları aşağıda büyük bir ağaç.",
+   "koken": "Ar. ṭūbā",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "vezin",
+   "varyantlar": [
+    "vezn",
+    "vezniyle",
+    "vezni",
+    "vezne",
+    "vezinli",
+    "vezninde",
+    "vezinler"
+   ],
+   "anlam": "Ölçü; tartı.",
+   "koken": "Ar. vezn",
+   "kaynak": [
+    "tdk"
+   ]
+  },
+  {
+   "kelime": "zevrak",
+   "varyantlar": [],
+   "anlam": "Kayık.",
+   "koken": "Ar. zevraḳ",
+   "kaynak": [
+    "kubbealti"
+   ]
+  },
+  {
+   "kelime": "zurna",
+   "varyantlar": [
+    "zurnalar",
+    "zurnalarıyla"
+   ],
+   "anlam": "Ağızlığı yayvan, keskin sesli, çoğu zaman davulla birlikte çalınan tahta üflemeli çalgı.",
+   "koken": "Fa. surnāy",
+   "kaynak": [
+    "tdk"
+   ]
+  }
+ ]
+}

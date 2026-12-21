@@ -1,0 +1,217 @@
+{
+ "aciklama": "Atölyedeki motif yorumu için veri. 'minyatur' satırları Sûrnâme-i Vehbî sayfalarından gözlemdir; 'kelime' satırları kelimenin sözlük anlamıdır.",
+ "kaynaklar": [],
+ "temalar": {
+  "kudret": {
+   "ad": "Saltanat ve heybet",
+   "cumle": "Otağ, sancak ve mehter, şenliğin bir devlet töreni olduğunu hatırlatır."
+  },
+  "bezm": {
+   "ad": "Bezm ve cömertlik",
+   "cumle": "Sofralar ve seyirciler, sûrun halka da açık olduğunu gösterir."
+  },
+  "huner": {
+   "ad": "Hüner ve temâşâ",
+   "cumle": "Cambazlar ve köçekler sahneye girince asıl olay hüner gösterisi olur."
+  },
+  "ates": {
+   "ad": "Ateş ve gece",
+   "cumle": "Fişekler ve maketler geceyi bir gösteriye çevirir."
+  },
+  "su": {
+   "ad": "Su ve yolculuk",
+   "cumle": "Şenlik suya taşınır; kayıklar hem sahne hem seyir yeri olur."
+  },
+  "tabiat": {
+   "ad": "Tabiat ve çerçeve",
+   "cumle": "Servi ve leylek, gürültülü şenliğin kenarında sessiz bir çerçeve kurar."
+  }
+ },
+ "planlar": {
+  "deniz": "Sahnen suda geçiyor. Haliç'te hem gösteri hem de seyirciler kayıktadır.",
+  "kara": "Sahnen meydanda geçiyor. Burası alayların geçtiği ve halkın toplandığı yerdir.",
+  "hava": "Sahnen gökte geçiyor. İp, fişek ve yıldız aynı göğü paylaşır."
+ },
+ "vakitler": {
+  "sabah": "Sabah, şenliğin yeni başladığı serin vakittir.",
+  "gunduz": "Gündüz her figür açıkça görünür; Levnî'nin resimlerinde olduğu gibi gölge yoktur.",
+  "aksam": "Akşam kızıllığı, gündüzkü alaylardan gece ateşlerine geçişi gösterir.",
+  "gece": "Gece fişeklerin vaktidir; sahne ateşin ışığıyla okunur."
+ },
+ "motifler": {
+  "cambaz": {
+   "tema": [
+    "huner"
+   ],
+   "minyatur": "İplerde yürüyen cambazlar var; 10b yaprağında iki ip cambazı görülür.",
+   "kelime": "Resenbâz kelimesi “ip” ve “oynayan” sözlerinden oluşur ve ip cambazı demektir."
+  },
+  "kayik": {
+   "tema": [
+    "su"
+   ],
+   "minyatur": "Haliç'te kayıklar hem seyirciyi hem gösteriyi taşır."
+  },
+  "gosteri": {
+   "tema": [
+    "huner",
+    "su"
+   ],
+   "minyatur": "Kayıklara kurulan sahnelerde oyuncular gösteri yapar.",
+   "kelime": "Temâşâ (seyir), hem izleneni hem izleyeni anlatır."
+  },
+  "esnaf": {
+   "tema": [
+    "huner",
+    "bezm"
+   ],
+   "minyatur": "Esnaf, kendi zanaatını gösteren alaylarla geçer."
+  },
+  "padisah": {
+   "tema": [
+    "kudret",
+    "bezm"
+   ],
+   "minyatur": "33a ve 100b yapraklarında padişah gösteriyi otağın altından izler."
+  },
+  "mehter": {
+   "tema": [
+    "kudret"
+   ],
+   "minyatur": "Mehter kös, davul ve zurnayla alayın önünde yürür."
+  },
+  "halk": {
+   "tema": [
+    "bezm"
+   ],
+   "minyatur": "Seyirciler sahnenin kenarına dizilir; 30a yaprağında sol kenarı tamamen doldururlar."
+  },
+  "fil": {
+   "tema": [
+    "kudret",
+    "huner"
+   ],
+   "minyatur": "Sırtında köşk taşıyan fil, alayın büyük gösterisidir."
+  },
+  "kale": {
+   "tema": [
+    "ates"
+   ],
+   "minyatur": "Gece fişekçiler kale maketini ateşe vermeye hazırlanır."
+  },
+  "ejderha": {
+   "tema": [
+    "ates"
+   ],
+   "minyatur": "Gece sahnesinin altında çok başlı ejderha maketi var."
+  },
+  "fisek": {
+   "tema": [
+    "ates"
+   ],
+   "minyatur": "30a yaprağında çarkıfelek kıvılcım saçar ve fişekler göğe yükselir."
+  },
+  "bayrak": {
+   "tema": [
+    "kudret"
+   ],
+   "minyatur": "Bayraklar kayık, direk ve otağların üstünde dalgalanır."
+  },
+  "cadir": {
+   "tema": [
+    "kudret",
+    "bezm"
+   ],
+   "minyatur": "27a yaprağında iki otağ var; 10b, 12b ve 13a yapraklarında ise çadırlar bir şehir gibi kurulmuştur."
+  },
+  "at": {
+   "tema": [
+    "kudret"
+   ],
+   "minyatur": "27a yaprağında seyisler, işlemeli eğerli bir atı yedekte götürür."
+  },
+  "vezir": {
+   "tema": [
+    "kudret"
+   ],
+   "minyatur": "27a yaprağında yüksek beyaz kavuklu bir devlet büyüğü öne çıkar."
+  },
+  "kocek": {
+   "tema": [
+    "huner",
+    "bezm"
+   ],
+   "minyatur": "31a yaprağında köçekler, çalgıcıların önünde çalpara çalarak döner."
+  },
+  "hokkabaz": {
+   "tema": [
+    "huner"
+   ],
+   "minyatur": "33a yaprağında hokkabazlar başlarında küp, sırıklarının ucunda şişe dengeler."
+  },
+  "ziyafet": {
+   "tema": [
+    "bezm"
+   ],
+   "minyatur": "58b yaprağında çadırların altında, yere serilmiş sofralarda yemek yenir."
+  },
+  "gemi": {
+   "tema": [
+    "su",
+    "kudret"
+   ],
+   "minyatur": "10b yaprağında Haliç kıyısında flamalarla süslü kırmızı bir kadırga durur."
+  },
+  "leylek": {
+   "tema": [
+    "tabiat"
+   ],
+   "minyatur": "Kalenin tepesindeki leylek, aşağıdaki fişek telaşına bakar."
+  },
+  "servi": {
+   "tema": [
+    "tabiat"
+   ],
+   "minyatur": "13b, 15b ve 33a yapraklarında tepelerde sıra sıra serviler görülür."
+  },
+  "hamal": {
+   "tema": [
+    "bezm"
+   ],
+   "minyatur": "46a ve 101a yapraklarının gece sahnelerinde çuval taşıyan kişiler var.",
+   "kelime": "Hammâl kelimesi Arapça “taşımak” kökünden gelir ve yük taşıyan kişi demektir."
+  },
+  "cavus": {
+   "tema": [
+    "kudret"
+   ],
+   "minyatur": "101a yaprağında uzun kaftanlı, sarıklı çavuşlar alayı yönetir."
+  },
+  "atesci": {
+   "tema": [
+    "ates"
+   ],
+   "minyatur": "46a yaprağında iki ateşçi, piramit biçimli fişek iskelesini fitiller."
+  },
+  "araba": {
+   "tema": [
+    "huner"
+   ],
+   "minyatur": "92b yaprağında atın çektiği kırmızı bir kupa arabası ipin üstünde ilerler.",
+   "kelime": "Çarh kelimesi hem tekerlek hem de dönen gök demektir."
+  },
+  "kosk": {
+   "tema": [
+    "kudret"
+   ],
+   "minyatur": "17b yaprağında perdeli kemerleri olan kubbeli bir köşk sahnenin üstünü kaplar."
+  },
+  "ay": {
+   "tema": [
+    "tabiat",
+    "ates"
+   ],
+   "minyatur": "101a yaprağının gece göğünde, fişeklerin arasında bir hilal görülür."
+  }
+ }
+}

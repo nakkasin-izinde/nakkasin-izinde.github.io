@@ -1,0 +1,100 @@
+[
+ {
+  "no": 1,
+  "ad": "Nahıl Ağacı",
+  "kavram": "Nahıl, balmumu, tel ve kâğıttan yapılan süslü bir tören ağacıdır. Bereketi ve gücü simgeler.",
+  "analiz": "Levnî nahılları insanlardan kat kat yüksek çizer. Böylece şenliğin ne kadar görkemli olduğunu gösterir.",
+  "bag": "Nahıl, surnâmelerin anlattığı düğün ve sünnet şenliklerinin simgesidir. Edebî metin ile halk geleneğini buluşturur."
+ },
+ {
+  "no": 2,
+  "ad": "Davut Yıldızı",
+  "kavram": "Altı köşeli yıldız, Mühr-i Süleymân olarak da bilinen eski bir süsleme işaretidir.",
+  "analiz": "Minyatürde hem süs hem de kötülükten koruyan bir tılsım olarak kullanılır.",
+  "bag": "Mühr-i Süleymân, edebiyatta da süsleme sanatında da kullanılan ortak bir simgedir. Minyatür onu göze gösterir."
+ },
+ {
+  "no": 3,
+  "ad": "Saray Kıyafetleri",
+  "kavram": "Kaftan, kürk ve kavuk, saraydaki makamları gösteren giysilerdir.",
+  "analiz": "Nakkaş kişileri yüzlerinden çok kıyafetleri ve başlıklarıyla birbirinden ayırır.",
+  "bag": "Nesrin sözle anlattığı saray düzenini, minyatür giysilerin rengi ve biçimiyle görünür kılar."
+ },
+ {
+  "no": 4,
+  "ad": "Musiki ve Mehter",
+  "kavram": "Mehter; kös, davul, zurna ve nakkareden oluşan tören müziğidir.",
+  "analiz": "Levnî çalgıcıları ya sıra hâlinde ya da halka biçiminde dizer.",
+  "bag": "Vehbî, padişahın kösünün sesini göğün doruğuna yükseltir. Nesir sesi sözle, minyatür çalgıcılarla anlatır."
+ },
+ {
+  "no": 5,
+  "ad": "Tulumbacılar",
+  "kavram": "Tulumbacılar, İstanbul'da yangına koşan ve çeviklikleriyle tanınan görevlilerdir.",
+  "analiz": "Kandil ve fişekle dolu bir şenlikte yangına karşı alınan önlemi hatırlatırlar.",
+  "bag": "Ateş ile suyun şenlikte yan yana gelişini somut olarak gösterirler."
+ },
+ {
+  "no": 6,
+  "ad": "Mekanik Maketler",
+  "kavram": "Çark ve makarayla hareket eden kale, figür ve yüzen gemi maketleridir.",
+  "analiz": "Ustaların becerisini ve devletin teknik gücünü sergilerler.",
+  "bag": "Vehbî, bir kale maketini hortumuna bağlı halatla çekiyormuş gibi yapan maket bir fili anlatır. Nesir böyle hünerleri ayrıntısıyla kaydeder."
+ },
+ {
+  "no": 7,
+  "ad": "Raks ve Dans",
+  "kavram": "Çengi ve köçeklerin meydanda yaptığı ritimli danslardır.",
+  "analiz": "Açılan kollar ve dönen etekler, durgun resme hareket katar.",
+  "bag": "Minyatür, sözle anlatılması zor olan hareketi dansçıların duruşuyla göze gösterir."
+ },
+ {
+  "no": 8,
+  "ad": "Haliç ve Kayıklar",
+  "kavram": "Şenlik sırasında kayık, sal ve teknelerle dolan Haliç, yüzen bir sahneye dönüşür.",
+  "analiz": "Su süslü çizgilerle çizilir. Böylece şenliğin karadan denize taşındığı görülür.",
+  "bag": "Vehbî, gece şenliğini izlemek için Haliç kıyısındaki Tersane Sarayı'na geçilişini anlatır. Metin, gerçek bir şehirde geçer."
+ },
+ {
+  "no": 9,
+  "ad": "Esnaf Alayları",
+  "kavram": "Loncalar, ürünlerini taşıyarak padişahın önünden alay hâlinde geçer.",
+  "analiz": "Her esnaf kendi işini sergiler. Bu yüzden alaylar dönemin ekonomisini de belgeler.",
+  "bag": "Sûrnâme nesrinin en zengin bölümüdür ve emeğin edebiyata nasıl yansıdığını gösterir."
+ },
+ {
+  "no": 10,
+  "ad": "Gösteri Nesneleri",
+  "kavram": "Cambaz ipi, sırık, ateş çemberi ve kukla, gösterici ustaların araçlarıdır.",
+  "analiz": "Bu nesneler sıradan bir meydanı seyir alanına çevirir.",
+  "bag": "Surnâme bu gösterileri kaydederek dönemin eğlence hayatını bugüne taşır."
+ },
+ {
+  "no": 11,
+  "ad": "Seyirciler",
+  "kavram": "Meydanda, tepelerde ve kayıklarda şenliği izleyen halktır.",
+  "analiz": "Levnî seyircileri birbirine dönüp konuşan canlı gruplar hâlinde çizer.",
+  "bag": "Divan edebiyatı ile halkın aynı şenlikte buluştuğunu gösterir."
+ },
+ {
+  "no": 12,
+  "ad": "Fişekler ve Ateş",
+  "kavram": "Gece göğüne atılan fişekler, yakılan kandiller ve ateş oyunlarıdır.",
+  "analiz": "Lacivert gökyüzü üstündeki altın kıvılcımlar güçlü bir zıtlık kurar.",
+  "bag": "Vehbî, topçuların attığı fişekleri türü ve sayısıyla tek tek sayar. Divan nesri burada çok somuttur."
+ },
+ {
+  "no": 13,
+  "ad": "Mimari ve Köşkler",
+  "kavram": "Otağ, kasır, seyir köşkü ve tribünler şenliğin yapıldığı mekânlardır.",
+  "analiz": "Nakkaş binaların önünü ve üstten görünüşünü bir arada çizer. Böylece hem süs hem düzen görünür.",
+  "bag": "Şenlik Okmeydanı ve Tersane Sarayı gibi gerçek yerlerde geçer. Bu yerler metni İstanbul'un hayatına bağlar."
+ },
+ {
+  "no": 14,
+  "ad": "Tören Bayrakları",
+  "kavram": "Alayın önünde taşınan sancak, tuğ ve flamalardır.",
+  "analiz": "Bayraklar kalabalığa yön verir ve birliklerin sırasını gösterir.",
+  "bag": "Metnin anlattığı tören düzenini, minyatür sancak ve tuğlarla gösterir."
+ }
+]

@@ -1,0 +1,75 @@
+{
+ "aciklama": "Sûrnâme-i Vehbî'den kısa alıntılar; makalelerde basıldığı gibi aktarıldı (makaleler Mertol Tulum'un 2008 neşrine dayanır). Sadeleştirmeler sitenin hazırlayıcılarına ait.",
+ "kaynaklar": [
+  {
+   "id": "tulum2008",
+   "kunye": "Seyyid Vehbî, Sûrnâme: Sultan Ahmet'in Düğün Kitabı, haz. Mertol Tulum, İstanbul: Kabalcı Yayınevi, 2008. (Doğrudan okunmadı; aşağıdaki makaleler üzerinden aktarılan sayfa numaraları.)",
+   "url": ""
+  },
+  {
+   "id": "durgunay2015",
+   "kunye": "Banu Durgunay, \"Sûrnâme-i Vehbî'de Yazınsal Dilin Özellikleri ve Toplumsal Zümrelerin Bu Dil Üzerindeki Etkileri\", Turkish Studies, 10/4, Kış 2015, s. 465-476. DOI: 10.7827/TurkishStudies.7602",
+   "url": "https://arastirmax.com/tr/system/files/dergiler/79199/makaleler/10/4/arastirmax-surname-i-vehbide-yazinsal-dilin-ozellikleri-toplumsal-zumrelerin-bu-dil-uzerindeki-etkileri.pdf"
+  },
+  {
+   "id": "kayabasi2024",
+   "kunye": "Rabia Gökcen Kayabaşı, \"Sûrnâmelerde Türk Halk Kültürünün İzleri: Vehbî Örneği\", Akademik Dil ve Edebiyat Dergisi, 8(1), 2024, s. 430-448. DOI: 10.34083/akaded.1443824",
+   "url": "https://dergipark.org.tr/tr/download/article-file/3758134"
+  },
+  {
+   "id": "erdem2023",
+   "kunye": "Sena Erdem, \"Vehbî'nin Sûrnâmesi'nde Geçiş Dönemi Ritüeli: Sünnet Düğünü\", Bartın Üniversitesi Eğitim Fakültesi Dergisi (BUEFD), Yıl 2023, Cilt 8, Sayı 2, s. 144-156.",
+   "url": "https://dergipark.org.tr/en/download/article-file/3291724"
+  }
+ ],
+ "alintilar": [
+  {
+   "id": "tersane",
+   "minyatur": "halic",
+   "baglam": "Vehbî, gece gösterilerini izlemek için Haliç kıyısındaki Tersane Sarayı'na geçilişini anlatır. Padişahın adını hiç anmaz; onu yıldız ve ışık benzetmeleriyle sezdirir.",
+   "tur": "ceviriyazi",
+   "metin": "[İ]stihrâc-ı ahkâm-ı neşât tulû’-ı kevâkib-i lâmi’atü’l-envâr ve şutû’-ı meşâbih-i sitâre-şümâra mevkûf olmagın ‘inân-ı ‘azîmet gece şenliği seyri içün semt-i Sâhil-sarây-ı Tersâne’ye masrûf kılındı.",
+   "sade": "Şenliğin neşesi, ışığı parlak yıldızların doğmasına ve yıldızlar kadar çok meşalenin yanmasına bağlıydı. Bu yüzden gece şenliğini seyretmek için yön, Tersane'deki Sahil Sarayı'na çevrildi.",
+   "kaynak": "tulum2008",
+   "sayfa": "571",
+   "aktaran": "durgunay2015",
+   "aktaran_sayfa": "472"
+  },
+  {
+   "id": "kos-nevbet",
+   "minyatur": "mehter",
+   "baglam": "Şenlik başlarken padişahın mehteri çalar. Vehbî sesin yüksekliğini göğün katlarıyla ölçer.",
+   "tur": "ceviriyazi",
+   "metin": "… ve lûle-i kûs-i şâhî evc-i âsmâna ve gulgule-i nevbet-i pâdişâhî Burc-ı Keyvân’a erişti …",
+   "sade": "Padişahın kösünün gümbürtüsü göğün doruğuna, padişah nevbetinin uğultusu da göğün en yüksek katındaki Keyvan (Zühal) yıldızına kadar yükseldi.",
+   "kaynak": "tulum2008",
+   "sayfa": "572",
+   "aktaran": "durgunay2015",
+   "aktaran_sayfa": ""
+  },
+  {
+   "id": "carkifelek",
+   "minyatur": "kale",
+   "baglam": "Gece gösterilerinde ocaklar sırayla fişek atar. Vehbî, topçuların hazırladığı gösteriyi tek tek sayar.",
+   "tur": "aktarim",
+   "metin": "Cebeci ocağı fişekçilik ateşini söndürdükten sonra Topçubaşı Ağa tarafından da bin adet fişekle donatılmış, Efrasiyab'ın kümbet mezarına benzer bir dahme ile iki çarkıfelek tutuşturulmuş ve yirmi humbara, yirmi tabanca, iki yüz kestane ve yüz âsümâni fişek atıldı.",
+   "sade": "Cebecilerin fişek gösterisi bitince sıra topçulara geldi: bin fişekle donatılmış, kubbeli bir türbeye benzeyen bir yapı ile iki çarkıfelek ateşlendi; ardından yüzlerce fişek göğe atıldı.",
+   "kaynak": "tulum2008",
+   "sayfa": "198",
+   "aktaran": "erdem2023",
+   "aktaran_sayfa": "148"
+  },
+  {
+   "id": "fil-kale",
+   "minyatur": "fil",
+   "baglam": "Vehbî, maket bir filin, hortumuna bağlı halatla bir kale maketini çekiyormuş gibi gösterildiği oyunu anlatır.",
+   "tur": "aktarim",
+   "metin": "Yapma bir fil kaleyi hortumuna bağlanmış olan urganla sözüm ona çekiyor ve kale de filin ardınca yürüyerek çekilip gidiyordu.",
+   "sade": "Maket bir fil, hortumuna bağlı halatla kaleyi çekiyormuş gibi yapıyor; kale de filin arkasından yürüyüp gidiyordu.",
+   "kaynak": "tulum2008",
+   "sayfa": "256",
+   "aktaran": "kayabasi2024",
+   "aktaran_sayfa": "441"
+  }
+ ]
+}

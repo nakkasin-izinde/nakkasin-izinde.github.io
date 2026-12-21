@@ -1,0 +1,14 @@
+{
+  "giris": "Örnek: Bu bölümün giriş metni asıl veri dosyasından (data/mazmun.json) gelecek.",
+  "kaynaklar": [
+    {"id": "ornek-k1", "kunye": "Örnek: kaynak künyesi asıl veriden gelecek.", "url": ""}
+  ],
+  "mazmunlar": [
+    {"id": "nahil", "baslik": "Örnek: Nahıl ve servi", "nesir": "Örnek: Nesir tarafındaki açıklama asıl veriden gelecek.", "nazim": "Örnek: Nazım tarafındaki açıklama asıl veriden gelecek.", "kartlar": [1], "minyaturler": [],
+     "beyitler": [{"misralar": ["Örnek: birinci mısra yeri", "Örnek: ikinci mısra yeri"], "sair": "Örnek: şair", "eser": "Örnek: eser", "kaynak": "ornek-k1", "sayfa": "", "url": "", "teyit": "kaynak teyidi gerekli", "aciklama": "Örnek: beytin anlamı asıl veriden gelecek."}]},
+    {"id": "ates", "baslik": "Örnek: Fişek ve şerare", "nesir": "Örnek: Nesir tarafındaki açıklama asıl veriden gelecek.", "nazim": "Örnek: Nazım tarafındaki açıklama asıl veriden gelecek.", "kartlar": [12], "minyaturler": ["kale", "fil"],
+     "beyitler": [{"misralar": ["Örnek: birinci mısra yeri", "Örnek: ikinci mısra yeri"], "sair": "Örnek: şair", "eser": "Örnek: eser", "kaynak": "ornek-k1", "sayfa": "", "url": "", "teyit": "dogrulandi", "aciklama": "Örnek: beytin anlamı asıl veriden gelecek."}]},
+    {"id": "mehter", "baslik": "Örnek: Kûs ve nağme", "nesir": "Örnek: Nesir tarafındaki açıklama asıl veriden gelecek.", "nazim": "Örnek: Nazım tarafındaki açıklama asıl veriden gelecek.", "kartlar": [4], "minyaturler": ["mehter"],
+     "beyitler": [{"misralar": ["Örnek: birinci mısra yeri", "Örnek: ikinci mısra yeri"], "sair": "Örnek: şair", "eser": "Örnek: eser", "kaynak": "ornek-k1", "sayfa": "", "url": "", "teyit": "kaynak teyidi gerekli", "aciklama": "Örnek: beytin anlamı asıl veriden gelecek."}]}
+  ]
+}

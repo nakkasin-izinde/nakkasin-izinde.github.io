@@ -1,0 +1,41 @@
+{
+ "aciklama": "Kavram kartlarının kaynakları. Mazmun bölümü ve beyitler 17 Aralık 2026’da çıkarıldı.",
+ "kaynaklar": [
+  {
+   "id": "erdem2023",
+   "kunye": "Sena Erdem, \"Vehbî'nin Sûrnâmesi'nde Geçiş Dönemi Ritüeli: Sünnet Düğünü\", Bartın Üniversitesi Eğitim Fakültesi Dergisi (BUEFD), Yıl 2023, Cilt 8, Sayı 2, s. 144-156. (Sûrnâme'deki manzum parçaları Mertol Tulum neşrinden aktarır.)",
+   "url": "https://dergipark.org.tr/en/download/article-file/3291724"
+  },
+  {
+   "id": "tulum2008",
+   "kunye": "Tulum, Mertol (haz.). Sûrnâme: Sultan Ahmet'in Düğün Kitabı (Seyyid Vehbî), İstanbul: Kabalcı Yayınevi, 2008. (Doğrudan okunmadı; Erdem 2023 üzerinden aktarılan sayfa numaraları.)",
+   "url": ""
+  },
+  {
+   "id": "nutku2006",
+   "kunye": "Özdemir Nutku, \"Nahıl\", TDV İslâm Ansiklopedisi, c. 32, İstanbul 2006, s. 299-300.",
+   "url": "https://islamansiklopedisi.org.tr/nahil"
+  },
+  {
+   "id": "aynur2009",
+   "kunye": "Hatice Aynur, \"Surnâme\", TDV İslâm Ansiklopedisi, c. 37, İstanbul 2009, s. 565-567.",
+   "url": "https://islamansiklopedisi.org.tr/surname"
+  },
+  {
+   "id": "ozcan2003",
+   "kunye": "Nuri Özcan, \"Mehter\", TDV İslâm Ansiklopedisi, c. 28, Ankara 2003, s. 545-549.",
+   "url": "https://islamansiklopedisi.org.tr/mehter"
+  },
+  {
+   "id": "akkaya2010",
+   "kunye": "Hüseyin Akkaya, \"Süleyman\" (Edebiyat bölümü), TDV İslâm Ansiklopedisi, c. 38, İstanbul 2010, s. 60-62.",
+   "url": "https://islamansiklopedisi.org.tr/suleyman"
+  },
+  {
+   "id": "alvan2020",
+   "kunye": "Türkan Alvan, \"1582 Tarihli Yeni Bir Surname Metni: Akşemseddin'in Torunu Kadîmî'nin Sûr-nâme'si\", Divan Edebiyatı Araştırmaları Dergisi, Sayı 25, 2020, s. 1-77. (Tek nüsha: BULAC, MS TURC 41.)",
+   "url": "https://dergipark.org.tr/en/download/article-file/3169722"
+  }
+ ],
+ "mazmunlar": []
+}

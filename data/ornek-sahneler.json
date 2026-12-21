@@ -1,0 +1,45 @@
+{
+  "sur": {
+    "ozet": "Örnek: Sûr hakkında kısa özet asıl veri dosyasından (data/sahneler.json) gelecek.",
+    "bilgiler": [
+      {"baslik": "Örnek: Tarih", "deger": "Örnek: asıl veriden gelecek", "kaynak": ""},
+      {"baslik": "Örnek: Yer", "deger": "Örnek: asıl veriden gelecek", "kaynak": ""}
+    ]
+  },
+  "minyaturler": [
+    {"id": "halic", "ad": "Örnek: Haliç'te cambazlar", "yaprak": "92b", "sayfa": "237", "muzik": "halic",
+     "hikaye": ["Örnek: Gerili iplerin üstünde cambazlar yürür.", "Örnek: Aşağıda kayıklar suyu yararak ilerler.", "Örnek: İpin üstünde bir araba bile yol alır."],
+     "aciklama": {"tarihi": "Örnek: Tarihî arka plan metni asıl veriden gelecek.", "mekan": "Örnek: Mekân metni asıl veriden gelecek.", "figurler": "Örnek: Figürler metni asıl veriden gelecek.", "senlik": "Örnek: Şenlikteki yeri metni asıl veriden gelecek."},
+     "noktalar": [{"x": 0.17, "y": 0.33, "etiket": "Örnek: ip üstündeki iki cambaz", "kart": 7}, {"x": 0.42, "y": 0.56, "etiket": "Örnek: ip üstünde at arabası", "kart": 10}, {"x": 0.22, "y": 0.88, "etiket": "Örnek: seyirci kayıkları", "kart": 8}, {"x": 0.7, "y": 0.42, "etiket": "Örnek: direkteki flama", "kart": 14}],
+     "kartlar": [7, 8, 10, 14]},
+    {"id": "kale", "ad": "Örnek: Fişekli kale maketi", "yaprak": "46a", "sayfa": "130", "muzik": "gece",
+     "hikaye": ["Örnek: Gece çöker, kale maketinin topları susar.", "Örnek: İki ateşçi piramit iskeleyi tutuşturur.", "Örnek: Tepedeki seyirciler parmaklarıyla gökyüzünü gösterir."],
+     "aciklama": {"tarihi": "Örnek: Tarihî arka plan metni asıl veriden gelecek.", "mekan": "Örnek: Mekân metni asıl veriden gelecek.", "figurler": "Örnek: Figürler metni asıl veriden gelecek.", "senlik": "Örnek: Şenlikteki yeri metni asıl veriden gelecek."},
+     "noktalar": [{"x": 0.74, "y": 0.45, "etiket": "Örnek: toplu kale maketi", "kart": 6}, {"x": 0.3, "y": 0.58, "etiket": "Örnek: fişek iskelesi ve ateşçiler", "kart": 12}, {"x": 0.25, "y": 0.33, "etiket": "Örnek: tepedeki seyirciler", "kart": 11}, {"x": 0.3, "y": 0.86, "etiket": "Örnek: çok başlı ejderha maketi", "kart": 6}],
+     "kartlar": [6, 11, 12]},
+    {"id": "fil", "ad": "Örnek: Fil ve yıldızlı köşk", "yaprak": "101a", "sayfa": "256", "muzik": "gece",
+     "hikaye": ["Örnek: Hilal yükselir, yıldızlar kıvılcımlara karışır.", "Örnek: Fil, sırtındaki köşkle ağır ağır yürür.", "Örnek: Çerçeveler birer birer ateş alır."],
+     "aciklama": {"tarihi": "Örnek: Tarihî arka plan metni asıl veriden gelecek.", "mekan": "Örnek: Mekân metni asıl veriden gelecek.", "figurler": "Örnek: Figürler metni asıl veriden gelecek.", "senlik": "Örnek: Şenlikteki yeri metni asıl veriden gelecek."},
+     "noktalar": [{"x": 0.26, "y": 0.33, "etiket": "Örnek: altı köşeli yıldızlı köşk maketi", "kart": 2}, {"x": 0.68, "y": 0.8, "etiket": "Örnek: sırtında köşk taşıyan fil", "kart": 10}, {"x": 0.25, "y": 0.72, "etiket": "Örnek: dikenli fişek çerçevesi", "kart": 12}],
+     "kartlar": [2, 10, 12]},
+    {"id": "mehter", "ad": "Örnek: Mehter ve kemerli çerçeve", "yaprak": "", "sayfa": "", "muzik": "mehter",
+     "hikaye": ["Örnek: Köşkte erkân yerini alır.", "Örnek: Bahçede davul ve zurna yükselir.", "Örnek: Kemerlerden kıvılcımlar fışkırır."],
+     "aciklama": {"tarihi": "Örnek: Tarihî arka plan metni asıl veriden gelecek.", "mekan": "Örnek: Mekân metni asıl veriden gelecek.", "figurler": "Örnek: Figürler metni asıl veriden gelecek.", "senlik": "Örnek: Şenlikteki yeri metni asıl veriden gelecek."},
+     "noktalar": [{"x": 0.28, "y": 0.75, "etiket": "Örnek: mehter takımı", "kart": 4}, {"x": 0.35, "y": 0.18, "etiket": "Örnek: padişah köşkü", "kart": 13}, {"x": 0.82, "y": 0.7, "etiket": "Örnek: fişeklerle ateşlenen kale maketi", "kart": 6}],
+     "kartlar": [4, 6, 12, 13]},
+    {"id": "merdiven", "ad": "Örnek: Köşk önünde saçı", "yaprak": "17b", "sayfa": "423", "muzik": "saray",
+     "hikaye": ["Örnek: Kubbeli köşkün önünde erkân ayakta bekler.", "Örnek: Yere saçılan paralar ışıldar.", "Örnek: Eğilenler paraları toplar."],
+     "aciklama": {"tarihi": "Örnek: Tarihî arka plan metni asıl veriden gelecek.", "mekan": "Örnek: Mekân metni asıl veriden gelecek.", "figurler": "Örnek: Figürler metni asıl veriden gelecek.", "senlik": "Örnek: Şenlikteki yeri metni asıl veriden gelecek."},
+     "noktalar": [{"x": 0.7, "y": 0.12, "etiket": "Örnek: kubbeli saray köşkü", "kart": 13}, {"x": 0.6, "y": 0.68, "etiket": "Örnek: ayakta duran erkân", "kart": 3}, {"x": 0.22, "y": 0.73, "etiket": "Örnek: saçılan paraları toplayanlar"}],
+     "kartlar": [3, 13]}
+  ],
+  "anlatim_halic": "Örnek: Haliç videosunun anlatım metni asıl veriden gelecek.",
+  "hakkimizda": {
+    "amac": "Örnek: Amaç metni asıl veriden gelecek.",
+    "yontem": "Örnek: Yöntem metni asıl veriden gelecek.",
+    "yapay_zeka": "Örnek: Yapay zekâ kullanımının açıklaması asıl veriden gelecek."
+  },
+  "kaynakca": [
+    {"id": "ornek1", "kunye": "Örnek: kaynak künyesi asıl veriden gelecek.", "url": ""}
+  ]
+}

@@ -1,0 +1,529 @@
+{
+ "sur": {
+  "ozet": "1720'de III. Ahmed, dört oğlunun sünneti için on beş günlük bir şenlik düzenletti. Vehbî bunu Sûrnâme'de yazdı, Levnî 137 minyatürle resimledi.",
+  "bilgiler": [
+   {
+    "baslik": "Tarih",
+    "deger": "18 Eylül – 2 Ekim 1720; on beş gün",
+    "kaynak": "sevincli2006"
+   },
+   {
+    "baslik": "Vesile",
+    "deger": "III. Ahmed'in oğulları Süleyman, Mustafa, Mehmed ve Bayezid'in sünnet düğünü",
+    "kaynak": "tdv_surname"
+   },
+   {
+    "baslik": "Mekânlar",
+    "deger": "Ana şenlik alanı Okmeydanı; gece gösterilerinin çoğu Haliç kıyısındaki Tersane Sarayı'nda; bazı gösteriler Haliç'in sularında",
+    "kaynak": "iskorkutan2017"
+   },
+   {
+    "baslik": "Eser",
+    "deger": "Sûrnâme-i Vehbî: mensur (nesir), yer yer manzum parçalar içerir",
+    "kaynak": "tdv_vehbi"
+   },
+   {
+    "baslik": "Yazar",
+    "deger": "Seyyid Hüseyin Vehbî (ö. 1736)",
+    "kaynak": "tdv_vehbi"
+   },
+   {
+    "baslik": "Nakkaş",
+    "deger": "Levnî (asıl adı Abdülcelil Çelebi, ö. 1732), saray nakkaşbaşısı",
+    "kaynak": "tdv_levni"
+   },
+   {
+    "baslik": "Minyatürlü nüsha",
+    "deger": "Topkapı Sarayı Müzesi Kütüphanesi, III. Ahmed nr. 3593; yaklaşık 37 × 26 cm boyutunda 137 minyatür",
+    "kaynak": "tdv_levni"
+   },
+   {
+    "baslik": "Tür",
+    "deger": "Sûrnâme: padişah çocuklarının doğum, sünnet ve düğün törenlerini anlatan; manzum, mensur ya da karışık yazılan eserlerin genel adı",
+    "kaynak": "tdv_surname"
+   }
+  ]
+ },
+ "minyaturler": [
+  {
+   "id": "halic",
+   "ad": "Haliç'te İp Cambazları",
+   "yaprak": "92b",
+   "sayfa": 237,
+   "muzik": "halic",
+   "hikaye": [
+    "Haliç'in suları bugün koca bir sahneye dönüşüyor.",
+    "Gemi direklerine gerilen iplerde iki cambaz, ellerindeki çalparaları şakırdatarak yürüyor.",
+    "Bir başka ipte, atıyla birlikte kırmızı bir araba ilerliyor; kayıklardaki kalabalık nefesini tutuyor.",
+    "Kılıçlarını havaya kaldıran cambaz, dengesini bir an bile bozmuyor.",
+    "Aşağıda balıklar bile bu şenliği seyre çıkmış gibi."
+   ],
+   "aciklama": {
+    "tarihi": "Gündüz, Haliç'in sularında bir ip cambazlığı gösterisi. Hangi güne ait olduğunu gösteren bir kaynak bulamadık.",
+    "mekan": "Su, düz bir turkuaz zemin olarak çizilmiş; ipler sayfayı katlara ayırır. Uzaktaki kişiler küçülmez, bu yüzden her şey açıkça görünür.",
+    "figurler": "Sağ üstteki teknede devletin ileri gelenleri oturuyor. İplerde çalpara çalan, kılıçla denge kuran ve araba süren cambazlar var. Ortadaki şapkalı kişiler bize göre yabancı seyircilerdir (yorum).",
+    "senlik": "Cambazlık, düğünlerin en sevilen gösterisidir. Sûrnâme bu hüneri nesirle anlatır, minyatür gözle gösterir."
+   },
+   "noktalar": [
+    {
+     "x": 0.17,
+     "y": 0.32,
+     "etiket": "Çalparalarla ip üstünde dans eden cambazlar",
+     "kart": 7
+    },
+    {
+     "x": 0.41,
+     "y": 0.57,
+     "etiket": "İp üstünde at arabası",
+     "kart": 10
+    },
+    {
+     "x": 0.88,
+     "y": 0.62,
+     "etiket": "Kılıçlarıyla denge kuran cambaz",
+     "kart": 10
+    },
+    {
+     "x": 0.77,
+     "y": 0.22,
+     "etiket": "Teknedeki devlet erkânı",
+     "kart": 3
+    },
+    {
+     "x": 0.2,
+     "y": 0.86,
+     "etiket": "Kayıklardaki seyirciler",
+     "kart": 11
+    },
+    {
+     "x": 0.74,
+     "y": 0.87,
+     "etiket": "Seyircilerle dolu gemi",
+     "kart": 8
+    },
+    {
+     "x": 0.69,
+     "y": 0.44,
+     "etiket": "Direkteki kırmızı flama",
+     "kart": 14
+    },
+    {
+     "x": 0.86,
+     "y": 0.06,
+     "etiket": "Kıyıdaki yapı",
+     "kart": 13
+    }
+   ],
+   "kartlar": [
+    3,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "kale",
+   "ad": "Gece Ateşlenen Kale",
+   "yaprak": "46a",
+   "sayfa": 130,
+   "muzik": "gece",
+   "hikaye": [
+    "Gece iniyor; gök laciverdî bir perde gibi gerili.",
+    "İki ateşçi uzun sırıklarıyla fişek iskelesini tutuşturuyor.",
+    "Toplarla donanmış ak kale maketi sırasını bekliyor; tepesinde bir leylek nöbette.",
+    "Yerde çok başlı bir ejderha, karanlığın içinden kıpırdanıyor.",
+    "Tepedeki seyirciler parmaklarıyla gösteriyor: işte şimdi başlıyor!"
+   ],
+   "aciklama": {
+    "tarihi": "Gece gösterilerinin çoğu Tersane Sarayı'nda yapıldı. Bu yaprakta fişekli ve maketli bir gece gösterisi var, ancak hangi gece olduğunu gösteren bir kaynak bulamadık.",
+    "mekan": "Koyu gece zemininde açık renkli figürler parlar. Üstte seyirciler, ortada kale ile fişek iskelesi, altta ejderha yer alır.",
+    "figurler": "İki ateşçi fişek iskelesini tutuşturuyor. Kalenin tepesinde bir leylek, altta çok başlı bir ejderha var. Torba taşıyan iki kişinin kim olduğunu doğrulayamadık.",
+    "senlik": "Ateşle canlanan maketler şenliğin en merak edilen bölümüdür. Vehbî, atılan fişekleri türü ve sayısıyla tek tek sayar."
+   },
+   "noktalar": [
+    {
+     "x": 0.74,
+     "y": 0.52,
+     "etiket": "Toplu kale maketi",
+     "kart": 6
+    },
+    {
+     "x": 0.8,
+     "y": 0.18,
+     "etiket": "Kalenin tepesindeki leylek",
+     "kart": 6
+    },
+    {
+     "x": 0.38,
+     "y": 0.61,
+     "etiket": "Piramit biçimli fişek iskelesi",
+     "kart": 12
+    },
+    {
+     "x": 0.12,
+     "y": 0.55,
+     "etiket": "Fitili tutuşturan ateşçi",
+     "kart": 12
+    },
+    {
+     "x": 0.36,
+     "y": 0.85,
+     "etiket": "Çok başlı ejderha maketi",
+     "kart": 10
+    },
+    {
+     "x": 0.3,
+     "y": 0.31,
+     "etiket": "Tepedeki seyirciler",
+     "kart": 11
+    }
+   ],
+   "kartlar": [
+    6,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "fil",
+   "ad": "Fil, Köşk ve Fişekler",
+   "yaprak": "101a",
+   "sayfa": 256,
+   "muzik": "fasil",
+   "hikaye": [
+    "Gecenin ortasında hilal, yıldızlar ve fişekler aynı göğü paylaşıyor.",
+    "Sırtında kırmızı bir köşk taşıyan fil ağır ağır yürüyor.",
+    "Altı köşeli yıldızlarla süslü köşk maketi bir kandil gibi parlıyor.",
+    "Fişeklerle donanmış bir adam, omzundaki tahtayla alayın ortasında duruyor.",
+    "Her yandan yükselen ışıklar karanlığı bir anlığına gündüze çeviriyor."
+   ],
+   "aciklama": {
+    "tarihi": "Hilalli ve yıldızlı bir gecede fişekli maketler görülüyor. Hangi gece olduğunu ve filin gerçek mi maket mi olduğunu gösteren bir kaynak bulamadık.",
+    "mekan": "Gece yalnızca üstteki koyu şeritle gösterilmiş. Zemin açık yeşil olduğu için her figür kolayca seçilir.",
+    "figurler": "Sırtında kırmızı bir köşk taşıyan bir fil, altı köşeli yıldızlarla süslü bir köşk maketi ve sırtında fişekli bir tahta taşıyan bir adam görülüyor.",
+    "senlik": "Fişekler maketlere yerleştirilerek gösteriye dönüşür. Vehbî, bir kale maketini hortumuyla çekiyormuş gibi yapan maket bir fili de anlatır."
+   },
+   "noktalar": [
+    {
+     "x": 0.2,
+     "y": 0.37,
+     "etiket": "Altı köşeli yıldızlı köşk maketi",
+     "kart": 2
+    },
+    {
+     "x": 0.63,
+     "y": 0.79,
+     "etiket": "Sırtında köşk taşıyan fil",
+     "kart": 6
+    },
+    {
+     "x": 0.69,
+     "y": 0.5,
+     "etiket": "Fişeklerle donatılmış figür",
+     "kart": 12
+    },
+    {
+     "x": 0.24,
+     "y": 0.72,
+     "etiket": "Fişekli oval çerçeve",
+     "kart": 10
+    },
+    {
+     "x": 0.46,
+     "y": 0.06,
+     "etiket": "Hilal ve göğe uçan fişekler",
+     "kart": 12
+    },
+    {
+     "x": 0.47,
+     "y": 0.52,
+     "etiket": "Gösteriyi işaret eden figürler",
+     "kart": 11
+    }
+   ],
+   "kartlar": [
+    2,
+    6,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "mehter",
+   "ad": "Köşk Önünde Mehter",
+   "yaprak": null,
+   "sayfa": null,
+   "muzik": "mehter",
+   "hikaye": [
+    "Köşkün gölgesinde padişah ve erkânı sessizce bekliyor.",
+    "Aşağıda mehter başlıyor: davullar gümlüyor, zurnalar göğe yükseliyor.",
+    "Kandillerle süslü kemerlerin altında ritim bir dalga gibi yayılıyor.",
+    "Bir ateşçi uzun sırığıyla kalenin fişeklerini tutuşturuyor.",
+    "Ses ile ışık aynı anda patlıyor; şenlik suyun kıyısında çoğalıyor."
+   ],
+   "aciklama": {
+    "tarihi": "Bu renkli baskıyı ekibimiz verdi. Yaprak bilgisi olmadığı için hangi güne ait olduğu bilinmiyor. Sahnede köşkten izlenen bir mehter ve fişekli bir kale maketi var.",
+    "mekan": "Üstte kafesli bir seyir köşkü, altta çitle çevrili bir gösteri alanı var. Bu alan su üstünde kurulmuş bir platform olabilir (yorum).",
+    "figurler": "Köşkteki kürk yakalı iri kişi büyük olasılıkla padişahtır (yorum). Aşağıda mehterler çalıyor, sağda ateşçiler kaleyi yakıyor.",
+    "senlik": "Mehter şenliğin sesidir. Vehbî, padişahın kösünün gümbürtüsünün göğün doruğuna yükseldiğini yazar."
+   },
+   "noktalar": [
+    {
+     "x": 0.31,
+     "y": 0.25,
+     "etiket": "Köşkte oturan padişah ve erkânı",
+     "kart": 3
+    },
+    {
+     "x": 0.24,
+     "y": 0.11,
+     "etiket": "Seyir köşkü",
+     "kart": 13
+    },
+    {
+     "x": 0.3,
+     "y": 0.8,
+     "etiket": "Davul ve zurnalarıyla mehter takımı",
+     "kart": 4
+    },
+    {
+     "x": 0.8,
+     "y": 0.74,
+     "etiket": "Fişeklerle donatılmış kale maketi",
+     "kart": 6
+    },
+    {
+     "x": 0.6,
+     "y": 0.78,
+     "etiket": "Kaleyi ateşleyen fişekçi",
+     "kart": 12
+    },
+    {
+     "x": 0.36,
+     "y": 0.45,
+     "etiket": "Kandilli kemerler",
+     "kart": 12
+    },
+    {
+     "x": 0.13,
+     "y": 0.6,
+     "etiket": "Direğe tırmanmış figür",
+     "kart": 10
+    }
+   ],
+   "kartlar": [
+    3,
+    4,
+    6,
+    10,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "merdiven",
+   "ad": "Köşkte Altın Saçısı",
+   "yaprak": "17b",
+   "sayfa": 423,
+   "muzik": "saray",
+   "hikaye": [
+    "Kubbeli köşkün beyaz zemininde altınlar parlıyor.",
+    "Perdelerin ardından saçılan sikkeler, yere yağmur taneleri gibi dökülüyor.",
+    "Sivri başlıklı gençler diz çöküp avuç avuç topluyor.",
+    "Ayakta bekleyenler ellerindeki taslarla sessizce sıralarını gözlüyor.",
+    "Şenlikte cömertlik de bir gösteridir: sevinç, altınla paylaşılır."
+   ],
+   "aciklama": {
+    "tarihi": "Saray düğünlerinde halka para saçılırdı. Bir doktora tezi, padişahın Enderun'a altın saçtığı bir sahneden söz eder. 17b yaprağının o anı gösterdiğini düşünüyoruz, ancak doğrulayamadık (yorum).",
+    "mekan": "Solda çardaklı bir bahçe, sağda kubbeli bir köşk var. Köşkün içi ve dışı aynı anda görünür; zemin saçılan paralar için boş bırakılmış.",
+    "figurler": "Ayaktaki kişiler altın başlıklı ve renkli kaftanlıdır. Sol altta üç kişi yerden para topluyor, perdenin ardından bakanlar da var.",
+    "senlik": "Saçı, sevincin armağanla paylaşılmasıdır. Kıyafetlerin renkleri de saraydaki makamları gösterir."
+   },
+   "noktalar": [
+    {
+     "x": 0.14,
+     "y": 0.72,
+     "etiket": "Yere saçılmış altınları toplayanlar",
+     "kart": null
+    },
+    {
+     "x": 0.71,
+     "y": 0.15,
+     "etiket": "Kubbeli saray köşkü",
+     "kart": 13
+    },
+    {
+     "x": 0.47,
+     "y": 0.36,
+     "etiket": "Perdelerle süslü merdiven",
+     "kart": 13
+    },
+    {
+     "x": 0.43,
+     "y": 0.6,
+     "etiket": "Altın başlıklı, renkli kaftanlı saraylılar",
+     "kart": 3
+    },
+    {
+     "x": 0.77,
+     "y": 0.86,
+     "etiket": "Kırmızı kaftanlı figür",
+     "kart": 3
+    },
+    {
+     "x": 0.87,
+     "y": 0.55,
+     "etiket": "Perdenin ardında oturan figür",
+     "kart": 3
+    }
+   ],
+   "kartlar": [
+    3,
+    13
+   ]
+  }
+ ],
+ "anlatim_halic": "Efendim, Haliç'te öyle bir şenlik ki gemi direklerine gerilen iplerde cambazlar yürür, at arabası bile yol alır; seyreden hayran kalır!",
+ "hakkimizda": {
+  "amac": "Divan edebiyatı çoğu zaman şiirden ibaret görülür; soyut ve hayattan uzak sanılır. Biz onu nesir yönüyle tanıtmak ve somutlaştırmak istedik. Bunun için Sûrnâme-i Vehbî'yi ve Levnî'nin minyatürlerini göze, kulağa ve ele hitap eden bir e-öğrenme ortamına dönüştürdük.",
+  "yontem": "Sahneleri çözümledik, kavramları kartlara aktardık. Minyatürleri hareket ve sesle canlandırdık, içinde gezilebilen bir oyuna dönüştürdük.",
+  "yapay_zeka": "Yapay zekâ kullandık ve bunu açıkça belirtiyoruz. Haliç videosunu ekibimiz yapay zekâ destekli bir araçla hareketlendirdi; anlatımı ElevenLabs ile seslendirildi. Videonun ikinci yarısında görülen bugünkü biçimli ay-yıldızlı bayrak minyatürün aslında yoktur; onu yapay zekâ eklemiştir. Diğer sahneler kodla, hareket ve ışık efektleriyle canlandırıldı. Site Claude (Anthropic) yardımıyla kodlandı. Müzik ve efektler tarayıcıda kodla üretiliyor (videonun kendi sesi hariç). 3D gezintinin katmanları yapay zekâ destekli bir kesme aracıyla ayrıldı. Sahne açıklamalarında ve kaynak taramasında yapay zekâdan yardım aldık, doğrulayamadıklarımızı 'yorum' diye işaretledik."
+ },
+ "kaynakca": [
+  {
+   "id": "tulum2021",
+   "kunye": "Tulum, M. (2021). Surname-i Vehbi, İstanbul: Ketebe Yayınları.",
+   "url": ""
+  },
+  {
+   "id": "tdv_surname",
+   "kunye": "Aynur, Hatice. \"Surnâme\". TDV İslâm Ansiklopedisi, c. 37, İstanbul: TDV İslâm Araştırmaları Merkezi, 2009, s. 565-567.",
+   "url": "https://islamansiklopedisi.org.tr/surname"
+  },
+  {
+   "id": "tdv_vehbi",
+   "kunye": "Dikmen, Hamit. \"Seyyid Vehbî\". TDV İslâm Ansiklopedisi, c. 37, İstanbul: TDV İslâm Araştırmaları Merkezi, 2009, s. 74-75.",
+   "url": "https://islamansiklopedisi.org.tr/seyyid-vehbi"
+  },
+  {
+   "id": "tdv_levni",
+   "kunye": "Yalçın, Şehnaz. \"Levnî\". TDV İslâm Ansiklopedisi, c. 27, Ankara: TDV İslâm Araştırmaları Merkezi, 2003, s. 154-155.",
+   "url": "https://islamansiklopedisi.org.tr/levni"
+  },
+  {
+   "id": "tdv_dugun",
+   "kunye": "Nutku, Özdemir. \"Düğün\". TDV İslâm Ansiklopedisi, c. 10, İstanbul: TDV İslâm Araştırmaları Merkezi, 1994, s. 16-18.",
+   "url": "https://islamansiklopedisi.org.tr/dugun"
+  },
+  {
+   "id": "tdv_nahil",
+   "kunye": "Nutku, Özdemir. \"Nahil\". TDV İslâm Ansiklopedisi, c. 32, İstanbul: TDV İslâm Araştırmaları Merkezi, 2006, s. 299-300.",
+   "url": "https://islamansiklopedisi.org.tr/nahil"
+  },
+  {
+   "id": "sevincli2006",
+   "kunye": "Sevinçli, Efdal. \"Şenliklerimiz ve Surnamelerimiz: 1675 ve 1724 Şenliklerine İlişkin İki Surname\". Journal of Yaşar University, 1(4), 2006, s. 377-416.",
+   "url": "https://dergipark.org.tr/tr/download/article-file/179135"
+  },
+  {
+   "id": "iskorkutan2017",
+   "kunye": "Erdoğan İşkorkutan, Sinem. The 1720 Imperial Festival in Istanbul: Festivity and Representation in the Early Eighteenth-Century Ottoman Empire. Doktora tezi, Boğaziçi Üniversitesi, 2017.",
+   "url": "https://digitalarchive.library.bogazici.edu.tr/handle/123456789/17819"
+  },
+  {
+   "id": "minyatur_nusha",
+   "kunye": "Levnî. Sûrnâme-i Vehbî minyatürleri. Topkapı Sarayı Müzesi Kütüphanesi, III. Ahmed nr. 3593 (görseller ekibin taradığı tıpkıbasımdan alınmıştır).",
+   "url": ""
+  },
+  {
+   "id": "duzlu2016",
+   "kunye": "Özlem Düzlü, \"Seyyid Vehbî Dîvânına Göre Padişah Çadırları (Otağ-ı Hümâyûn)\", Uluslararası Sosyal Araştırmalar Dergisi, c. 9, sayı 45, Ağustos 2016, s. 78-95. (Beyitleri Hamit Dikmen, Seyyid Vehbî ve Divanının Karşılaştırmalı Metni, yayımlanmamış doktora tezi, Ankara Üniversitesi, 1991'den aktarır.)",
+   "url": "https://www.sosyalarastirmalar.com/articles/seyyd-vehb-dvanina-gre-padah-adirlari-otai-hmayunottoman-imperial-tent-complex-otai-hmayun-in-seyyd-vehbs-dvan.pdf"
+  },
+  {
+   "id": "aydemir2006",
+   "kunye": "Aydemir, Yaşar. \"Divan Edebiyatı Öğretiminde Karşılaşılan Sıkıntılar ve Zihniyet Problemi\". Millî Eğitim, 34(169), 2006, s. 134-141.",
+   "url": "https://dergipark.org.tr/tr/download/article-file/470215"
+  },
+  {
+   "id": "bilkan2006",
+   "kunye": "Bilkan, Ali Fuat. \"Liselerde Divan Edebiyatı Öğretimi\". Millî Eğitim, 34(169), 2006, s. 142-153.",
+   "url": "https://dergipark.org.tr/tr/download/article-file/470217"
+  },
+  {
+   "id": "buker2025",
+   "kunye": "Büker, Mehmet Vehbi. \"Divan Edebiyatı Eğitimi Üzerine Yazılan Makalelerin İncelenmesi: Bir Meta-Sentez Çalışması\". Marmara Üniversitesi Atatürk Eğitim Fakültesi Eğitim Bilimleri Dergisi, 62, 2025, s. 126-153.",
+   "url": "https://doi.org/10.15285/maruaebd.1612084"
+  },
+  {
+   "id": "hardal2015",
+   "kunye": "Hardal, Muammer. \"Ortaöğretim Öğrencilerinin Divan Edebiyatı Algıları Üzerine Bir Araştırma\". Uludağ Üniversitesi Fen-Edebiyat Fakültesi Sosyal Bilimler Dergisi, 18(29), 2015, s. 279-298.",
+   "url": "https://dergipark.org.tr/tr/download/article-file/235987"
+  },
+  {
+   "id": "kaplan2026",
+   "kunye": "Kaplan, Gülcan. \"Divan Edebiyatı Öğretiminde İnteraktif Bir Modelin Öğrenci Tutumları ve Akademik Başarı Üzerindeki Etkisi\". International Journal of Social and Humanities Sciences Research, 13(137), 2026, s. 1934-1943.",
+   "url": "https://doi.org/10.5281/zenodo.24666450"
+  },
+  {
+   "id": "keklik2017",
+   "kunye": "Keklik, Murat. \"Osmanlı Toplum Hayatından Beyitlere Yansıyan Birkaç Örnek\". Türkiyat Mecmuası, 27(1), 2017, s. 139-169.",
+   "url": "https://dergipark.org.tr/tr/download/article-file/322585"
+  },
+  {
+   "id": "kirkkilic2015",
+   "kunye": "Kırkkılıç, H. Ahmet; Korucu, Seval; Kurtlu, Yasemin. \"Klasik Türk Edebiyatına ve Klasik Türk Edebiyatı Öğretimine İlişkin Türkçe Öğretmeni Adaylarının Görüşleri\". EKEV Akademi Dergisi, 19(62), 2015, s. 337-349.",
+   "url": "https://dergipark.org.tr/tr/download/article-file/2575427"
+  },
+  {
+   "id": "soylemez2020",
+   "kunye": "Söylemez, İdris. \"Hasan Âli Yücel'in Türk Edebiyatına Toplu Bir Bakış Adlı Edebiyat Tarihi Kitabında Divan Edebiyatı ve Divan Şairlerine Yönelik Değerlendirmeleri\". Uluslararası Anadolu Sosyal Bilimler Dergisi, 4(4), 2020, s. 157-176.",
+   "url": "https://doi.org/10.47525/ulasbid.815265"
+  },
+  {
+   "id": "sen2007",
+   "kunye": "Şen, Fatma Meliha. \"Eski Türk Edebiyatında Sosyal Hayat Çalışmaları\". Türkiye Araştırmaları Literatür Dergisi, 5(9), 2007, s. 467-506.",
+   "url": "https://dergipark.org.tr/tr/download/article-file/655301"
+  },
+  {
+   "id": "unesco2020",
+   "kunye": "UNESCO. \"Art of Miniature\" (No. 01598). Representative List of the Intangible Cultural Heritage of Humanity, 2020.",
+   "url": "https://ich.unesco.org/en/RL/01598"
+  },
+  {
+   "id": "varisoglu2018",
+   "kunye": "Varışoğlu, Mehmet Celal. \"Türk Dili ve Edebiyatı Bölümü Öğrencilerinin Klasik Türk Edebiyatı Derslerine İlişkin Görüşleri\". Sosyal Bilimler Araştırmaları Dergisi, 13(2), 2018, s. 283-304.",
+   "url": "https://dergipark.org.tr/tr/download/article-file/607644"
+  },
+  {
+   "id": "veyiskayar2019",
+   "kunye": "Veyis, Fatih; Kayar, Ayşegül. \"1992-2018 Yılları Arasında Uygulanan Türk Dili ve Edebiyatı Öğretim Programlarında Divan Edebiyatının Yeri\". Atatürk Üniversitesi Sosyal Bilimler Enstitüsü Dergisi, 23(2), 2019, s. 553-576.",
+   "url": "https://dergipark.org.tr/tr/download/article-file/767291"
+  },
+  {
+   "id": "yesilyurt2022",
+   "kunye": "Yeşilyurt, Ş. \"Türk Dili ve Edebiyatı Formasyon Öğrencilerinin Liselerdeki Divan Edebiyatı Derslerine Yönelik Görüşleri\". RumeliDE Dil ve Edebiyat Araştırmaları Dergisi, 28, 2022, s. 225-239.",
+   "url": "https://doi.org/10.29000/rumelide.1132547"
+  },
+  {
+   "id": "toraman2018",
+   "kunye": "Toraman, Çetin; Çelik, Özge Ceren; Çakmak, Melek. \"Oyun-Tabanlı Öğrenme Ortamlarının Akademik Başarıya Etkisi: Bir Meta-Analiz Çalışması\". Kastamonu Education Journal, 26(6), 2018, s. 1803-1811.",
+   "url": "https://doi.org/10.24106/kefdergi.2074"
+  },
+  {
+   "id": "tunga2020",
+   "kunye": "Tunga, Yeliz; İnceoğlu, Mustafa Murat. \"E-Öğrenme Ortamlarında Oyunlaştırma Kullanımının Öğrenenlerin Akademik Başarısına ve Derse Katılım Durumuna Etkisinin İncelenmesi\". Celal Bayar Üniversitesi Sosyal Bilimler Dergisi, 18(Özel Sayı), 2020, s. 339-356.",
+   "url": "https://doi.org/10.18026/cbayarsos.679587"
+  },
+  {
+   "id": "turkmen2024",
+   "kunye": "Türkmen, Nilgün; Ertaş, Rumeysa Nur. \"Divan Edebiyatı ve Dijital Kültür İlişkisi: Şeyh Galip Örneği\". Eski Türk Edebiyatı Araştırmaları Dergisi, 7(2), 2024, s. 616-642.",
+   "url": "https://doi.org/10.58659/estad.1492883"
+  }
+ ]
+}

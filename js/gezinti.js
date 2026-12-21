@@ -134,7 +134,7 @@ let ucmak = false, irtifa = 0, inis = false;
 // ayak: ayakların mutlak yüksekliği; yerde değilken yerçekimiyle düşer, dam ve sur üstlerine basılır
 let ayak = 0, ayakVy = 0, yerde = true, sonBosluk = 0, sonZiplaDok = 0;
 const UC_H = 58, UC_Z = 6, UC_PITCH = -0.5, UC_MAX = 90;
-let fig = null, hedef = null, hedefIsaret = null, dprCarpan = kaba.matches ? 0.85 : 1, kareOrt = 16, kareSay = 0;
+let fig = null, hedef = null, hedefIsaret = null, dprCarpan = 1, kareOrt = 16, kareSay = 0;
 let tur = null, notAcik = null, notZaman = 0, bolge = '', bolgeAday = '', bolgeSure = 0, ilkHareket = false, ucus = false, anim = null, pop = 1;
 let gece = 1, geceHedef = 1, aa = false, ambiyansSaat = 12, tumGorunsun = false;
 try { if (localStorage.getItem('ni-gezinti-gun') === '1') gece = geceHedef = 0; } catch (e) {}
@@ -486,9 +486,9 @@ const nefes = () => new Promise(r => { let bitti = false; const git = () => { if
 async function dunyaKurIc() {
   yerlesim();
   // telefonda kenar yumuşatma kapalı: yüksek çözünürlüklü küçük ekranda fark görünmez, kare hızı belirgin artar
-  R = new T.WebGLRenderer({ canvas: el.tuval, antialias: !kaba.matches, powerPreference: 'high-performance' });
+  R = new T.WebGLRenderer({ canvas: el.tuval, antialias: !document.documentElement.classList.contains('yavas'), powerPreference: 'high-performance' });
   R.outputColorSpace = T.LinearSRGBColorSpace;   // renkler minyatürdeki gibi, dönüşümsüz
-  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, kaba.matches ? 1.25 : 1.5));
+  R.setPixelRatio(1);
   aa = !!(R.getContext().getContextAttributes() || {}).antialias;
   sahne = new T.Scene();
   kamera = new T.PerspectiveCamera(56, 1, 0.25, 700);
@@ -501,7 +501,7 @@ async function dunyaKurIc() {
     uSis: { value: new T.Vector3(0.12, 0.18, 0.31) }, uSisD: { value: new T.Vector2(70, 300) }, uOlcek: { value: 500 }, uGece: { value: gece },
     uDpr: { value: 1 }, uFlas: { value: 0 }, uPop: { value: 1 },
   };
-  Object.values(doku).forEach(t => { t.anisotropy = kaba.matches ? 2 : 4; }); // telefonda doku süzgeci hafif
+  Object.values(doku).forEach(t => { t.anisotropy = document.documentElement.classList.contains('yavas') ? 2 : 8; }); // keskin doku; yavaş cihazda hafif
   ['zemin', 'su'].forEach(a => { if (doku[a]) { doku[a].wrapS = doku[a].wrapT = T.RepeatWrapping; doku[a].needsUpdate = true; } });
 
   // dünya tek seferde kurulunca sayfa 1-2,5 sn donuyordu: adımlar arasında tarayıcıya nefes aldırılır, yükleme çubuğu akar
@@ -516,6 +516,8 @@ async function dunyaKurIc() {
   await yapilarKur(fig.yapi);
   hedefIsaretKur(); await nefes();
   golgeKur(); await nefes();
+  // dokular ekran kartına önceden, birer birer gönderilir (ilk karede hepsi birden gitmesin)
+  for (const t of Object.values(doku)) { try { R.initTexture(t); } catch (e) {} await nefes(); }
   geceUygula(true);
   boyutla();
   // gölgelendiriciler arka planda derlenir (ilk karede topluca derlenip ekranı dondurmasın)
@@ -529,7 +531,7 @@ const golgeU = { value: null };
 let golgeFig = null, golgeA = null;
 function golgeKur() {
   // duran yapılar: çarpışma daireleri ve duvarlar 2048x1024 bir dokuya bir kez çizilir (dünya: x -720..720, z -363..363)
-  const W = kaba.matches ? 1024 : 2048, H = W / 2, sx = W / 1440, sz = H / 726, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const W = 1024, H = W / 2, sx = W / 1440, sz = H / 726, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const g = cv.getContext('2d'), kx = x => (x + 720) * sx, kz = z => (z + 363) * sz, ox = 0.3, oz = -0.48;
   for (const c of carpisma) {
     if (c.ax !== undefined) {
@@ -1541,7 +1543,9 @@ async function yapilarKur(Y) {
       md_saci1: [[3, -0.5, 0, '', 0.85], [5, 0.55, -0.2, '', 0.7]], md_saci3: [[1, -0.8, 0.1, '', 0.95], [7, 0.1, -0.1, '', 0.8], [2, 0.9, 0.1, '', 0.9]],
     };
     const MODELI = { hl_buyukgemi: 'gemi', halic_gemi2: 'gemi', halic_kayik: 'kayik', hl_kayik2: 'kayik', halic_araba: 'araba', fil_kosk: 'yildizKosk', fil_cerceve: 'cerceve', kale_kale: 'kale' };
+    let parcaSay = 0;
     for (const n of kesmeler) {
+      if (++parcaSay % 4 === 0) await nefes();
       let L = null;
       const yon = n.x > SAYFA[n.sayfa].cx + 0.01 ? -1 : 1;
       if (MODELI[n.ad]) L = MODEL[MODELI[n.ad]](n.w, n.h);
@@ -1576,6 +1580,7 @@ async function yapilarKur(Y) {
     serp(lv, 70, kucukServi, [t[0] * 0.95, t[1], t[2]], [0.9, 1.4], 1, 0.22, 0.42);
     serp(lv, 150, cali, t, [0.7, 1.3], 1, 0.22, 0.5);
     serp(lv, 900, ot, t, [0.7, 1.4], 0, 0.35);
+    await nefes();
     serp(lv, 160, cicek, [1, 0.86, 0.45], [0.8, 1.3], 0, 0.1);
     serp(lv, 120, cicek, [0.95, 0.42, 0.36], [0.8, 1.3], 0, 0.1);
     serp(lv, 90, cicek, [0.95, 0.95, 0.92], [0.8, 1.2], 0, 0.06);
@@ -1808,7 +1813,7 @@ function kareIc(now) {
   const ham = Math.max(0, (now - sonZaman) / 1000), dt = Math.min(0.05, ham); sonZaman = now; saat += dt;
   if (durum === 'dunya' && ham < 0.25) {
     kareOrt = lerp(kareOrt, ham * 1000, 0.05);
-    if (++kareSay > 90) { kareSay = 0; if (kareOrt > 24 && dprCarpan > 0.6) { dprCarpan = Math.max(0.55, dprCarpan - 0.15); boyutla(); } }
+    if (++kareSay > 90) { kareSay = 0; if (kareOrt > 24 && dprCarpan > 0.6) { dprCarpan = Math.max(0.55, dprCarpan - 0.15); boyutla(); } /* çözünürlük yine de 720p altına inmez (boyutla) */ }
   }
   ortak.uZaman.value = saat;
   geceAdim(dt);
@@ -1867,8 +1872,11 @@ function yuruFov() {
 function boyutla() {
   if (!R || !kok) return;
   const w = Math.max(1, el.sahne.clientWidth), h = Math.max(1, el.sahne.clientHeight);
-  // telefonda en çok 1 piksel oranı (ekran zaten keskin); kasarsa aşağı iner
-  R.setPixelRatio(Math.max(kaba.matches ? 0.55 : 0.75, Math.min(window.devicePixelRatio || 1, kaba.matches ? 1 : 1.5) * dprCarpan));
+  // görüntü en az 720p: kısa kenar en az 720 piksel çizilir; hızlı cihazda ekranın kendi keskinliği (en çok 2x).
+  // kare hızı düşerse dprCarpan iner ama 720p tabanının altına inmez; yavaş cihazda tavan 1,5x
+  const dpr = window.devicePixelRatio || 1, yavas = document.documentElement.classList.contains('yavas');
+  const tavan = Math.max(1, Math.min(dpr, yavas ? 1.5 : 2)), taban = Math.min(tavan, Math.max(0.75, 720 / Math.min(w, h)));
+  R.setPixelRatio(Math.max(taban, Math.min(tavan, tavan * dprCarpan)));
   R.setSize(w, h, false);
   kamera.aspect = w / h;
   ortak.uDpr.value = R.getPixelRatio();

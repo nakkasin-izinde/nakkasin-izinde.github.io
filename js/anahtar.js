@@ -11,7 +11,7 @@ const GOREV = {
   sahneler: 'Dört minyatürün sayfasını da aç',
   kartlar: 'Altı kavram kartını çevir',
   atolye: 'Sahneni kur, yorum adımına gel',
-  gezinti: 'Ejderhayı yen, ışıktan geçip eve dön',
+  gezinti: 'Ejderhayı ney ezgisiyle sakinleştir, ışıktan geçip eve dön',
 };
 // Hikâye: ziyaretçi Levnî'nin sayfasına düşmüştür; her kapı bir şey öğretir ve bir anahtar verir,
 // altıncı kapının sonunda sayfadan çıkılır.
@@ -21,7 +21,7 @@ export const HIKAYE = {
   sahneler: { no: 'Üçüncü kapı', yer: 'Sarayın merdiveni', anahtar: 'Sayfayı okumayı öğrendin. Mumlar sönüyor, gece çöküyor; dördüncü kapı yıldızlara açılıyor.' },
   kartlar: { no: 'Dördüncü kapı', yer: 'Yıldızlı gece', anahtar: 'Bu dünyanın kelimeleri artık sende. Beşinci kapının ardında nakkaşın boş masası bekliyor.' },
   atolye: { no: 'Beşinci kapı', yer: 'Nakkaşhane', anahtar: 'Kendi sahneni çizdin ve sayfa seni tanıdı. Son kapı minyatürün içine, çıkışa açılıyor.' },
-  gezinti: { no: 'Altıncı kapı', yer: 'Minyatürün içi', anahtar: 'Ejderha düştü, sayfanın kenarı aralandı ve ışıktan geçtin.' },
+  gezinti: { no: 'Altıncı kapı', yer: 'Minyatürün içi', anahtar: 'Ejderha ezginle sakinleşti, sayfanın kenarı aralandı ve ışıktan geçtin.' },
 };
 const DEFTER = [
   'Sayfanın içindesin. Kapılar kilitli.',

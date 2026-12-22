@@ -21,8 +21,8 @@
       satir: 'Her kart bu dünyada bir şeyin adı. Adlarını bilmeyen buradan çıkamaz.' },
     atolye: { no: 'Beşinci kapı', yer: 'Nakkaşhane', esik: 'Boyalar ezilmiş, fırça kurumamış. Nakkaş yok; masası senin.',
       satir: 'Levnî’nin masası boş. Bir sahne kur ve onu bir nakkaş gibi oku; kendi sahnesini çizen, sayfanın içinden geçebilir.' },
-    gezinti: { no: 'Altıncı kapı', yer: 'Minyatürün içi', esik: 'Sayfanın en içi. Ejderhayı geçersen kenarda bir ışık açılacak.',
-      satir: 'Dört sayfadan geç, ejderhayı yen ve açılan ışığa yürü. Işıktan geçen eve döner.' },
+    gezinti: { no: 'Altıncı kapı', yer: 'Minyatürün içi', esik: 'Sayfanın en içi. Ejderha sakinleşince kenarda bir ışık açılacak.',
+      satir: 'Dört sayfadan geç, ejderhayı ney ezgisiyle sakinleştir ve açılan ışığa yürü. Işıktan geçen eve döner.' },
   };
 
   /* ---------- bölüm başlıklarına hikâyenin satırı ---------- */

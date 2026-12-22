@@ -491,6 +491,8 @@ const SFX = {
     hisirti(t, { f0: 500, f1: 1500, dur: 1.2, gain: gain * 0.5, pan, q: 0.5, tip: 'lowpass', wet: 0.2 });
     for (let k = 0; k < 14; k++) { const tt = t + Math.random() * 1.1; const n = noise(), hp = ctx.createBiquadFilter(), g = out(sfxBus, pan, 0.1); hp.type = 'highpass'; hp.frequency.value = 2200; env(g, tt, 0.001, gain * rnd(0.2, 0.6), 0.015); n.connect(hp).connect(g); n.start(tt); n.stop(tt + 0.03); }
   },
+  // ney perdesi (rast dizisi): d derece, sure saniye
+  neyses: (t, { d = 0, gain = 0.15, sure = 0.75, pan = 0 } = {}) => ney(t, oct(RAST, d + 7), sure, { gain, pan, bus: sfxBus }),
   selam: (t, { pan = 0, gain = 0.16 } = {}) => { kanun(t, oct(RAST, 7), { gain, bus: sfxBus, pan }); kanun(t + 0.12, oct(RAST, 9), { gain: gain * 0.8, bus: sfxBus, pan }); kanun(t + 0.24, oct(RAST, 11), { gain: gain * 0.7, bus: sfxBus, pan }); },
 };
 let lastKalem = 0;

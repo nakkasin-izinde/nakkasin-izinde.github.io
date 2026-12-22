@@ -366,10 +366,17 @@ async function gir() {
   }
   clearTimeout(bekle);
   el.ilerleme.classList.remove('gorunur');
+  await ekranOturdu();
+  if (durum !== 'duz') return;
   el.gir.disabled = false;
   gecisiBaslat();
 }
 
+// tam ekrana geçerken telefon yan döner: ölçü durulmadan resim yere serilmez
+async function ekranOturdu() {
+  let o = '', n = 0;
+  for (let i = 0; i < 24 && n < 4; i++) { const y = el.sahne.clientWidth + 'x' + el.sahne.clientHeight; n = y === o ? n + 1 : 0; o = y; await new Promise(r => setTimeout(r, 60)); }
+}
 function tabloKutusu() {
   const s = kok.getBoundingClientRect(), r = el.img.getBoundingClientRect();
   return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height, W: s.width, H: s.height };
@@ -402,7 +409,7 @@ function gecisiBaslat() {
   const k = ustKamera(), s = SAYFA[lvResim()], y0 = zeminY(s.hx, s.hz);
   Object.assign(kam, { x: s.hx, y: y0 + ustH, z: s.hz, yaw: 0, pitch: -Math.PI / 2 + 1e-4, fov: FOV_UST, vx: 0, vz: 0, vy: 0 });
   ucus = false; anim = null; hedef = null; kivilcimSacildi = false;
-  gecisT = 0; gecisHiz = ind.matches ? 3 : 1; pencereGenis = false; muzikBasladi = false;
+  gecisT = 0; gecisIyi = 0; gecisBek = 0; gecisHiz = ind.matches ? 3 : 1; pencereGenis = false; muzikBasladi = false;
   Object.assign(el.pencere.style, { left: k.x + 'px', top: k.y + 'px', width: k.w + 'px', height: k.h + 'px', opacity: 1, transitionDuration: '', transitionDelay: '' });
   el.pencere.classList.remove('genis'); el.pencere.classList.add('acik');
   haliGoster(true); durumYap('gecis'); popGuncelle(); kamerayiUygula(); R.render(sahne, kamera);
@@ -411,9 +418,16 @@ function gecisiBaslat() {
   sonZaman = performance.now(); basla();
 }
 
+// resim yerdeyken beklenir: kareler düzene girmeden iniş başlamaz, takılma resmi yutmaz
+const RESIM_SN = 2.0; // yere serili minyatür inişten önce bu kadar daha görünür
+let gecisIyi = 0, gecisBek = 0;
+function gecisBekle(ham) {
+  if (gecisT < 0.25 && gecisBek < 2.5) { gecisBek += ham; gecisIyi = ham < 0.07 ? gecisIyi + 1 : 0; if (gecisIyi < 4) return; gecisBek = 9; }
+  gecisAdim(Math.min(0.05, ham));
+}
 function gecisAdim(dt) {
   gecisT += dt * gecisHiz;
-  const t = gecisT, s = SAYFA[lvResim()], y0 = zeminY(s.hx, s.hz);
+  const t = gecisT < 1.35 ? gecisT : Math.max(1.35, gecisT - RESIM_SN), s = SAYFA[lvResim()], y0 = zeminY(s.hx, s.hz);
   if (t > 0.25 && !pencereGenis) {
     pencereGenis = true;
     el.pencere.classList.add('genis');
@@ -425,7 +439,9 @@ function gecisAdim(dt) {
   // iniş: tepeden sayfanın önüne, figürler yükseldikçe ayağa kalkar
   const u = icCikis((t - 1.4) / 3.4), q = baslangic();
   const kb = kusBakisi(q);
-  const P0 = [s.hx, y0 + ustH, s.hz], C1 = [s.hx, y0 + ustH * 0.75, s.hz + s.hh * 0.25], C2 = [kb.x, kb.y + 8, kb.z - 6], P3 = [kb.x, kb.y, kb.z];
+  // önce resme yaklaşılır (yan tutulan telefonda düz resim küçücük kalıyor), minyatür ekranı doldurur; sonra dünya açılır
+  const tn = Math.tan(FOV_UST / 2 * Math.PI / 180), yak = Math.min(ustH, Math.max(s.hh, s.hw / kamera.aspect) / (2 * tn * 0.86)), H = lerp(ustH, yak, icCikis((gecisT - 0.25) / 1.3));
+  const P0 = [s.hx, y0 + H, s.hz], C1 = [s.hx, y0 + H * 0.75, s.hz + s.hh * 0.25], C2 = [kb.x, kb.y + 8, kb.z - 6], P3 = [kb.x, kb.y, kb.z];
   const b = i => { const w = 1 - u; return w * w * w * P0[i] + 3 * w * w * u * C1[i] + 3 * w * u * u * C2[i] + u * u * u * P3[i]; };
   kam.x = b(0); kam.y = b(1); kam.z = b(2);
   kam.yaw = 0; kam.pitch = lerp(-Math.PI / 2 + 1e-4, kb.pitch, icCikis((t - 1.9) / 2.9));
@@ -543,12 +559,13 @@ async function dunyaKurIc() {
   kamera = new T.PerspectiveCamera(56, 1, 0.25, 700);
   kamera.rotation.order = 'YXZ';
   dunya = new T.Group(); sahne.add(dunya);
-  LV_AD.forEach(ad => { lvGrup[ad] = new T.Group(); dunya.add(lvGrup[ad]); sayfaObje[ad] = [lvGrup[ad]]; });
+  const gizliyseGec = function (z) { if (this.visible) T.Object3D.prototype.updateMatrixWorld.call(this, z); }; // görünmeyen sayfanın düğümleri her karede dolaşılmasın
+  LV_AD.forEach(ad => { lvGrup[ad] = new T.Group(); lvGrup[ad].updateMatrixWorld = gizliyseGec; dunya.add(lvGrup[ad]); sayfaObje[ad] = [lvGrup[ad]]; });
   const v4 = () => new T.Vector4(0, -999, 0, 1), v3 = () => new T.Vector3(0, 0, 0);
   ortak = {
     uZaman: { value: 0 }, uL: { value: Array.from({ length: 8 }, v4) }, uLc: { value: Array.from({ length: 8 }, v3) },
     uSis: { value: new T.Vector3(0.12, 0.18, 0.31) }, uSisD: { value: new T.Vector2(70, 300) }, uOlcek: { value: 500 }, uGece: { value: gece },
-    uDpr: { value: 1 }, uFlas: { value: 0 }, uPop: { value: 1 },
+    uGur: { value: gurultuDoku() }, uDpr: { value: 1 }, uFlas: { value: 0 }, uPop: { value: 1 },
     uGunesH: { value: null }, uGunesM: { value: new T.Matrix4() }, uGunesA: { value: 0 },
   };
   Object.values(doku).forEach(t => { t.anisotropy = document.documentElement.classList.contains('yavas') ? 2 : 8; }); // keskin doku; yavaş cihazda hafif
@@ -564,6 +581,7 @@ async function dunyaKurIc() {
     kivilcim: havaiFisek.kivilcim, fisekAt: havaiFisek.fisekAt, suAt: havaiFisek.suAt, ses: sesCal });
   await nefes();
   await yapilarKur(fig.yapi);
+  fig.tumu.forEach(f => { f.kok.updateMatrixWorld = gizliyseGec; });
   hedefIsaretKur(); await nefes();
   golgeKur(); gunesKur(); await nefes();
   // dokular ekran kartına önceden, birer birer gönderilir (ilk karede hepsi birden gitmesin)
@@ -572,7 +590,21 @@ async function dunyaKurIc() {
   boyutla();
   // gölgelendiriciler arka planda derlenir (ilk karede topluca derlenip ekranı dondurmasın)
   try { if (R.compileAsync) await Promise.race([R.compileAsync(sahne, kamera), new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
+  await isit();
   dunyaKuruldu = true;
+}
+// ilk kareler yükleme çubuğunun arkasında çizilir: gölgelendirici ve tamponlar girişte değil burada hazırlanır
+async function isit() {
+  const eski = { ...kam }, s = SAYFA[lvResim()], gor = dunya.visible, on = Object.values(lvGrup).map(g => g.visible), ek = pop, q = baslangic(), px = new Uint8Array(4), gl = R.getContext();
+  try {
+    for (const ad in lvGrup) lvGrup[ad].visible = ad === lvResim();
+    lvSayfa = BOLUM[lvNo()].sayfa; gunesCiz();
+    if (fig) fig.donustur(1); fig && fig.yapi.serpmeGuncelle(q.x, q.z, 0.5);
+    for (const [x, y, z, yaw, pitch] of [[s.hx, zeminY(s.hx, s.hz) + 14, s.hz, 0, -1.57], [q.x, zeminY(q.x, q.z) + 14, q.z, 0, -0.5], [q.x, zeminY(q.x, q.z) + GOZ, q.z, 0, -0.1], [q.x, zeminY(q.x, q.z) + GOZ, q.z, 1.6, -0.1], [q.x, zeminY(q.x, q.z) + GOZ, q.z, -1.6, -0.1]]) {
+      Object.assign(kam, { x, y, z, yaw, pitch, fov: 52 }); kamerayiUygula(); R.render(sahne, kamera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); await nefes();
+    }
+  } catch (e) { console.warn('gezinti ısınma', e); }
+  Object.assign(kam, eski); dunya.visible = gor; Object.values(lvGrup).forEach((g, i) => { g.visible = on[i]; }); if (fig) fig.donustur(ek);
 }
 function dunyaKur() { return kurulum || (kurulum = dunyaKurIc().catch(e => { kurulum = null; throw e; })); }
 
@@ -617,7 +649,7 @@ function golgeKur() {
 }
 // ---------- güneş gölgesi: her sayfada duran nesneler bir kez derinlik dokusuna çizilir; karede ek yük bindirmez ----------
 let gunesRT = null, gunesK = null, gunesMat = null, gunesSay = 0;
-const golgeVer = o => o.traverse(m => { if (m.isMesh && m.material === fig.yapi.MAT) m.layers.enable(3); });
+const golgeVer = o => o.traverse(m => { if (m.isMesh && fig.yapi.boyaMi(m.material)) m.layers.enable(3); });
 function gunesKur() {
   const n = kaba.matches || document.documentElement.classList.contains('yavas') ? 2048 : Math.min(4096, R.capabilities.maxTextureSize);
   gunesRT = new T.WebGLRenderTarget(n, n, { depthBuffer: true, generateMipmaps: false });
@@ -739,19 +771,13 @@ function ustYuk(p, x, z) {
 function ustBul(x, z, maxY) { let en = -1e9; for (const p of ustler) { if (!lvSayfa.includes(p.s)) continue; const h = ustYuk(p, x, z); if (h > en && h <= maxY) en = h; } return en; }
 function tabanY(x, z, maxY) { return Math.max(zeminY(x, z), ustBul(x, z, maxY)); }
 
-// ---------- gök: Levnî minyatürlerindeki gibi düz boyalı kubbe (gündüz âhar ve çin bulutları, gece lacivert ve altın yıldızlar) ----------
-function gokKur() {
-  gokGrubu = new T.Group(); sahne.add(gokGrubu);
-  const gok = new T.Mesh(new T.SphereGeometry(500, 48, 24), new T.ShaderMaterial({
-    uniforms: { uFlas: ortak.uFlas, uGece: ortak.uGece, uZaman: ortak.uZaman },
-    vertexShader: `varying vec3 vY; void main(){ vY=position; vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position=p.xyww; }`,
-    fragmentShader: `uniform float uFlas,uGece,uZaman; varying vec3 vY;
-      // Levnî minyatürlerindeki gibi düz boyalı gök: gündüz âhar kâğıdı rengi ve çin bulutları; gece koyu lacivert, altın noktalı yıldızlar, ince hilal
-      float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
-      float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
-        return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
-      const float PI=3.14159265;
-      // çin bulutu: yatay şerit hâlinde dizilen loblar, ince lâcivert kontur, içte kıvrım halkaları
+// ---------- hazır dokular: gürültü ve bulutlar her karede yeniden hesaplanmasın ----------
+const HAFIF = kaba.matches || document.documentElement.classList.contains('yavas');
+function gurultuDoku() {
+  const v = new Uint8Array(65536); let t = 9176; for (let i = 0; i < v.length; i++) { t = (t * 16807) % 2147483647; v[i] = (t >> 8) & 255; }
+  const d = new T.DataTexture(v, 256, 256, T.RedFormat, T.UnsignedByteType); d.wrapS = d.wrapT = T.RepeatWrapping; d.minFilter = d.magFilter = T.LinearFilter; d.generateMipmaps = false; d.needsUpdate = true; return d;
+}
+const GL_BULUT = `// çin bulutu: yatay şerit hâlinde dizilen loblar, ince lâcivert kontur, içte kıvrım halkaları
       void bulut(vec2 p, vec2 c, float k, float tohum, inout float emin, inout float kivrim){
         for(int j=0;j<5;j++){
           float fj=float(j), orta=1.-abs(fj-2.)*0.5;
@@ -764,7 +790,36 @@ function gokKur() {
           float an=atan(dq.y,dq.x), sp=rr-(0.18+0.07*an)*k;
           kivrim=max(kivrim,smoothstep(0.035,0.0,abs(sp-0.12*k))*step(0.,dq.y)*step(rr,r*0.72));
         }
-      }
+      }`;
+const GL_OBEK = `        bulut(bp,vec2(-27.,2.2),0.68,1.,emin,kivrim); bulut(bp,vec2(-19.,3.4),0.58,2.,emin,kivrim);
+        bulut(bp,vec2(-11.,1.9),0.76,3.,emin,kivrim); bulut(bp,vec2(-3.,3.1),0.61,4.,emin,kivrim);
+        bulut(bp,vec2(5.,2.1),0.72,5.,emin,kivrim);   bulut(bp,vec2(13.,3.5),0.58,6.,emin,kivrim);
+        bulut(bp,vec2(21.,2.3),0.68,7.,emin,kivrim); bulut(bp,vec2(28.5,3.3),0.54,8.,emin,kivrim);`;
+// telefonda gökteki 40 lobluk bulut şeridi bir kez çizilir, sonra yalnızca okunur
+function bulutDoku() {
+  const rt = new T.WebGLRenderTarget(Math.min(4096, R.capabilities.maxTextureSize), 288, { depthBuffer: false, generateMipmaps: false, minFilter: T.LinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping });
+  const m = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }',
+    fragmentShader: `varying vec2 vUv; float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+      ${GL_BULUT}
+      void main(){ vec2 bp=vec2(vUv.x*62.8318,vUv.y*4.3+0.6); float emin=9., kivrim=0.;
+      ${GL_OBEK}
+      gl_FragColor=vec4(clamp((emin+0.35)*2.,0.,1.),kivrim,0.,1.); }` }));
+  m.frustumCulled = false; const s = new T.Scene(); s.add(m); R.setRenderTarget(rt); R.render(s, new T.Camera()); R.setRenderTarget(null); m.geometry.dispose(); m.material.dispose(); return rt.texture;
+}
+
+// ---------- gök: Levnî minyatürlerindeki gibi düz boyalı kubbe (gündüz âhar ve çin bulutları, gece lacivert ve altın yıldızlar) ----------
+function gokKur() {
+  gokGrubu = new T.Group(); sahne.add(gokGrubu);
+  const gok = new T.Mesh(new T.SphereGeometry(500, 48, 24), new T.ShaderMaterial({
+    uniforms: { uFlas: ortak.uFlas, uGece: ortak.uGece, uZaman: ortak.uZaman, uGur: ortak.uGur, uBulut: { value: HAFIF ? bulutDoku() : null } }, defines: HAFIF ? { BULUT_DOKU: 1 } : {},
+    vertexShader: `varying vec3 vY; void main(){ vY=position; vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position=p.xyww; }`,
+    fragmentShader: `uniform float uFlas,uGece,uZaman; varying vec3 vY;
+      // Levnî minyatürlerindeki gibi düz boyalı gök: gündüz âhar kâğıdı rengi ve çin bulutları; gece koyu lacivert, altın noktalı yıldızlar, ince hilal
+      float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+      uniform highp sampler2D uGur; float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return textureLod(uGur,(i+f+0.5)/256.,0.).r; }
+      const float PI=3.14159265;
+${GL_BULUT}
+      uniform highp sampler2D uBulut;
       void main(){
         vec3 d=normalize(vY); float h=d.y, t=uZaman, az=atan(d.z,d.x), el=asin(clamp(h,-1.,1.));
         float hh=max(h,0.);
@@ -784,10 +839,11 @@ function gokKur() {
         float emin=9., kivrim=0.;
         // bulutlar yalnız ufka yakın bir şeritte: şeridin dışındaki gökte 40 lob hesabını atla (telefonda büyük kazanç)
         if(bp.y>0.6&&bp.y<4.9){
-        bulut(bp,vec2(-27.,2.2),0.68,1.,emin,kivrim); bulut(bp,vec2(-19.,3.4),0.58,2.,emin,kivrim);
-        bulut(bp,vec2(-11.,1.9),0.76,3.,emin,kivrim); bulut(bp,vec2(-3.,3.1),0.61,4.,emin,kivrim);
-        bulut(bp,vec2(5.,2.1),0.72,5.,emin,kivrim);   bulut(bp,vec2(13.,3.5),0.58,6.,emin,kivrim);
-        bulut(bp,vec2(21.,2.3),0.68,7.,emin,kivrim); bulut(bp,vec2(28.5,3.3),0.54,8.,emin,kivrim);
+#ifdef BULUT_DOKU
+        vec2 bt=textureLod(uBulut,vec2(bp.x/62.8318,(bp.y-0.6)/4.3),0.).rg; emin=bt.r*0.5-0.35; kivrim=bt.g;
+#else
+${GL_OBEK}
+#endif
         }
         vec3 bR=vec3(0.97,0.96,0.92);
         float dolu=smoothstep(0.025,-0.025,emin), kontur=smoothstep(0.034,0.012,abs(emin+0.012));
@@ -820,13 +876,14 @@ function gokKur() {
         gl_FragColor=vec4(c,1.); }`,
     side: T.BackSide, depthWrite: false,
   }));
-  gok.renderOrder = -3; gokGrubu.add(gok);
+  gok.renderOrder = 1.5;   // gök en son: yapıların, ağaçların örttüğü yer boyanmaz
+  gokGrubu.add(gok);
 }
 
 // ---------- zemin: her levelin kendi doğal toprağı; kenarlarda tepeler ----------
 const FS_ZEMIN = `uniform sampler2D zemin, uGolge; uniform float uTip, uMx, uZaman; varying vec3 vW, vN; varying float vD; ${'${GL_ORTAK}'}
   float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
-  float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
+  uniform highp sampler2D uGur; float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return textureLod(uGur,(i+f+0.5)/256.,0.).r; }
   float fbm(vec2 p){ return vn(p)*0.55+vn(p*2.3+7.)*0.3+vn(p*5.1+3.)*0.15; }
   vec3 dose(vec2 p, vec3 a, vec3 b){ vec2 q=p/2.2; q.x+=0.5*mod(floor(q.y),2.); vec2 id=floor(q); vec2 f=fract(q); float uz=1.-smoothstep(0.1,0.4,max(fwidth(q.x),fwidth(q.y)));
     float g=min(min(f.x,1.-f.x),min(f.y,1.-f.y)); vec3 c=mix(a,b,h2(id)*0.55); c*=0.94+0.1*vn(p*3.); return mix(c,mix(c*0.7,c,smoothstep(0.012,0.05,g)),uz); }
@@ -901,14 +958,14 @@ async function zeminKur() {
       uniforms: { ...ortak, zemin: { value: doku.zemin }, uGolge: golgeU, uTip: { value: s.tip }, uMx: { value: s.cx } }, vertexShader: VS_DUZ.replace('varying vec3 vW;', 'varying vec3 vW, vN;').replace('{ vUv=uv;', '{ vUv=uv; vN=normal;'),
       fragmentShader: FS_ZEMIN.replace('${GL_ORTAK}', GL_ORTAK).replace('LV_X_G', LV_X.toFixed(1)).replace(/OLG/g, OL.toFixed(2)),
     }));
-    lvGrup[ad].add(m);
+    m.renderOrder = 1; lvGrup[ad].add(m); // zemin yapılardan sonra çizilir: altta kalan yerin rengi hesaplanmaz
   }
   // Haliç suyu: minyatürdeki gibi düz soluk firuze, ince fırça çizgileri ve balıklar
   const su = new T.Mesh(new T.PlaneGeometry(30 * OL, 334 * OL, 1, 1).rotateX(-Math.PI / 2), new T.ShaderMaterial({
     uniforms: { ...ortak, su: { value: doku.su } }, vertexShader: VS_DUZ,
     fragmentShader: `uniform sampler2D su; uniform float uZaman; varying vec3 vW; varying float vD; varying vec2 vUv; ${GL_ORTAK}
       float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
-      float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
+      uniform highp sampler2D uGur; float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return textureLod(uGur,(i+f+0.5)/256.,0.).r; }
       // balık: minyatürün alt köşesindeki gibi koyu gri, uzun gövdeli, çatal kuyruklu
       float balik(vec2 p){ float g=length(p*vec2(1.,2.6))-0.5; vec2 q=p-vec2(-0.62,0.); float k=max(abs(q.y)-abs(q.x+0.05)*0.9, -q.x-0.25);
         return max(smoothstep(0.04,0.,g), smoothstep(0.03,0.,k)*step(q.x,0.05)); }
@@ -932,7 +989,7 @@ async function zeminKur() {
         vec3 H=normalize(V+GUNES); float pr=pow(max(dot(n,H),0.),260.)*1.3+smoothstep(0.93,0.99,vn(vW.xz*2.6+vec2(uZaman*0.8,-uZaman*0.6)))*0.3*smoothstep(0.55,0.85,vn(vW.xz*0.6-uZaman*0.2));
         c+=vec3(1.,0.94,0.76)*pr*mix(gg,0.45,uGece); c+=havuz(vW)*0.8; gl_FragColor=vec4(sis(c,vD),1.); }`,
   }));
-  su.position.set(SAYFA.halic.cx, SU_Y, -148 * OL); lvGrup.halic.add(su);
+  su.renderOrder = 1.2; su.position.set(SAYFA.halic.cx, SU_Y, -148 * OL); lvGrup.halic.add(su);
 }
 
 // ---------- yere serili minyatür (halı): figürler kalktıkça altları boşalır ----------
@@ -1519,7 +1576,7 @@ async function yapilarKur(Y) {
       for (let i = i0 - k; i <= i0 + k; i++) for (let j = j0 - k; j <= j0 + k; j++) {
         const an = i * 65537 + j; let v = on.get(an);
         if (v === undefined) { const px = (i + (h(i, j) - 0.5) * 0.95) * ARA, pz = (j + (h(j, i + 7) - 0.5) * 0.95) * ARA; v = h(i + 3, j) > 0.12 && bos(lv, px - cx, pz) ? [px, zW(px, pz) - 0.05, pz, 0.5 + 0.55 * h(i, j + 5), h(j, i) * 6.28, 0.82 + 0.3 * h(i + 9, j)] : null; on.set(an, v); }
-        if (!v || n >= N || (kademe > 1 && (i + j) & 1)) continue; const dd = Math.hypot(v[0] - x, v[2] - z) / YR; if (dd > 1) continue;
+        if (!v || n >= N || (kademe > 1 && (i + j) & 1) || (kademe > 2 && i & 1)) continue; const dd = Math.hypot(v[0] - x, v[2] - z) / YR; if (dd > 1) continue;
         const o = n * 16, s1 = v[3] * Math.min(1, (1 - dd) * 5), c = Math.cos(v[4]) * s1 * 1.25, s2 = Math.sin(v[4]) * s1 * 1.25; M[o] = c; M[o + 1] = 0; M[o + 2] = -s2; M[o + 3] = 0; M[o + 4] = 0; M[o + 5] = s1; M[o + 6] = 0; M[o + 7] = 0; M[o + 8] = s2; M[o + 9] = 0; M[o + 10] = c; M[o + 11] = 0; M[o + 12] = v[0]; M[o + 13] = v[1]; M[o + 14] = v[2]; M[o + 15] = 1;
         C[n * 3] = C[n * 3 + 1] = C[n * 3 + 2] = v[5]; n++;
       }
@@ -1766,15 +1823,16 @@ function kare(now) {
 let kademe = 0, iyiSay = 0, geriSay = 0;
 function kareIc(now) {
   const ham = Math.max(0, (now - sonZaman) / 1000), dt = Math.min(0.05, ham); sonZaman = now; saat += dt;
-  if (durum === 'dunya' && ham < 0.25) {
-    kareOrt = lerp(kareOrt, ham * 1000, 0.05);
-    if (++kareSay > 90) { kareSay = 0; iyiSay = kareOrt < 17.5 ? iyiSay + 1 : 0;
-      if (kareOrt > 24) { if (dprCarpan > 0.6) { dprCarpan = Math.max(0.55, dprCarpan - 0.15); boyutla(); } else if (kademe < 2) { kademe++; kareOrt = 18; } }
-      else if (iyiSay > 12 && geriSay < 2 && (kademe || dprCarpan < 1)) { iyiSay = 0; geriSay++; if (kademe) kademe--; else { dprCarpan = Math.min(1, dprCarpan + 0.15); boyutla(); } } /* geçici yavaşlık geçince geri açılır; çözünürlük yine de 720p altına inmez (boyutla) */ }
+  if (durum === 'dunya' && ham < 0.4) {
+    kareOrt = lerp(kareOrt, ham * 1000, 0.08);
+    // 40 karede bir bakılır: önce çözünürlük (gerçekten iniyorsa), sonra kontur ve süs, sonra ot ve ağaç ayrıntısı
+    if (++kareSay > (kareOrt > 34 ? 24 : 40)) { kareSay = 0; iyiSay = kareOrt < 17.5 ? iyiSay + 1 : 0;
+      if (kareOrt > 21) { const once = R.getPixelRatio(); if (dprCarpan > 0.6) { dprCarpan = Math.max(0.55, dprCarpan - (kareOrt > 34 ? 0.45 : 0.15)); boyutla(); } if (R.getPixelRatio() > once - 0.02 && kademe < 3) kademe++; kareOrt = 18; }
+      else if (iyiSay > 24 && geriSay < 2 && (kademe || dprCarpan < 1)) { iyiSay = 0; geriSay++; if (kademe) kademe--; else { dprCarpan = Math.min(1, dprCarpan + 0.15); boyutla(); } } /* geçici yavaşlık geçince geri açılır; çözünürlük yine de 720p altına inmez (boyutla) */ }
   }
   ortak.uZaman.value = saat;
   geceAdim(dt);
-  if (durum === 'gecis') gecisAdim(Math.min(0.12, ham));
+  if (durum === 'gecis') gecisBekle(ham);
   else if (durum === 'dunya') {
     if (tumGorunsun) {} else if (anim) animAdim(dt); else if (tur) turAdim(dt); else yuru(dt);
     bolgeKontrol(dt); notKontrol(); gorevKontrol(dt); if (boss) bossAdim(dt);
@@ -1787,7 +1845,7 @@ function kareIc(now) {
 }
 // yükseldikçe figürler yatar (sayfa düzleşir), alçaldıkça ayağa kalkar
 function popGuncelle() {
-  pop = durum === 'gecis' && !tumGorunsun ? 1 - yumusak((kamH() - 7) / 6) : 1;
+  pop = durum === 'gecis' && gecisT < 1.4 + RESIM_SN ? 0 : durum === 'gecis' && !tumGorunsun ? 1 - yumusak((kamH() - 7) / 6) : 1;
   ortak.uPop.value = yumusak(pop);
   const a = (1 - yumusak(pop)) * Math.PI / 2;
   for (const n of kesmeler) { n.mesh.visible = pop > 0.015 && !n.gizli && !n.d3; n.mesh.rotation.x = -a; n.mesh.position.y = 0.02 + (1 - pop) * 0.03; }
@@ -1795,7 +1853,7 @@ function popGuncelle() {
   if (bossHalka && !boss) bossHalka.forEach(h => { h.visible = false; });
 }
 function nesneleriGuncelle(dt) {
-  kam.cizgi = kademe ? 26 : kaba.matches ? 40 : 62; if (fig) fig.guncelle(dt, saat, kam); sozAdim();
+  kam.cizgi = [HAFIF ? 32 : 62, 24, 16, 10][kademe]; if (fig) fig.guncelle(dt, saat, kam); sozAdim();
   if (!kaba.matches || (++golgeSay & 1)) golgeGuncelle(); // telefonda figür gölgeleri iki karede bir
   for (const n of kesmeler) if (n.ad === 'halic_araba' && n.d3 && n.d3.isObject3D && !n.gizli) {
     if (n.x0 === undefined) n.x0 = n.x;
@@ -1807,7 +1865,7 @@ function nesneleriGuncelle(dt) {
   for (const n of kesmeler) if (n.yuz && !n.gizli && pop > 0.9) { n.mesh.position.y = n.y0 + 0.02 + Math.sin(saat * 1.1 + n.faz) * 0.09; n.mesh.rotation.z = Math.sin(saat * 0.8 + n.faz) * 0.025;
     if (n.d3 && n.d3.isObject3D) { n.d3.position.y = n.y0 + Math.sin(saat * 1.1 + n.faz) * 0.09; n.d3.rotation.z = Math.sin(saat * 0.8 + n.faz) * 0.03; n.d3.rotation.x = Math.sin(saat * 0.6 + n.faz) * 0.015; } }
   if (cimenYap) cimenYap(kam.x, kam.z);
-  if (fig) fig.yapi.serpmeGuncelle(kam.x, kam.z, (kaba.matches || document.documentElement.classList.contains('yavas') ? 0.62 : 1) * (dprCarpan < 0.8 ? 0.7 : 1) * [1, 0.85, 0.6][kademe]);
+  if (fig) fig.yapi.serpmeGuncelle(kam.x, kam.z, (kaba.matches || document.documentElement.classList.contains('yavas') ? 0.5 : 1) * (!HAFIF && dprCarpan < 0.8 ? 0.7 : 1) * [1, 0.85, 0.7, 0.55][kademe], false, HAFIF && durum === 'dunya' && kam.pitch > -0.55 && kamH() < 14 ? kam.yaw : undefined);
   isGuncelle(dt); ipucuAdim(dt);
   if (hedefIsaret) hedefIsaretAdim(dt);
   if (isikKapi) cikisAdim(dt);
@@ -1836,7 +1894,7 @@ function boyutla() {
   // görüntü en az 720p: kısa kenar en az 720 piksel çizilir; hızlı cihazda ekranın kendi keskinliği (en çok 2x).
   // kare hızı düşerse dprCarpan iner ama 720p tabanının altına inmez; yavaş cihazda tavan 1,5x, ama taban orada da 720p
   const dpr = window.devicePixelRatio || 1, yavas = document.documentElement.classList.contains('yavas');
-  const taban = Math.min(Math.max(1, dpr), Math.max(0.75, 720 / Math.min(w, h))), tavan = Math.max(1, taban, Math.min(dpr, yavas ? 1.5 : 2));
+  const taban = Math.min(Math.max(1, dpr), Math.max(0.75, 720 / Math.min(w, h))), tavan = Math.max(1, taban, Math.min(dpr, yavas ? 1.5 : kaba.matches ? taban : 2)); // telefonda 720p: küçük ekranda fark görünmez, kare hızı artar
   R.setPixelRatio(Math.max(taban, Math.min(tavan, tavan * dprCarpan)));
   R.setSize(w, h, false);
   kamera.aspect = w / h;

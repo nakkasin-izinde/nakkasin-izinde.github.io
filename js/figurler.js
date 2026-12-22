@@ -168,7 +168,12 @@ void main(){ vR=aRenk; vec3 p=position;
   vec4 mv=mm*vec4(p+normal*k,1.); vD=length(mv.xyz); gl_Position=projectionMatrix*mv; }`;
 const FS_CIZGI = GL => `varying float vD; varying vec3 vR; ${GL} void main(){ gl_FragColor=vec4(sis(mix(vec3(0.13,0.085,0.06),vR*0.3,0.55)*mix(1.,0.6,uGece),vD),1.); }`;
 
+// telefon ve yavaş cihaz: uzaktaki modeller sade çizilir, arkada kalanlar hiç çizilmez
+const HAFIF = matchMedia('(pointer: coarse)').matches || document.documentElement.classList.contains('yavas');
 let MAT, CIZ, CIZ_INCE;
+// çoğaltılmış (ve renkli) çizimler kendi malzemesini kullanır: ortak malzemede three her geçişte programı yeniden arıyor
+const cogul = new Map();
+function cok(m, renkli) { const k = m.uuid + (renkli ? 1 : 0); let c = cogul.get(k); if (!c) { c = new T.ShaderMaterial({ uniforms: m.uniforms, vertexShader: m.vertexShader, fragmentShader: m.fragmentShader, side: m.side }); c.uniforms = m.uniforms; c.userData.boya = m === MAT; cogul.set(k, c); } return c; }
 function malzemeler() {
   MAT = new T.ShaderMaterial({ uniforms: { ...C.ortak, uAmb: { value: 0.8 } }, vertexShader: VS, fragmentShader: FS(C.GL), side: T.DoubleSide });
   CIZ = new T.ShaderMaterial({ uniforms: { ...C.ortak, uKalin: { value: 0.016 } }, vertexShader: VS_CIZGI, fragmentShader: FS_CIZGI(C.GL), side: T.BackSide });
@@ -176,7 +181,7 @@ function malzemeler() {
 }
 function parca(geo, cizgi = 1) {
   const m = new T.Mesh(geo, MAT);
-  if (cizgi) { const c = new T.Mesh(geo, cizgi === 2 ? CIZ_INCE : CIZ); c.renderOrder = -0.5; m.add(c); }
+  if (cizgi) { const c = new T.Mesh(geo, cizgi === 2 ? CIZ_INCE : CIZ); c.renderOrder = 0.5; m.add(c); }
   return m;
 }
 
@@ -1047,10 +1052,11 @@ export async function figurlerKur(ctx) {
   // aynı boyalı malzemeyle çoğaltılmış nesneler (ağaçlar, direkler): tek çizim çağrısı + kontur
   function coklu(L, matrisler, renkler, cizgi = 1) {
     const g = birlestir(L), n = matrisler.length, grp = new T.Group();
-    const m = new T.InstancedMesh(g, MAT, n); matrisler.forEach((M, i) => m.setMatrixAt(i, M));
+    if (HAFIF && g.attributes.position.count > 1800) return serpme({ g, c: g }, null, matrisler, renkler, 22, 1e9, cizgi || 3);
+    const m = new T.InstancedMesh(g, cok(MAT, !!renkler), n); matrisler.forEach((M, i) => m.setMatrixAt(i, M));
     if (renkler) { const c = new T.Color(); renkler.forEach((r, i) => m.setColorAt(i, c.setRGB(r[0], r[1], r[2]))); }
     m.computeBoundingSphere(); grp.add(m);
-    if (cizgi) { const o = new T.InstancedMesh(g, cizgi === 2 ? CIZ_INCE : CIZ, n); o.instanceMatrix = m.instanceMatrix; o.boundingSphere = m.boundingSphere; o.renderOrder = -0.5; grp.add(o); }
+    if (cizgi) { const o = new T.InstancedMesh(g, cok(cizgi === 2 ? CIZ_INCE : CIZ), n); o.instanceMatrix = m.instanceMatrix; o.boundingSphere = m.boundingSphere; o.renderOrder = 0.5; grp.add(o); }
     return grp;
   }
   // ---- Blender modelleri: 'ad' ya da 'ad@renk' (renk, modelin boyanabilir yerlerine sürülür)
@@ -1073,41 +1079,70 @@ export async function figurlerKur(ctx) {
     }
     geoOn.set(adR, k); return k;
   }
+  // sade hâl: yakın köşeler tek köşede toplanır (k: modelin yarı boyundaki kutu sayısı); renk ve yüzey yönü ayrı tutulur
+  const sadeOn = new Map();
+  function sadeGeo(adR, k) {
+    const an = adR + '|' + k; if (sadeOn.has(an)) return sadeOn.get(an);
+    const s = sadelestir(modelGeo(adR), k); sadeOn.set(an, s); return s;
+  }
+  function sadelestir({ g, c }, k) {
+    const P0 = g.attributes.position, N0 = g.attributes.normal, Y0 = c.attributes.normal, R0 = g.attributes.aRenk, D0 = g.attributes.aDesen, ix = g.index ? g.index.array : null, nx3 = ix ? ix.length : P0.count, I = ix ? i => ix[i] : i => i, ds = D0.itemSize;
+    g.computeBoundingBox(); const bb = g.boundingBox, bk = Math.max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z) / 2 / k, n = P0.count;
+    const kutu = new Map(), kno = new Int32Array(n), top = [];
+    for (let i = 0; i < n; i++) { const x = P0.getX(i), y = P0.getY(i), z = P0.getZ(i), a = (Math.round(x / bk) + 512) * 1048576 + (Math.round(y / bk) + 512) * 1024 + Math.round(z / bk) + 512; let q = kutu.get(a); if (q === undefined) { kutu.set(a, q = top.length); top.push([0, 0, 0, 0]); } const t = top[q]; t[0] += x; t[1] += y; t[2] += z; t[3]++; kno[i] = q; }
+    const yeni = new Map(), pos = [], nor = [], yum = [], ren = [], des = [], idx = [], gor = new Set();
+    const uc = (A, i) => [A.getX(i), A.getY(i), A.getZ(i)];
+    const kose = i => { const N = uc(N0, i), Y = uc(Y0, i), r = uc(R0, i), a = (((((((kno[i] * 5 + Math.round(N[0] * 1.8) + 2) * 5 + Math.round(N[1] * 1.8) + 2) * 5 + Math.round(N[2] * 1.8) + 2) * 8 + (r[0] * 7.99 | 0)) * 8 + (r[1] * 7.99 | 0)) * 8 + (r[2] * 7.99 | 0)) * 32 + Math.round(D0.getX(i))); let q = yeni.get(a);
+      if (q === undefined) { yeni.set(a, q = pos.length / 3); const t = top[kno[i]]; pos.push(t[0] / t[3], t[1] / t[3], t[2] / t[3]); nor.push(...N.map(v => Math.round(v * 127)), 0); yum.push(...Y.map(v => Math.round(v * 127)), 0); ren.push(...r.map(v => Math.round(v * 255)), 255); for (let j = 0; j < ds; j++) des.push(D0.array[i * ds + j]); } return q; };
+    for (let i = 0; i < nx3; i += 3) { const a = kno[I(i)], b = kno[I(i + 1)], d = kno[I(i + 2)]; if (a === b || b === d || a === d) continue; const e1 = Math.min(a, b, d), e3 = Math.max(a, b, d), s = (e1 * 65536 + a + b + d - e1 - e3) * 65536 + e3; if (gor.has(s)) continue; gor.add(s); idx.push(kose(I(i)), kose(I(i + 1)), kose(I(i + 2))); }
+    const G = new T.BufferGeometry(), C2 = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); G.setAttribute('normal', new T.BufferAttribute(new Int8Array(nor), 4, true)); G.setAttribute('aRenk', new T.BufferAttribute(new Uint8Array(ren), 4, true)); G.setAttribute('aDesen', new T.Float32BufferAttribute(des, ds)); G.setIndex(idx); G.computeBoundingSphere();
+    for (const a of ['position', 'aRenk', 'aDesen']) C2.setAttribute(a, G.attributes[a]); C2.setAttribute('normal', new T.BufferAttribute(new Int8Array(yum), 4, true)); C2.setIndex(G.index); C2.boundingSphere = G.boundingSphere;
+    return { g: G, c: C2 };
+  }
   // tek model (gemi, kale...)
-  function model(ad, cizgi = 1) { const k = modelGeo(ad), m = new T.Mesh(k.g, MAT); if (cizgi) { const c = new T.Mesh(k.c, cizgi === 2 ? CIZ_INCE : CIZ); c.renderOrder = -0.5; m.add(c); } return m; }
+  function model(ad, cizgi = 1) { const k = HAFIF && modelGeo(ad).g.index.count > 15000 ? sadeGeo(ad, 84) : modelGeo(ad), m = new T.Mesh(k.g, MAT); if (cizgi) { const c = new T.Mesh(k.c, cizgi === 2 ? CIZ_INCE : CIZ); c.renderOrder = 0.5; m.add(c); } return m; }
   // aynı modelden çok sayıda
   function modelCok(ad, M, renkler, cizgi = 1) {
-    const k = modelGeo(ad), grp = new T.Group(), m = new T.InstancedMesh(k.g, MAT, M.length); M.forEach((x, i) => m.setMatrixAt(i, x));
+    if (HAFIF && ad !== 'ot' && modelGeo(ad).g.index.count > 1500) return serpme(ad, null, M, renkler, 46, 1e9, cizgi || 3);
+    const k = modelGeo(ad), grp = new T.Group(), m = new T.InstancedMesh(k.g, cok(MAT, !!renkler), M.length); M.forEach((x, i) => m.setMatrixAt(i, x));
     if (renkler) { const c = new T.Color(); renkler.forEach((r, i) => m.setColorAt(i, c.setRGB(r[0], r[1], r[2]))); }
     m.computeBoundingSphere(); grp.add(m);
-    if (cizgi) { const o = new T.InstancedMesh(k.c, cizgi === 2 ? CIZ_INCE : CIZ, M.length); o.instanceMatrix = m.instanceMatrix; o.boundingSphere = m.boundingSphere; o.renderOrder = -0.5; grp.add(o); }
+    if (cizgi) { const o = new T.InstancedMesh(k.c, cok(cizgi === 2 ? CIZ_INCE : CIZ), M.length); o.instanceMatrix = m.instanceMatrix; o.boundingSphere = m.boundingSphere; o.renderOrder = 0.5; grp.add(o); }
     return grp;
   }
   // doğa: yakındakiler ayrıntılı, uzaktakiler sade çizilir ya da hiç çizilmez; liste oyuncu yürüdükçe yenilenir
   const serpmeler = [];
-  function serpme(ad, uzakAd, M, renkler, r1, r2 = 1e9) {
-    const n = M.length, grp = new T.Group(), yap = a => { const m = new T.InstancedMesh(modelGeo(a).g, MAT, n); m.setColorAt(0, new T.Color(1, 1, 1)); m.instanceMatrix.setUsage(T.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; grp.add(m); return m; };
+  // cizgi verilirse (1, 2: konturlu, 3: kontursuz) uzak hâl modelin kendisinden sadeleştirilir
+  function serpme(ad, uzakAd, M, renkler, r1, r2 = 1e9, cizgi = 0) {
+    const hazir = typeof ad === 'object' ? ad : null, yakin = hazir || (cizgi ? (modelGeo(ad).g.index.count > 15000 ? sadeGeo(ad, 84) : modelGeo(ad)) : modelGeo(ad));
+    const n = M.length, grp = new T.Group(), yap = G => { const m = new T.InstancedMesh(G, cok(MAT, true), n); m.setColorAt(0, new T.Color(1, 1, 1)); m.instanceMatrix.setUsage(T.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; grp.add(m); return m; };
     const mat = new Float32Array(n * 16), ren = new Float32Array(n * 3).fill(1); M.forEach((x, i) => { mat.set(x.elements, i * 16); if (renkler) ren.set(renkler[i], i * 3); });
-    const s = { grp, mat, ren, n, r1, r2, y: yap(ad), u: uzakAd ? yap(uzakAd) : null, x: 1e9, z: 1e9 }; serpmeler.push(s); return grp;
+    const s = { grp, mat, ren, n, r1, r2, y: yap(yakin.g), u: cizgi ? yap(hazir ? sadelestir(hazir, 26).g : sadeGeo(ad, 28).g) : uzakAd ? yap(modelGeo(uzakAd).g) : null, x: 1e9, z: 1e9, yaw: 9, sabit: !!cizgi, R: 0 };
+    M.forEach(x => { s.R = Math.max(s.R, x.getMaxScaleOnAxis()); }); s.R *= yakin.g.boundingSphere.radius + yakin.g.boundingSphere.center.length();
+    if (cizgi === 1 || cizgi === 2) { const o = s.o = new T.InstancedMesh(yakin.c, cok(cizgi === 2 ? CIZ_INCE : CIZ), n); o.instanceMatrix = s.y.instanceMatrix; o.frustumCulled = false; o.count = 0; o.renderOrder = 0.5; grp.add(o); }
+    serpmeler.push(s); return grp;
   }
-  function serpmeDoldur(s, x, z, olc, hepsi) {
+  function serpmeDoldur(s, x, z, olc, hepsi, yaw) {
+    if (s.sabit) olc = Math.min(1, olc * 1.6); const arka = yaw !== undefined && !hepsi, fx = arka ? -Math.sin(yaw) : 0, fz = arka ? -Math.cos(yaw) : 0, sade = hepsi && HAFIF && s.u;
     const a = (s.r1 * olc) ** 2, b = (s.r2 * olc) ** 2; let i1 = 0, i2 = 0; const ym = s.y.instanceMatrix.array, yr = s.y.instanceColor.array, um = s.u && s.u.instanceMatrix.array, ur = s.u && s.u.instanceColor.array;
     for (let i = 0; i < s.n; i++) {
       const o = i * 16, dx = s.mat[o + 12] - x, dz = s.mat[o + 14] - z, d = dx * dx + dz * dz;
-      if (hepsi || d < a) { for (let j = 0; j < 16; j++) ym[i1 * 16 + j] = s.mat[o + j]; for (let j = 0; j < 3; j++) yr[i1 * 3 + j] = s.ren[i * 3 + j]; i1++; }
-      else if (s.u && d < b) { for (let j = 0; j < 16; j++) um[i2 * 16 + j] = s.mat[o + j]; for (let j = 0; j < 3; j++) ur[i2 * 3 + j] = s.ren[i * 3 + j]; i2++; }
+      if (arka && d > 100 && dx * fx + dz * fz < 0.42 * Math.sqrt(d) - s.R - 4) continue; // arkada ya da görüşün çok dışında
+      if (!sade && (hepsi || d < a)) { for (let j = 0; j < 16; j++) ym[i1 * 16 + j] = s.mat[o + j]; for (let j = 0; j < 3; j++) yr[i1 * 3 + j] = s.ren[i * 3 + j]; i1++; }
+      else if (s.u && (sade || d < b)) { for (let j = 0; j < 16; j++) um[i2 * 16 + j] = s.mat[o + j]; for (let j = 0; j < 3; j++) ur[i2 * 3 + j] = s.ren[i * 3 + j]; i2++; }
     }
     for (const [m, c] of [[s.y, i1], [s.u, i2]]) if (m) { m.count = c; m.visible = c > 0; if (c) { for (const at of [m.instanceMatrix, m.instanceColor]) { at.clearUpdateRanges(); at.addUpdateRange(0, c * at.itemSize); at.needsUpdate = true; } } }
-    s.x = x; s.z = z;
+    if (s.o) { s.o.count = i1; s.o.visible = i1 > 0; }
+    s.x = x; s.z = z; s.yaw = yaw ?? 9;
   }
   const gorunurMu = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
   let sonOlc = 0;
   // kare başına en çok birkaç liste yenilenir; hepsi: gölge haritası çizilirken tamamı
-  function serpmeGuncelle(x, z, olc = 1, hepsi = false) {
+  function serpmeGuncelle(x, z, olc = 1, hepsi = false, yaw) {
     if (olc !== sonOlc) { sonOlc = olc; serpmeler.forEach(s => { s.x = 1e9; }); }
-    for (const s of serpmeler) { if (!hepsi && Math.hypot(s.x - x, s.z - z) < 3) continue; if (!gorunurMu(s.grp)) { s.x = 1e9; continue; } serpmeDoldur(s, x, z, olc, hepsi); if (hepsi) s.x = 1e9; }
+    for (const s of serpmeler) { if (!hepsi && Math.hypot(s.x - x, s.z - z) < 3 && (yaw === undefined ? s.yaw === 9 : s.yaw !== 9 && Math.cos(s.yaw - yaw) > 0.955)) continue; if (!gorunurMu(s.grp)) { s.x = 1e9; continue; } serpmeDoldur(s, x, z, olc, hepsi, yaw); if (hepsi) s.x = 1e9; }
   }
-  const yapi = { MAT, model, modelCok, serpme, serpmeGuncelle, P, mt, Kur, Sil, Tor, Kut, Tor2, birlestir, parca: (L, c = 1) => parca(birlestir(L), c), coklu };
+  const yapi = { MAT, HAFIF, boyaMi: m => m === MAT || !!(m.userData && m.userData.boya), model, modelCok, serpme, serpmeGuncelle, P, mt, Kur, Sil, Tor, Kut, Tor2, birlestir, parca: (L, c = 1) => parca(birlestir(L), c), coklu };
 
   return { liste: tiklanan, tumu, donustur, guncelle, sec, tikla, suSik, taskinlar, taskinGonder, taskinSifirla, leylek, leylekGoster, leylekUc, leylekSifirla, ipDur, ipGer, canli, eylem, cosku, alet: () => alet, tak, P, filDur, filYuru, get ipDuruyor() { return ipDurur; }, ateseVer, yapi, ates2, tulumba, mehter: meh, cuval: cv, ates, get donusum() { return donusum; } };
 }

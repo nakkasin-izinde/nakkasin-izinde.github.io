@@ -440,3 +440,6 @@ html.gz-kilit,html.gz-kilit body{touch-action:none;overscroll-behavior:none}
   .gezinti.gz-kok .gz-yazi p:not(.gz-not-kucuk):not(.gz-ozet){display:none}
   .gezinti.gz-kok .gz-not-kucuk{font-size:13px!important;line-height:1.4;margin:.7em 0 0!important}
 }
+
+/* oyunda çift dokunma yakınlaştırması ve metin seçimi yok (iPad'de tam ekranı bozuyordu) */
+html.gz-kilit .gezinti.gz-kok{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}

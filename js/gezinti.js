@@ -6,6 +6,7 @@
 import { KONUS, KIM } from './konusma.js';
 import audio from './audio.js';
 import { figurlerKur } from './figurler.js';
+import { canlilikKur } from './canlilik.js';
 
 const varlik = n => new URL('../assets/gezinti/' + n, import.meta.url).href;
 const THREE_URL = new URL('../vendor/three.module.min.js', import.meta.url).href;
@@ -562,6 +563,7 @@ const IP_Y = 6.2, SU_Y = -0.38;
 let lvGrup = {};
 let kurulum = null;
 const nefes = () => new Promise(r => { let bitti = false; const git = () => { if (!bitti) { bitti = true; setTimeout(r, 0); } }; requestAnimationFrame(git); setTimeout(git, 50); });
+let canli = null;
 async function dunyaKurIc() {
   yerlesim();
   // telefonda kenar yumuşatma kapalı: yüksek çözünürlüklü küçük ekranda fark görünmez, kare hızı belirgin artar
@@ -579,7 +581,7 @@ async function dunyaKurIc() {
   ortak = {
     uZaman: { value: 0 }, uL: { value: Array.from({ length: 8 }, v4) }, uLc: { value: Array.from({ length: 8 }, v3) },
     uSis: { value: new T.Vector3(0.12, 0.18, 0.31) }, uSisD: { value: new T.Vector2(70, 300) }, uOlcek: { value: 500 }, uGece: { value: gece },
-    uGur: { value: gurultuDoku() }, uDpr: { value: 1 }, uFlas: { value: 0 }, uPop: { value: 1 },
+    uGur: { value: gurultuDoku() }, uDpr: { value: 1 }, uFlas: { value: 0 }, uPop: { value: 1 }, uKonus: { value: new T.Vector4(1e6, 1e6, 0, 0) },
     uGunesH: { value: null }, uGunesM: { value: new T.Matrix4() }, uGunesA: { value: 0 },
   };
   Object.values(doku).forEach(t => { t.anisotropy = document.documentElement.classList.contains('yavas') ? 2 : 8; }); // keskin doku; yavaş cihazda hafif
@@ -595,6 +597,7 @@ async function dunyaKurIc() {
   await nefes();
   await yapilarKur(fig.yapi);
   fig.tumu.forEach(f => { f.kok.updateMatrixWorld = gizliyseGec; });
+  canli = canlilikKur({ T, R, sahne, gokGrubu, ortak, GL: GL_ORTAK, hafif: HAFIF, zeminY }); await nefes();
   hedefIsaretKur(); await nefes();
   golgeKur(); gunesKur(); await nefes();
   // dokular ekran kartına önceden, birer birer gönderilir (ilk karede hepsi birden gitmesin)
@@ -1857,8 +1860,9 @@ function kareIc(now) {
   popGuncelle();
   nesneleriGuncelle(dt);
   havaiFisek.adim(dt, saat);
+  if (canli) canli.adim(dt, kam, kademe, fig && fig.tumu, durum === 'dunya' && pop > 0.9);
   kamerayiUygula();
-  R.render(sahne, kamera);
+  if (canli && durum === 'dunya') canli.ciz(kamera, kademe); else R.render(sahne, kamera);
 }
 // yükseldikçe figürler yatar (sayfa düzleşir), alçaldıkça ayağa kalkar
 function popGuncelle() {
@@ -1869,7 +1873,7 @@ function popGuncelle() {
   if (fig) fig.donustur(pop);
 }
 function nesneleriGuncelle(dt) {
-  kam.cizgi = [HAFIF ? 32 : 62, 24, 16, 10][kademe]; if (fig) fig.guncelle(dt, saat, kam); sozAdim();
+  kam.cizgi = [HAFIF ? 32 : 62, 24, 16, 10][kademe]; kam.ince = HAFIF ? [12, 9, 7, 5][kademe] : [30, 20, 13, 8][kademe]; if (fig) fig.guncelle(dt, saat, kam); sozAdim();
   if (!kaba.matches || (++golgeSay & 1)) golgeGuncelle(); // telefonda figür gölgeleri iki karede bir
   for (const n of kesmeler) if (n.ad === 'halic_araba' && n.d3 && n.d3.isObject3D && !n.gizli) {
     if (n.x0 === undefined) n.x0 = n.x;
@@ -1954,7 +1958,7 @@ function geceUygula() {
 const TUSLAR = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'ShiftLeft', 'ShiftRight', 'KeyQ', 'KeyC'];
 let isin = null, ndc = null, sonUzerinde = 0;
 function kontrolleriKur() {
-  const s = el.sahne;
+  const s = el.sahne; dokunusKilidi();
   const yazilabilir = t => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
   window.addEventListener('keydown', e => {
     if (!gorunur || !ekranda || e.ctrlKey || e.metaKey || e.altKey || yazilabilir(e.target)) return;
@@ -3094,6 +3098,7 @@ function konusKapat() {
 }
 function konusAdim(dt) {
   if (fig) for (const f of fig.liste) if (f.donYaw && f !== konusan) { const d = f.donYaw; d.t += dt; if (d.t > 0) { f.kok.rotation.y += aciFark(f.kok.rotation.y, d.y) * (1 - Math.exp(-dt * 3)); if (d.t > 3) { f.kok.rotation.y = d.y; f.donYaw = null; } } }
+  { const u = ortak.uKonus.value, sy = konusan && !konusan.gizli && konusHarf < konusTam.length ? 1 : 0; if (sy) u.set(konusan.x, konusan.z, 0, u.w); u.w += (sy - u.w) * (1 - Math.exp(-dt * 10)); }
   const f = konusan; if (!f) return; if (f.donYaw) { konusYaw = f.donYaw.y; f.donYaw = null; }
   if (konusHarf < konusTam.length) { konusHarf = Math.min(konusTam.length, konusHarf + dt * 58); el.kMetin.textContent = konusTam.slice(0, konusHarf | 0); }
   if (f.gizli || Math.hypot(f.x - kam.x, f.z - kam.z) > konusMenzil(f) + 8) { konusKapat(); return; }
@@ -3174,10 +3179,23 @@ function neyElAdim() {
 }
 
 // ---------- tam ekran ----------
+// iPad ve iPhone'da Safari, tarayıcının kendi tam ekranını arka arkaya dokununca kapatır.
+// Orada oyun sayfanın tamamını kaplayan kendi katmanında açılır; dokunuşlar onu kapatamaz.
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform || navigator.userAgent) && navigator.maxTouchPoints > 1);
+function dokunusKilidi() {
+  const oyunda = () => durum === 'dunya' || durum === 'gecis', dugme = e => e.target && e.target.closest && e.target.closest('button,a,input,select,textarea,label,[role=button],.gz-gorev,.gz-liste,.gz-konus');
+  const dur = e => { if (oyunda() && e.cancelable) e.preventDefault(); };
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, dur, { passive: false }));
+  kok.addEventListener('dblclick', dur);
+  // boş yere dokunuş: çift dokunma yakınlaştırması, seçim ve büyüteç çıkmaz (oyun pointer olaylarını kullanır)
+  ['touchstart', 'touchend'].forEach(t => kok.addEventListener(t, e => { if (!dugme(e)) dur(e); }, { passive: false }));
+  kok.addEventListener('touchmove', e => { if (e.touches.length > 1 || !dugme(e)) dur(e); }, { passive: false });
+}
 function tamEkran() { if (document.fullscreenElement === kok || kok.classList.contains('sahte-tam')) tamEkranCik(); else tamEkranGir(); }
 function tamEkranGir() {
   const sahte = () => { kok.classList.add('sahte-tam'); el.tam.textContent = 'Tam ekrandan çık'; setTimeout(boyutla, 60); };
   try {
+    if (IOS) { sahte(); return; }
     const iste = kok.requestFullscreen || kok.webkitRequestFullscreen;
     if (!iste) { sahte(); return; }
     const p = iste.call(kok);

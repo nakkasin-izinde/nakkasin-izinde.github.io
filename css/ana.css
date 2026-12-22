@@ -262,7 +262,7 @@ body.kapali .giris *{animation-play-state:paused!important}
     filter:drop-shadow(0 0 10px rgba(255,190,100,.55))}
 }
 
-/* ---- Kapak: Bilal'ın Sûrnâme-i Vehbî kapağı (açık âhar sayfa, lâciverd bordür) ---- */
+/* ---- Kapak: Sûrnâme-i Vehbî kapağı (açık âhar sayfa, lâciverd bordür) ---- */
 .giris{--sayfa:#efd6a8;--lapis:#26396a;--lapis-2:#1a2848;--murekkep-mavi:#1f2d5a;
   background:var(--kagit-doku),radial-gradient(80% 70% at 62% 48%,#f6e3bd 0%,#ecd09f 55%,#d9b47c 100%);color:var(--murekkep)}
 .giris-zemin::before{background:radial-gradient(50% 45% at 70% 50%,rgba(255,244,214,.5),transparent 70%)}

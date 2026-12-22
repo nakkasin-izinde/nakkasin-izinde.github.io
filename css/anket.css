@@ -44,6 +44,15 @@ html.anket-acik,html.anket-acik body{overflow:hidden}
 .ak-kagit footer button[hidden]{display:none}
 .ak-geri{border:1px solid transparent;background:none;color:#5a3c22;text-decoration:underline;text-underline-offset:4px;padding-inline:4px!important}
 .ak-geri:hover{color:#8d2016}
+.ak-birak{border:1px solid rgba(141,32,22,.55);background:none;color:#8d2016}
+.ak-birak:hover{background:#f3d9c6}
+.ak-onay{flex:none;margin:0;padding:12px clamp(18px,8vw,84px) 18px;background:#f3d9c6}
+.ak-onay[hidden],.ak-kagit footer[hidden]{display:none}
+.ak-onay p{margin:0 0 10px;color:#5e1d10;font:600 17px/1.4 var(--f-govde)}
+.ak-onay div{display:flex;flex-wrap:wrap;gap:10px}
+.ak-onay button{min-height:46px;padding:8px 20px;border-radius:2px;border:1px solid var(--lacivert);background:var(--lacivert);color:var(--ahar);font:600 16.5px/1.2 var(--f-govde);cursor:pointer}
+.ak-onay .ak-evet{border-color:#8d2016;background:none;color:#8d2016}
+.ak-onay button:focus-visible{outline:2px solid #b5452c;outline-offset:3px}
 .ak-ileri{margin-left:auto;border:1px solid var(--lacivert);background:var(--lacivert);color:var(--ahar)}
 .ak-ileri:hover{background:var(--lacivert-3)}
 .ak-kagit footer button:focus-visible{outline:2px solid #b5452c;outline-offset:3px}

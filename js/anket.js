@@ -5,7 +5,8 @@ import audio from './audio.js';
 import { kosebentSVG, ayracSVG } from './fx.js';
 
 // Google E-Tablo'ya yazan Apps Script adresi (https://script.google.com/macros/s/…/exec).
-// Boşken anket deneme kipindedir: doldurulabilir ama cevaplar hiçbir yere kaydedilmez ve bu ekranda yazar.
+// Cevaplar yalnızca katılımcı karekoduyla (?uygulama=KOD) girenlerden kaydedilir; kodu tablo doğrular, burada yazmaz.
+// Karekodsuz ziyaretçiye anket kendiliğinden açılmaz; menüden açarsa deneme kipindedir, cevapları hiçbir yere gitmez.
 const KAYIT_URL = '';
 
 const SECENEK = ['Katılmıyorum', 'Pek katılmıyorum', 'Kısmen katılıyorum', 'Katılıyorum'];
@@ -60,6 +61,22 @@ const SURE = ['10 dk’dan az', '10–20 dk', '20–40 dk', '40 dk’dan çok'];
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, sil(k) { try { localStorage.removeItem(k); } catch (e) {} } };
 const ses = (ad, o) => { try { audio.sfx(ad, o); } catch (e) {} };
 
+/* ---------- karekoddaki kod: herkes için aynıdır, öğrenciyi tanıtmaz; bu cihazda 12 saat tutulur ---------- */
+const KOD = 'ni-anket-kod';
+const kodOku = () => { try { const o = JSON.parse(store.get(KOD)); return o && Date.now() - o.t < 432e5 ? o.kod : ''; } catch (e) { return ''; } };
+let kapali = false, kontrol = Promise.resolve();
+const kayitAcik = () => !!KAYIT_URL && !kapali && !!kodOku();
+async function yolla(o) {
+  // düz metin gövde: Apps Script ön istek (CORS preflight) kabul etmez
+  const y = await fetch(KAYIT_URL, { method: 'POST', body: JSON.stringify(o), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
+  return await y.json();
+}
+// kod yanlışsa silinir; anket tabloda kapalıysa deneme kipi açılır; bağlantı yoksa cevap sırada bekler
+async function koduDogrula() {
+  const kod = kodOku(); if (!KAYIT_URL || !kod) return;
+  try { const c = await yolla({ tur: 'kontrol', kod }); if (c && c.hata === 'kod' && kodOku() === kod) store.sil(KOD); if (c && c.hata === 'kapali') kapali = true; } catch (e) {}
+}
+
 /* ---------- kayıt: önce sıraya alınır, gönderilince sıradan düşer ---------- */
 const SIRA = 'ni-anket-sira';
 const siraOku = () => { try { return JSON.parse(store.get(SIRA) || '[]') || []; } catch (e) { return []; } };
@@ -70,9 +87,7 @@ function gonder() {
   const is = (async () => {
     try {
       for (let s = siraOku(); s.length; s = siraOku()) {
-        // düz metin gövde: Apps Script ön istek (CORS preflight) kabul etmez
-        const y = await fetch(KAYIT_URL, { method: 'POST', body: JSON.stringify(s[0]), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
-        const c = await y.json(); if (!c || c.tamam !== true) throw new Error((c && c.hata) || 'kayıt reddedildi');
+        const c = await yolla(s[0]); if (!c || c.tamam !== true) throw new Error((c && c.hata) || 'kayıt reddedildi');
         store.set(SIRA, JSON.stringify(siraOku().filter(o => o.no !== s[0].no)));
       }
       return true;
@@ -93,6 +108,7 @@ function satir(i, metin) {
 export function goster(tur, bitince) {
   const A = ANKET[tur]; if (!A) return;
   if (kat) kapat(true);
+  const kayitli = kayitAcik();
   onceki = document.activeElement; sonra = bitince || null;
   kat = document.createElement('div'); kat.className = 'anket'; kat.dataset.tur = tur;
   kat.setAttribute('role', 'dialog'); kat.setAttribute('aria-modal', 'true'); kat.setAttribute('aria-labelledby', 'ak-ad');
@@ -103,24 +119,26 @@ export function goster(tur, bitince) {
       <header><p class="ak-alt">${A.alt}</p><h2 id="ak-ad" tabindex="-1">${A.ad}</h2><div class="ak-iz" role="progressbar" aria-label="Anketin ne kadarı doldu" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" hidden>${'<i></i>'.repeat(15)}</div></header>
       <div class="ak-govde">
         <section class="ak-sayfa ak-ilk" data-s="0"><figure class="ak-resim" aria-hidden="true"><img src="assets/min/${tur === 'giris' ? 'halic' : 'fil'}.jpg" alt="" decoding="async"></figure><div><p class="ak-acilis">${A.acilis}</p>
-          ${KAYIT_URL ? '' : '<p class="ak-deneme">Anket henüz uygulamaya açılmadı. Burada deneyebilirsiniz; cevaplar kaydedilmez.</p>'}
+          ${kayitli ? '' : `<p class="ak-deneme">${kodOku() ? 'Anket henüz uygulamaya açılmadı.' : 'Bu anket yalnızca uygulamaya katılan öğrenciler içindir.'} Burada deneyebilirsiniz; cevaplar kaydedilmez.</p>`}
           <fieldset class="ak-kisa"><legend>Sınıfınız</legend><div>${secim('sinif', ['9', '10', '11'], ['9', '10', '11'])}</div></fieldset>
           ${tur === 'cikis' ? `<fieldset class="ak-kisa"><legend>Sitede ne kadar zaman geçirdiniz?</legend><div>${secim('sure', SURE, SURE)}</div></fieldset>` : ''}
-          <p class="ak-not">15 ifade var, yaklaşık 5 dakika sürer.</p></div></section>
+          <p class="ak-not">15 ifade var, yaklaşık 5 dakika sürer. İstediğiniz an bırakabilirsiniz; bırakırsanız hiçbir cevabınız gönderilmez.${kayitli ? ' Adınız ve anketi doldurduğunuz saat kaydedilmez. Cevaplar yalnızca proje ekibinin gördüğü bir Google E-Tablo’da toplanır ve proje bitince silinir.' : ''}</p></div></section>
         ${sayfa}
         <section class="ak-sayfa ak-son" data-s="4" hidden><div class="ak-ayrac" aria-hidden="true">${ayracSVG()}</div><h3 tabindex="-1">Teşekkürler</h3><p>${A.son}</p><p class="ak-durum" role="status"></p></section>
       </div>
       <p class="ak-uyari" role="alert"></p>
-      <footer><button type="button" class="ak-geri">${A.gec}</button><button type="submit" class="ak-ileri">${A.basla}</button></footer>
+      <div class="ak-onay" role="group" aria-label="Anketi bırak" hidden><p>Anketi bırakmak istiyor musunuz? İşaretledikleriniz silinir ve gönderilmez.</p><div><button type="button" class="ak-evet">Evet, bırak</button><button type="button" class="ak-hayir">Ankete dön</button></div></div>
+      <footer><button type="button" class="ak-geri">${A.gec}</button><button type="button" class="ak-birak" hidden>Anketi bırak</button><button type="submit" class="ak-ileri">${A.basla}</button></footer>
     </form>`;
   document.body.append(kat); document.documentElement.classList.add('anket-acik');
-  const f = kat.querySelector('form'), geri = kat.querySelector('.ak-geri'), ileri = kat.querySelector('.ak-ileri'), uyari = kat.querySelector('.ak-uyari'), iz = kat.querySelector('.ak-iz');
+  const f = kat.querySelector('form'), geri = kat.querySelector('.ak-geri'), ileri = kat.querySelector('.ak-ileri'), uyari = kat.querySelector('.ak-uyari'), iz = kat.querySelector('.ak-iz'), birak = kat.querySelector('.ak-birak'), onay = kat.querySelector('.ak-onay');
+  const birakSor = v => { onay.hidden = !v; kat.querySelector('footer').hidden = v; (v ? onay.querySelector('.ak-hayir') : birak).focus({ preventScroll: true }); };
   let s = 0, gonderildi = false;
   const dolu = () => { let n = 0; for (let i = 1; i <= 15; i++) if (f.elements['i' + i].value !== '') n++; iz.setAttribute('aria-valuenow', n); [...iz.children].forEach((e, i) => e.classList.toggle('dolu', f.elements['i' + (i + 1)].value !== '')); };
   const git = y => {
     s = y; uyari.textContent = '';
     f.querySelectorAll('.ak-sayfa').forEach(e => { e.hidden = +e.dataset.s !== s; });
-    iz.hidden = s === 0 || s === 4;
+    iz.hidden = birak.hidden = s === 0 || s === 4;
     geri.hidden = s === 4; geri.textContent = s === 0 ? A.gec : 'Geri';
     ileri.textContent = s === 0 ? A.basla : s === 3 ? 'Anketi bitir' : s === 4 ? A.bitir : 'Devam';
     f.querySelector('.ak-govde').scrollTop = 0;
@@ -130,17 +148,20 @@ export function goster(tur, bitince) {
   const eksik = () => [...f.querySelectorAll(`.ak-sayfa[data-s="${s}"] fieldset`)].filter(e => { const b = !e.querySelector('input:checked'); e.classList.toggle('eksik', b); return b; });
   f.addEventListener('change', e => { const fs = e.target.closest('fieldset'); fs && fs.classList.remove('eksik'); if (!f.querySelector('.eksik')) uyari.textContent = ''; dolu(); ses('tik', { gain: 0.1 }); });
   geri.addEventListener('click', () => { if (s === 0) { if (tur === 'giris') store.set('ni-anket-giris', 'atla'); kapat(); } else git(s - 1); });
+  birak.addEventListener('click', () => birakSor(true));
+  onay.querySelector('.ak-hayir').addEventListener('click', () => birakSor(false));
+  onay.querySelector('.ak-evet').addEventListener('click', () => { store.set('ni-anket-' + tur, 'atla'); f.reset(); kapat(); });
   f.addEventListener('submit', async e => {
-    e.preventDefault();
+    e.preventDefault(); if (!onay.hidden) return;
     if (s === 4) { kapat(); return; }
     const e2 = eksik();
     if (e2.length) { uyari.textContent = e2.length === 1 ? 'Bir satır boş kaldı.' : `${e2.length} satır boş kaldı.`; e2[0].scrollIntoView({ block: 'nearest' }); e2[0].querySelector('input').focus({ preventScroll: true }); return; }
     if (s < 3) { git(s + 1); return; }
     if (gonderildi) return; gonderildi = true;
-    const kayit = { no: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), tur, sinif: f.elements.sinif.value, sure: tur === 'cikis' ? f.elements.sure.value : '', cevap: Array.from({ length: 15 }, (_, i) => +f.elements['i' + (i + 1)].value) };
+    const kayit = { kod: kodOku(), no: Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8), tur, sinif: f.elements.sinif.value, sure: tur === 'cikis' ? f.elements.sure.value : '', cevap: Array.from({ length: 15 }, (_, i) => +f.elements['i' + (i + 1)].value) };
     store.set('ni-anket-' + tur, 'dolu');
     const durum = f.querySelector('.ak-durum');
-    if (KAYIT_URL) {
+    if (kayitli) {
       store.set(SIRA, JSON.stringify([...siraOku(), kayit])); durum.textContent = 'Cevaplarınız gönderiliyor…'; git(4);
       await gonder(); if (siraOku().some(o => o.no === kayit.no)) await gonder();
       const ok = !siraOku().some(o => o.no === kayit.no); durum.textContent = ok ? 'Cevaplarınız kaydedildi.' : 'Bağlantı kurulamadı. Cevaplarınız bu cihazda bekliyor; internet gelince kendiliğinden gönderilecek.';
@@ -148,7 +169,7 @@ export function goster(tur, bitince) {
     ses('ding', { gain: 0.16 });
   });
   kat.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { e.stopPropagation(); if (s === 0) geri.click(); else if (s === 4) kapat(); return; }
+    if (e.key === 'Escape') { e.stopPropagation(); if (s === 0) geri.click(); else if (s === 4) kapat(); else birakSor(onay.hidden); return; }
     if (e.key !== 'Tab') return;
     const o = [...kat.querySelectorAll('button,input')].filter(x => x.offsetParent && (x.type !== 'radio' || x.checked || !f.querySelector(`input[name="${x.name}"]:checked`)));
     if (!o.length) return;
@@ -169,14 +190,27 @@ function kapat(hemen) {
 const OZEL = () => { const h = location.hash; return h === '#giris-anketi' ? 'giris' : h === '#cikis-anketi' ? 'cikis' : ''; };
 export function kur() {
   // ortak bilgisayarda sıradaki öğrenci: ?uygulama ile açılan site baştan başlar (sıradaki gönderilmemiş cevaplar silinmez)
-  if (new URLSearchParams(location.search).has('uygulama')) ['ni-anket-giris', 'ni-anket-cikis', 'ni-anahtar', 'ni-gezinti-lv5', 'ni-gezinti-lv6', 'ni-tanitim'].forEach(k => store.sil(k));
+  const p = new URLSearchParams(location.search);
+  if (p.has('uygulama')) {
+    const IZ = ['ni-anket-giris', 'ni-anket-cikis', 'ni-anahtar', 'ni-gezinti-lv5', 'ni-gezinti-lv6', 'ni-tanitim', 'ni-atolye-v1'], eski = IZ.some(k => store.get(k) !== null);
+    [...IZ, KOD].forEach(k => store.sil(k));
+    const kod = p.get('uygulama').trim().toLowerCase(); if (kod) store.set(KOD, JSON.stringify({ kod, t: Date.now() }));
+    // adresten silinir: sayfa yenilenince ilerleme sıfırlanmaz, adres paylaşılınca kod gitmez
+    p.delete('uygulama'); const q = p.toString(); try { history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) {}
+    if (eski) { location.reload(); return; } // önceki öğrencinin ilerlemesi bellekte de kalmasın
+  }
+  kontrol = koduDogrula();
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-anket]'); if (!b) return; e.preventDefault(); goster(b.dataset.anket); });
   addEventListener('hashchange', () => { const t = OZEL(); if (t && !document.body.classList.contains('kapali')) goster(t); });
   // altı anahtar tamamlanıp kitap kapanınca çıkış anketi sorulur
-  addEventListener('ni:bitti', () => { if (store.get('ni-anket-cikis') !== 'dolu') setTimeout(() => goster('cikis'), 900); });
+  addEventListener('ni:bitti', () => { if (kodOku() && !store.get('ni-anket-cikis')) setTimeout(() => goster('cikis'), 900); });
   addEventListener('online', gonder); gonder();
 }
 export function acilista(bitince) { // bitince: anket kapanınca ya da hiç açılmazsa çağrılır
-  const t = OZEL(); if (t) { goster(t, t === 'giris' ? bitince : null); return; }
-  if (!store.get('ni-anket-giris')) goster('giris', bitince); else bitince && bitince();
+  const t = OZEL();
+  kontrol.then(() => {
+    if (kat) return;
+    if (t) goster(t, t === 'giris' ? bitince : null);
+    else if (kodOku() && !store.get('ni-anket-giris')) goster('giris', bitince); else bitince && bitince();
+  });
 }

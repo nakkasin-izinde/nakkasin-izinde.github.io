@@ -59,8 +59,14 @@
   perde.addEventListener('click', bitir);
   addEventListener('keydown', tus, true);
 
+  // Yazı tipinin küçük boy i harfi noktasız çiziliyor; Türkçede i ile ı ayrı harf olduğu için nokta elle konur
+  function nokta() {
+    const y = perde.querySelectorAll('.tahrir-ad text')[1]; if (!y || !y.getExtentOfChar) return;
+    try { const k = y.getExtentOfChar(2), c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', k.x + k.width / 2 - 1); c.setAttribute('cy', 252 - 76); c.setAttribute('r', 6.5); c.setAttribute('class', 'i-nokta'); y.after(c); } catch (e) {}
+  }
   function oynat() {
     if (bitti) return;
+    nokta();
     perde.offsetWidth; // ilk hâli çizdir, sonra geçişler başlasın
     requestAnimationFrame(() => requestAnimationFrame(kare));
   }

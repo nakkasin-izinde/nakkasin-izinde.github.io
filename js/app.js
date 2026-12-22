@@ -9,6 +9,7 @@ import * as s2 from './s2-sahneler.js';
 import * as s3 from './s3-kartlar.js';
 import * as anahtar from './anahtar.js';
 import * as anket from './anket.js';
+import * as tanitim from './tanitim.js';
 
 // Yayın adresi belli olunca buraya yazılır; karekod bu adresten üretilir.
 const SITE_URL = /^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, '') : ''; // karekod sitenin kendi adresini gösterir
@@ -102,7 +103,7 @@ function kapiyiAc(sesli) {
     setTimeout(() => {
       kapi.hidden = true;
       basla();
-      guvenli(() => anket.acilista()); // giriş anketi: siteye girmeden önce bir kez sorulur
+      guvenli(() => anket.acilista(() => tanitim.acilista())); // tanıtım videosu anketten sonra: giriş cevaplarını etkilemesin; giriş anketi: siteye girmeden önce bir kez sorulur
     }, reduced() ? 10 : 450);
   }, sure);
 }
@@ -134,7 +135,7 @@ function aktifEt(ad) {
     boyut(ad);
     if (simdi - iceriT > 1500) audio.sfx('gecis', { gain: 0.22 });
   }
-  if (MUZIK[ad]) audio.music(MUZIK[ad]);
+  if (MUZIK[ad] && !tanitim.acik()) audio.music(MUZIK[ad]);
   // ağır bölümler (atölye, 3D gezinti) yalnızca ilk açılışta yüklenir
   if ((ad === 'atolye' || ad === 'gezinti') && !yuklenen.has(ad)) veriHazir.then(() => dinamikModul(ad));
   if (MODUL[ad]) guvenli(() => MODUL[ad].enter && MODUL[ad].enter());
@@ -385,6 +386,7 @@ async function hazirla() {
 }
 
 function basla() {
+  tanitim.kur(() => audio.music(MUZIK[aktif] || 'ney'));
   addEventListener('scroll', ustDolu, { passive: true });
   addEventListener('hashchange', hashIsle);
   document.addEventListener('click', kapidanGir);

@@ -31,6 +31,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
 <link rel="stylesheet" href="css/girizgah.css">
 <link rel="stylesheet" href="css/anket.css">
 <link rel="stylesheet" href="css/cila.css">
+<link rel="stylesheet" href="css/tanitim.css">
 </head>
 <body class="kapali forty">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -56,7 +57,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
   <div class="kanat sol" aria-hidden="true"><div class="kanat-ic"><div class="kanat-suslu" data-kanat="sol"></div></div></div>
   <div class="kanat sag" aria-hidden="true"><div class="kanat-ic"><div class="kanat-suslu" data-kanat="sag"></div></div></div>
   <div class="kapi-yazi">
-    <h1 id="kapi-ad" class="kapi-ad"><span>Nakkaşın</span> <span>İzinde</span></h1>
+    <h1 id="kapi-ad" class="kapi-ad"><span>Nakkaşın</span> <span>İz<i class="noktali">i</i>nde</span></h1>
   </div>
   <div class="kapi-alt">
     <svg class="kapi-ayrac" viewBox="0 0 160 14" aria-hidden="true"><path d="M2 7h58M100 7h58" stroke="#b5452c" stroke-width="1.4"/><circle cx="66" cy="7" r="2.2" fill="#b5452c"/><circle cx="94" cy="7" r="2.2" fill="#b5452c"/><path d="M80 1l9 6-9 6-9-6z" fill="#b5452c"/></svg>
@@ -91,6 +92,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
       <li><a href="#atolye">Nakkaş Sensin</a></li>
       <li><a href="#gezinti">3B Oyun</a></li>
       <li><a href="#hakkimizda">Hakkımızda</a></li>
+      <li><a href="#giris" data-tanitim>Tanıtım videosu</a></li>
       <li><a href="#cikis-anketi" data-anket="cikis">Çıkış anketi</a></li>
     </ul></nav>
     <button type="button" class="menu-kapat" aria-label="Menüyü kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -105,11 +107,9 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
   <div class="giris-ic">
     <figure class="kapak">
       <div class="kapak-sahne">
-        <img class="kp kp-arka" src="assets/kapak/bg.webp" width="1080" height="1350" alt="Sûrnâme-i Vehbî kapağı: lale bordürlü bir sayfada çalgıcılar, dans edenler ve tahtında şenliği izleyen padişah" fetchpriority="high" decoding="async">
-        <img class="kp kp-figur" src="assets/kapak/fg.webp" width="1080" height="1350" alt="" decoding="async">
-        <canvas class="kp kp-yaprak" aria-hidden="true"></canvas>
-        <span class="kp kp-parilti" aria-hidden="true"></span>
+        <img class="kp kp-arka" src="assets/kapak/bg.webp" width="1080" height="1736" alt="Levnî'nin minyatürü: otağında oturan padişahın önünde cambazlar, tulumlu göstericiler, fenerliler ve bir araba" fetchpriority="high" decoding="async">
       </div>
+      <figcaption>Sûrnâme-i Vehbî, yaprak 21b</figcaption>
     </figure>
     <div class="giris-metin">
       <h2 id="giris-baslik" class="giris-ad">Nakkaşın İzinde</h2>
@@ -118,6 +118,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
       <div class="giris-dugmeler">
         <a class="dugme altin" href="#kapilar">Çıkış yolunu ara</a>
         <a class="dugme" href="#girizgah">Birinci kapıdan başla</a>
+        <button type="button" class="dugme" data-tanitim>Tanıtım videosu</button>
       </div>
     </div>
   </div>
@@ -234,7 +235,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
         <h3>Yöntem</h3><p data-hk="yontem"></p>
         <h3>Yapay zekâ kullanımı</h3><p data-hk="yapay_zeka"></p>
         <h3>Tasarım ve müzik notu</h3>
-        <p>Müzik ve efektler tarayıcıda kodla üretilir; hazır ses dosyası yalnızca Haliç videosunun kendi sesi. Ezgiler bu site için yazıldı; uşşak, segâh, rast ve hüseynî dizilerine yakındır, ağır düyek, sofyan, yürük semai, aksak ve devr-i hindî gibi usullerle, ney, tanbur, kanun ve kudüm tınılarıyla çalınır. Parçalar peşrev gibi kuruldu: usulsüz kısa bir taksimle açılır, sonra haneler ve her hanenin ardından dönen teslim gelir. 3B Oyun’daki modeller Blender’da yapıldı, tarayıcıda Three.js ile canlandırıldı; oradaki görevler ve konuşmalar oyun için yazıldı, kaynaktan alınanların yanında kaynağı yazar. Renkler Levnî paletinden ve ekibin kart tasarımından: gece laciverdi, âhar kâğıt, varak altın. Bu sürümün yerleşimi HTML5 UP'ın ücretsiz Forty şablonundan uyarlandı (CC BY 3.0); şablonun kodu ve görselleri kullanılmadı, düzeni sitenin kendi renkleri ve minyatürleriyle yeniden yazıldı.</p>
+        <p>Sitede çalan eserler Divan edebiyatının kendi çağından: Kantemiroğlu’nun uşşâk, rast ve nevâ saz semâîleri ile muhayyer peşrevi, Nâyî Osman Dede’nin segâh peşrevi ile beyâtî saz semâîsi, Itrî’nin güftesi Nef’î’ye ait segâh yürük semâîsi ve Gazi Giray Han’ın mahur peşrevi. Eserler nota arşivinde bu bestecilerin adına kayıtlıdır. Notalar açık lisanslı <a href="https://github.com/MTG/SymbTr" rel="noopener" target="_blank">SymbTr</a> arşivinden alındı (Karaosmanoğlu, 2012, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank">CC BY-NC-SA 4.0</a>), sadeleştirildi ve tarayıcıda ney, tanbur, kanun ve kudüm tınılarıyla seslendirildi. Nakkaş Sensin bölümündeki “Eski plak” gerçek bir kayıttır: Hafız Kemal Bey (kemençe) ve Hayriye Hanım’ın (ud) çaldığı hüseynî saz semâîsi, <a href="https://commons.wikimedia.org/wiki/File:Husseyni_Saz_Semayissi_.ogg" rel="noopener" target="_blank">Fransa Millî Kütüphanesi (Gallica), kamu malı</a>. Efektler kodla üretilir; Haliç videosu kendi sesini taşır. Nahıl kartındaki minyatür <a href="https://commons.wikimedia.org/wiki/File:Surname-%C4%B1_H%C3%BCmayun_celebrations.png" rel="noopener" target="_blank">Wikimedia Commons</a>’tandır (kamu malı). 3B Oyun’daki modeller Blender’da yapıldı, tarayıcıda Three.js ile canlandırıldı; oradaki görevler ve konuşmalar oyun için yazıldı, kaynaktan alınanların yanında kaynağı yazar. Renkler Levnî paletinden ve ekibin kart tasarımından: gece laciverdi, âhar kâğıt, varak altın. Bu sürümün yerleşimi HTML5 UP'ın ücretsiz Forty şablonundan uyarlandı (CC BY 3.0); şablonun kodu ve görselleri kullanılmadı, düzeni sitenin kendi renkleri ve minyatürleriyle yeniden yazıldı.</p>
         <h3 hidden>Proje ekibi</h3>
         <p class="hk-ekip" hidden>Ekip üyeleri ve danışman öğretmen buraya eklenecek.</p>
       </div>

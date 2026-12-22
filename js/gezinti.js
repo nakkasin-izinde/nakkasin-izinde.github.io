@@ -182,6 +182,13 @@ export function mount(hedefEl) {
           <p class="gz-ozet">Levnî’nin dört minyatüründe gez, şenliktekilerle konuş, beş görevi tamamla ve ejderhayı ney ezgisiyle sakinleştir.</p>
           <p>Levnî’nin dört minyatüründe gezer, şenliktekilerle konuşur ve beş görev yaparsın: cambazların ipini ger, nahıla yol aç, saçı keselerini bul, göğü fişeklerle aydınlat, ejderhayı ney çalarak sakinleştir. Sonunda eve giden ışık açılır.</p>
           <button class="gz-dugme gz-gir" type="button">Minyatürün içine gir</button>
+          <details class="gz-tanit"><summary>Oyun hakkında</summary><dl>
+            <dt>Oyunun amacı</dt><dd>Sûrnâme-i Vehbî’nin anlattığı 1720 şenliğini, Levnî’nin dört minyatürünün içinde gezerek tanımak.</dd>
+            <dt>Ne yapacaksın?</dt><dd>Cambaz, nahılcı, neyzen gibi şenliktekilerle konuşacak, beş görevi sırayla tamamlayacaksın. Süre sınırı ve kaybetmek yok.</dd>
+            <dt>Ne öğreneceksin?</dt><dd>Nahıl, saçı, fişek, maket ejderha ve ip cambazlığı gibi kavramların şenlikte ne işe yaradığını yerinde göreceksin.</dd>
+            <dt>Bilgisayarda</dt><dd>W, A, S, D ya da ok tuşlarıyla yürü, fareyi sürükleyerek bak, E ile konuş, T ile görev kartını aç ya da kapat.</dd>
+            <dt>Telefonda</dt><dd>Telefonu yan çevir. Sol alttan sürükleyerek yürü, ekranın kalanını sürükleyerek bak, “Konuş” düğmesine dokun.</dd>
+          </dl></details>
           <p class="gz-not-kucuk"><b>Bu oyunda şiddet içeriği bulunmaz.</b> O dönemin atmosferini yansıtmak ve şenliği daha iyi anlatmak için Three.js ve Blender kullanıldı. Konuşmalar oyun için yazıldı.</p>
         </div>
         <figure class="gz-tablo">

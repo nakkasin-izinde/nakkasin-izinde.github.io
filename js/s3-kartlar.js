@@ -2,9 +2,9 @@
 import audio from './audio.js';
 import { lobedPath, RUMI, reduced } from './fx.js';
 
-const GORSELLI = new Set([2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 14]);
-// minyatür detayı olmayan üç kavram: Sûrnâme'den bir esnaf kesiti ve sitenin kendi üç boyutlu çizimleri
-const BASKA = { 1: ['assets/kart/kart-01.webp', 'Temsilî çizim, 3B Oyun’dan'], 5: ['assets/kart/kart-05.webp', 'Temsilî çizim, 3B Oyun’dan'], 9: ['assets/atolye/esnaf-2.webp', ''] };
+const GORSELLI = new Set([1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14]);
+// dört minyatürün dışından gelen görseller: nahıl (Sûrnâme'nin başka bir yaprağı), tulumlu figürler (21b) ve esnaf kesiti
+const BASKA = { 9: ['assets/atolye/esnaf-2.webp', ''] };
 const gorselYol = no => GORSELLI.has(no) ? `assets/kart/kart-${iki(no)}.webp` : BASKA[no] && BASKA[no][0];
 const iki = n => String(n).padStart(2, '0');
 let kok, kartlar = [], minler = [], kartEl = {}, suzgecBtn = [];

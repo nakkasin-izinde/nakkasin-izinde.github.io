@@ -169,14 +169,14 @@ function kapat(hemen) {
 const OZEL = () => { const h = location.hash; return h === '#giris-anketi' ? 'giris' : h === '#cikis-anketi' ? 'cikis' : ''; };
 export function kur() {
   // ortak bilgisayarda sıradaki öğrenci: ?uygulama ile açılan site baştan başlar (sıradaki gönderilmemiş cevaplar silinmez)
-  if (new URLSearchParams(location.search).has('uygulama')) ['ni-anket-giris', 'ni-anket-cikis', 'ni-anahtar', 'ni-gezinti-lv5'].forEach(k => store.sil(k));
+  if (new URLSearchParams(location.search).has('uygulama')) ['ni-anket-giris', 'ni-anket-cikis', 'ni-anahtar', 'ni-gezinti-lv5', 'ni-gezinti-lv6', 'ni-tanitim'].forEach(k => store.sil(k));
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-anket]'); if (!b) return; e.preventDefault(); goster(b.dataset.anket); });
   addEventListener('hashchange', () => { const t = OZEL(); if (t && !document.body.classList.contains('kapali')) goster(t); });
   // altı anahtar tamamlanıp kitap kapanınca çıkış anketi sorulur
   addEventListener('ni:bitti', () => { if (store.get('ni-anket-cikis') !== 'dolu') setTimeout(() => goster('cikis'), 900); });
   addEventListener('online', gonder); gonder();
 }
-export function acilista() {
-  const t = OZEL(); if (t) { goster(t); return; }
-  if (!store.get('ni-anket-giris')) goster('giris');
+export function acilista(bitince) { // bitince: anket kapanınca ya da hiç açılmazsa çağrılır
+  const t = OZEL(); if (t) { goster(t, t === 'giris' ? bitince : null); return; }
+  if (!store.get('ni-anket-giris')) goster('giris', bitince); else bitince && bitince();
 }

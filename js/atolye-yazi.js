@@ -52,8 +52,11 @@ const VAKIT_K = {
 };
 const MUZIK_K = {
   mehter: ['mehter', 'davul', 'zurna', 'kos ', 'nakkare'],
-  ney: ['=ney', '=neyi', 'ney tak', 'ney sesi', 'taksim', 'hicaz'],
-  fasil: ['fasil', '=ud', '=udu', 'kanun', '=def', 'saz', 'rast'],
+  ney: ['=ney', '=neyi', 'ney tak', 'ney sesi', 'taksim', 'ussak'],
+  fasil: ['fasil', '=ud', '=udu', 'kanun', '=def', 'saz', 'beyati'],
+  saray: ['saray muzig', 'neva'],
+  kartlar: ['itri', 'segah'],
+  plak: ['plak', 'huseyni'],
   halic: ['su sesi', 'kurek sesi', 'dalga sesi'],
   gece: ['circi', 'gece muzig', 'uzak davul'],
   sessiz: ['sessiz', 'sukut', 'muziksiz', 'sus'],

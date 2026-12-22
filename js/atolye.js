@@ -22,11 +22,14 @@ const VAKIT = {
   gece: { ad: 'Gece', ifade: 'gece vakti', kelime: [['şeb', 'gece'], ['mâh', 'ay'], ['kevkeb', 'yıldız']] },
 };
 const MUZIK = {
-  mehter: { ad: 'Mehter', not: 'Kös, davul, zurna.', kulak: 'mehterin kösü', kelime: [['nağme', 'ezgi']] },
-  fasil: { ad: 'Fasıl', not: 'Ud, kanun, def; rast.', kulak: 'bir rast faslı', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
-  ney: { ad: 'Ney taksimi', not: 'Hicaz taksim.', kulak: 'hicaz bir ney taksimi', kelime: [['nây', 'ney'], ['nâle', 'inilti']] },
-  gece: { ad: 'Gece', not: 'Uzak davul, cırcır.', kulak: 'gecenin uzak davulu', kelime: [['şeb', 'gece']] },
-  halic: { ad: 'Haliç', not: 'Su, ud, kürek.', kulak: 'Haliç’in su sesi', kelime: [['mevc', 'dalga']] },
+  fasil: { ad: 'Fasıl', not: 'Beyâtî saz semâîsi, Nâyî Osman Dede.', kulak: 'beyâtî bir saz semâîsi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
+  ney: { ad: 'Ney', not: 'Uşşâk saz semâîsi, Kantemiroğlu.', kulak: 'uşşâk bir saz semâîsi', kelime: [['nây', 'ney'], ['nâle', 'inilti']] },
+  mehter: { ad: 'Mehter', not: 'Mahur peşrev, Gazi Giray Han.', kulak: 'mehterin kösü', kelime: [['nağme', 'ezgi']] },
+  saray: { ad: 'Saray', not: 'Nevâ saz semâîsi, Kantemiroğlu.', kulak: 'nevâ bir saz semâîsi', kelime: [['bezm', 'meclis']] },
+  kartlar: { ad: 'Itrî', not: 'Segâh yürük semâî, güftesi Nef’î.', kulak: 'Itrî’nin segâh yürük semâîsi', kelime: [['tûtî', 'papağan']] },
+  halic: { ad: 'Haliç', not: 'Rast saz semâîsi ve su sesi.', kulak: 'Haliç’in su sesi', kelime: [['mevc', 'dalga']] },
+  gece: { ad: 'Gece', not: 'Muhayyer peşrev, Kantemiroğlu.', kulak: 'gecenin muhayyer peşrevi', kelime: [['şeb', 'gece']] },
+  plak: { ad: 'Eski plak', not: 'Hüseynî saz semâîsi, gerçek kayıt.', kulak: 'hüseynî bir saz semâîsi', kelime: [['nağme', 'ezgi']] },
   sessiz: { ad: 'Sessiz', not: 'Yalnız sahne.', kulak: '', kelime: [['sükût', 'sessizlik']] },
 };
 // Figüran varyantları: kaynak minyatürden kesilmiş şeffaf görseller.

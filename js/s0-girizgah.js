@@ -7,10 +7,10 @@ const ses = (ad, o) => { try { audio.sfx(ad, o); } catch (e) {} };
 
 let kok, no = 0, gorulen = new Set(), acildi = false;
 
-// yazı satırlarının yerini tutan çizgiler: nazımda iki sütunlu dizeler, nesirde kesintisiz satırlar
+// yazı satırlarının yerini tutan çizgiler: nazımda alt alta iki dizelik beyitler, nesirde kesintisiz satırlar
 const SATIR = Array.from({ length: 10 }, (_, i) => {
-  const sut = i % 2, sira = i >> 1, son = i === 9;
-  return `<i style="--nx:${sut ? 54 : 4}%;--ny:${8 + sira * 19}%;--nw:42%;--dx:4%;--dy:${6 + i * 9.4}%;--dw:${son ? 46 : 92}%;--g:${i * 28}ms"></i>`;
+  const alt = i % 2, beyit = i >> 1, son = i === 9, kafiye = i === 0 || alt; // gazelde ilk beytin iki dizesi, sonra her beytin ikinci dizesi kafiyelidir
+  return `<i${kafiye ? ' class="kafiye"' : ''} style="--nx:20%;--ny:${5 + beyit * 19.4 + alt * 7.4}%;--nw:60%;--dx:4%;--dy:${6 + i * 9.4}%;--dw:${son ? 46 : 92}%;--g:${i * 28}ms"></i>`;
 }).join('');
 
 const NELER = [
@@ -86,7 +86,7 @@ export function mount(el, v) {
       <button type="button" class="gr-ok ileri">Sonraki yaprak</button></nav>`;
 
   // 1. yaprak: nazım / nesir
-  const duzen = $('.gr-duzen', el), soz = { nazim: 'Nazım dizelerle kurulur; ölçüsü ve kafiyesi vardır. Gazel ve kaside böyle yazılır.', nesir: 'Nesir cümlelerle akar; satır dolunca alt satıra geçer. Tarihler, seyahatnameler ve bizim Sûrnâme böyle yazılmıştır.' };
+  const duzen = $('.gr-duzen', el), soz = { nazim: 'Nazım dizelerle kurulur. Alt alta iki dize bir beyit eder; dizeler aynı ölçüdedir, renkli uçlar kafiyeyi gösterir. Gazel ve kaside böyle yazılır.', nesir: 'Nesir cümlelerle akar; satır dolunca alt satıra geçer. Tarihler, seyahatnameler ve bizim Sûrnâme böyle yazılmıştır.' };
   const halYaz = h => { duzen.dataset.hal = h; $$('.gr-secim button', duzen).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hal === h))); $('.gr-aciklama', duzen).textContent = soz[h]; };
   $$('.gr-secim button', duzen).forEach(b => b.addEventListener('click', () => { halYaz(b.dataset.hal); ses('kalem', { gain: 0.1 }); ses('tik', { gain: 0.1 }); })); halYaz('nazim');
   // 2. yaprak: seci

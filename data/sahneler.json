@@ -392,7 +392,7 @@
  "hakkimizda": {
   "amac": "Divan edebiyatı çoğu zaman şiirden ibaret görülür; soyut ve hayattan uzak sanılır. Biz onu nesir yönüyle tanıtmak ve somutlaştırmak istedik. Bunun için Sûrnâme-i Vehbî'yi ve Levnî'nin minyatürlerini göze, kulağa ve ele hitap eden bir e-öğrenme ortamına dönüştürdük.",
   "yontem": "Sahneleri çözümledik, kavramları kartlara aktardık. Minyatürleri hareket ve sesle canlandırdık, içinde gezilebilen bir oyuna dönüştürdük.",
-  "yapay_zeka": "Yapay zekâ kullandık ve bunu açıkça belirtiyoruz. Haliç videosunu ekibimiz yapay zekâ destekli bir araçla hareketlendirdi; anlatımı ElevenLabs ile seslendirildi. Videonun ikinci yarısında görülen bugünkü biçimli ay-yıldızlı bayrak minyatürün aslında yoktur; onu yapay zekâ eklemiştir. Diğer sahneler kodla, hareket ve ışık efektleriyle canlandırıldı. Site Claude (Anthropic) yardımıyla kodlandı. Müzik ve efektler tarayıcıda kodla üretiliyor (videonun kendi sesi hariç). 3D gezintinin katmanları yapay zekâ destekli bir kesme aracıyla ayrıldı. Sahne açıklamalarında ve kaynak taramasında yapay zekâdan yardım aldık, doğrulayamadıklarımızı 'yorum' diye işaretledik."
+  "yapay_zeka": "Yapay zekâ kullandık ve bunu açıkça belirtiyoruz. Haliç videosunu ekibimiz yapay zekâ destekli bir araçla hareketlendirdi; anlatımı ElevenLabs ile seslendirildi. Videonun ikinci yarısında görülen bugünkü biçimli ay-yıldızlı bayrak minyatürün aslında yoktur; onu yapay zekâ eklemiştir. Diğer sahneler kodla, hareket ve ışık efektleriyle canlandırıldı. Site Claude (Anthropic) yardımıyla kodlandı. Müzikler dönemin besteleridir; açık lisanslı notalardan, tarayıcıda kodla seslendiriliyor. 3D gezintinin katmanları yapay zekâ destekli bir kesme aracıyla ayrıldı. Sahne açıklamalarında ve kaynak taramasında yapay zekâdan yardım aldık, doğrulayamadıklarımızı 'yorum' diye işaretledik."
  },
  "kaynakca": [
   {
@@ -524,6 +524,16 @@
    "id": "turkmen2024",
    "kunye": "Türkmen, Nilgün; Ertaş, Rumeysa Nur. \"Divan Edebiyatı ve Dijital Kültür İlişkisi: Şeyh Galip Örneği\". Eski Türk Edebiyatı Araştırmaları Dergisi, 7(2), 2024, s. 616-642.",
    "url": "https://doi.org/10.58659/estad.1492883"
+  },
+  {
+   "id": "symbtr2012",
+   "kunye": "Karaosmanoğlu, M. Kemal. \"A Turkish Makam Music Symbolic Database for Music Information Retrieval: SymbTr\". Proceedings of the 13th International Society for Music Information Retrieval Conference (ISMIR), 2012, s. 223-228.",
+   "url": "https://github.com/MTG/SymbTr"
+  },
+  {
+   "id": "gallica_plak",
+   "kunye": "Husseyni Saz Semayissi [ses kaydı]. Hafız Kemal Bey (kemençe), Hayriye Hanım (ud). Bibliothèque nationale de France, Gallica.",
+   "url": "https://gallica.bnf.fr/ark:/12148/bpt6k1310275k/f2"
   }
  ]
 }

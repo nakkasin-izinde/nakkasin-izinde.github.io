@@ -32,7 +32,8 @@
 /* nazım / nesir: aynı satırlar iki düzende */
 .gr-kagit{position:relative;height:clamp(150px,30vh,270px);margin-bottom:16px;background:#fffaf0;border:1px solid #c39a52;outline:1px solid rgba(195,154,82,.55);outline-offset:3px}
 .gr-kagit i{position:absolute;height:5px;border-radius:3px;background:var(--lacivert);left:var(--nx);top:var(--ny);width:var(--nw);transition:left .6s cubic-bezier(.3,.7,.2,1) var(--g),top .6s cubic-bezier(.3,.7,.2,1) var(--g),width .6s cubic-bezier(.3,.7,.2,1) var(--g),background-color .6s}
-.gr-kagit i:nth-child(even){background:#b5452c}
+.gr-kagit i::after{content:"";position:absolute;right:0;top:0;width:15%;height:100%;border-radius:3px;background:#b5452c;opacity:0;transition:opacity .5s}
+.gr-duzen[data-hal="nazim"] .gr-kagit i.kafiye::after{opacity:1}
 .gr-duzen[data-hal="nesir"] .gr-kagit i{left:var(--dx);top:var(--dy);width:var(--dw);background:var(--lacivert)}
 
 /* seci */

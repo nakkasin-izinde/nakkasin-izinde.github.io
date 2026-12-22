@@ -1,5 +1,6 @@
 // 2. bölüm: Canlı Nakış — hayal perdesi sahnesi.
-// Haliç için ekibin yapay zekâ ile hareketlendirdiği video; diğer dördü için canvas canlandırma.
+// Haliç için ekibin yapay zekâ ile hareketlendirdiği video. Diğer üçünde figürleri kodla hareketlendirilmiş video (assets/video/<ad>.mp4)
+// tuvale çizilir; kamera, ışık ve dokunma efektleri üstüne eklenir. Yeni video gelince aynı adla değiştirmek yeterlidir (sayfanın tamamını göstermeli).
 import audio from './audio.js';
 import { inkWrite, inkCancel, reduced } from './fx.js';
 
@@ -25,7 +26,8 @@ const SEG = 9; // kamera durakları arası saniye
 
 let kok, veri, liste = [], secili = 0, gorunur = false, raf = 0, img = null, cnv, g, video, sesAnahtar, hikayeEl, adEl, kunyeEl, etiketEl, anlatimEl, seritBtn = [];
 let tamBtn, ekranEl, birim = 1, videoSesi = false, yaziJeton = 0, yazildi = {}, parca = [], sonFisek = 0, t0 = 0, sonT = 0;
-const resimler = {};
+const resimler = {}, canli = {};
+const CANLI = new Set(['fil', 'kale', 'merdiven']);
 const telefon = matchMedia('(pointer: coarse)').matches; // telefonda tuval daha düşük çözünürlükte ve saniyede 30 karede çizilir
 let sonCizim = 0;
 const ilerle = (ad, n, top) => { try { window.dispatchEvent(new CustomEvent('ni:ilerleme', { detail: { ad, n, top } })); } catch (e) {} };
@@ -100,7 +102,7 @@ export function mount(el, v) {
   video.addEventListener('click', () => { if (!(document.fullscreenElement || document.webkitFullscreenElement)) tamEkran(); });
   const fsDegisti = () => {
     const acik = (document.fullscreenElement || document.webkitFullscreenElement) === ekranEl;
-    video.controls = acik;
+    video.controls = acik && !video.hidden; boyutla();
     tamBtn.querySelector('span').textContent = acik ? 'Küçült' : 'Tam ekran';
   };
   document.addEventListener('fullscreenchange', fsDegisti);
@@ -117,14 +119,14 @@ function tamEkran() {
   if (ekranEl.classList.contains('sahte-tam')) { ekranEl.classList.remove('sahte-tam'); document.documentElement.classList.remove('gz-kilit'); return; }
   if (fsEl) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
   const sahte = () => { ekranEl.classList.add('sahte-tam'); document.documentElement.classList.add('gz-kilit'); };
-  const yedek = () => (video.webkitEnterFullscreen ? video.webkitEnterFullscreen() : sahte());
+  const yedek = () => (!video.hidden && video.webkitEnterFullscreen ? video.webkitEnterFullscreen() : sahte());
   const iste = ekranEl.requestFullscreen || ekranEl.webkitRequestFullscreen;
   if (iste) {
     const p = iste.call(ekranEl);
     const dik = () => { try { const o = screen.orientation; if (o && o.lock && matchMedia('(pointer:coarse)').matches) o.lock('portrait').catch(() => {}); } catch (e) {} };
     if (p && p.then) p.then(dik, yedek); else dik();
   } else yedek();
-  video.play().catch(() => {});
+  if (!video.hidden) video.play().catch(() => {});
 }
 
 function videoSesiAyarla(acik) {
@@ -145,16 +147,17 @@ function sec(i, kullanici) {
   const kunye = [m.yaprak && `Sûrnâme-i Vehbî, yaprak ${m.yaprak}`, m.sayfa && `tıpkıbasım sayfa ${m.sayfa}`].filter(Boolean).join(', ');
   kunyeEl.textContent = kunye || (m.id === 'mehter' ? 'Ekibimizin verdiği renkli baskı' : '');
   const vid = m.id === 'halic';
-  etiketEl.textContent = vid ? 'Ekibimizin yapay zekâ ile hareketlendirdiği video' : 'Sitede kodla yapılan canlandırma';
+  etiketEl.textContent = vid ? 'Ekibimizin yapay zekâ ile hareketlendirdiği video' : 'Kodla hareketlendirilmiş video';
   etiketEl.classList.toggle('yz', vid);
   sesAnahtar.hidden = !vid;
   const anl = veri.sahneler && veri.sahneler.anlatim_halic;
   anlatimEl.hidden = !(vid && anl);
   if (vid && anl) anlatimEl.querySelector('p').textContent = anl;
   video.hidden = !vid; cnv.hidden = vid;
-  ekranEl.classList.toggle('vid', vid); tamBtn.hidden = !vid;
+  ekranEl.classList.toggle('vid', vid); tamBtn.hidden = false;
   if (!vid) { if (videoSesi) videoSesiAyarla(false); video.pause(); resimYukle(m.id); }
   else if (gorunur) video.play().catch(() => {});
+  if (degisti) canliDur(); if (!vid) canliBaslat(m.id);
   parca = []; t0 = performance.now(); bakis = null; kam = null;
   const dk = ekranEl.querySelector('.s1-dokun'); dk.textContent = DOKUN[m.id] || ''; dk.hidden = vid; dk.classList.remove('sondu');
   if (kullanici && degisti) { audio.sfx('tik'); if (gorunur && !videoSesi) audio.music(muzik()); }
@@ -195,8 +198,16 @@ function dokun(e) {
   } else roket(x + R(-.06, .06) * iw, Math.min(ih, y + ih * .4), x, y, ['255,215,130', '255,150,110', '255,240,200', '150,220,210'][Math.floor(R(0, 4))], true);
 }
 
+function canliBaslat(id) {
+  if (!CANLI.has(id) || reduced()) return;
+  let v = canli[id];
+  if (!v) { v = canli[id] = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = `assets/video/${id}.mp4`; }
+  if (gorunur) v.play().catch(() => {});
+}
+const canliDur = () => Object.values(canli).forEach(v => v.pause());
 function resimYukle(id) {
-  if (resimler[id]) { img = resimler[id].complete ? resimler[id] : null; if (img) ciz(performance.now()); return; }
+  if (resimler[id]) { canliBaslat(id); img = resimler[id].complete ? resimler[id] : null; if (img) ciz(performance.now()); return; }
+  canliBaslat(id);
   const im = new Image(); im.decoding = 'async'; im.src = `assets/min/${id}.jpg`;
   resimler[id] = im; img = null;
   im.onload = () => { if (liste[secili].id === id) { img = im; ciz(performance.now()); } };
@@ -212,14 +223,14 @@ function boyutla() {
 export function enter() {
   gorunur = true;
   if (!videoSesi) audio.music(muzik());
-  if (liste[secili].id === 'halic') video.play().catch(() => {});
+  if (liste[secili].id === 'halic') video.play().catch(() => {}); else canliBaslat(liste[secili].id);
   if (!yazildi[secili] || !hikayeEl.textContent) { yazildi[secili] = 1; hikayeYaz(); }
   if (!raf) { sonT = performance.now(); raf = requestAnimationFrame(dongu); }
 }
 export function leave() {
   gorunur = false;
   cancelAnimationFrame(raf); raf = 0;
-  video.pause();
+  video.pause(); canliDur();
   if (videoSesi) videoSesiAyarla(false);
 }
 
@@ -248,18 +259,19 @@ function ciz(now) {
     const h = bakis || kamera(id, sn), k = 1 - Math.exp(-dt * (bakis ? 1.5 : .9)); if (!kam) kam = { ...h, z: 1.04 };
     kam.x += (h.x - kam.x) * k; kam.y += (h.y - kam.y) * k; kam.z += (h.z - kam.z) * k; cam = kam;
   }
-  let s = Math.max(W / iw, H / ih) * cam.z;
+  const sigdir = W / H > 1; // yatay tam ekranda sayfanın tamamı görünür
+  let s = sigdir ? Math.min(W / iw, H / ih) * (1 + (cam.z - 1) * .5) : Math.max(W / iw, H / ih) * cam.z;
   // mehter: davul vuruşuna göre hafif nabız (92 bpm, yarım ölçü)
   let nabiz = 0;
   if (id === 'mehter' && !az) { const ph = (sn % 1.304) / 1.304; nabiz = Math.exp(-ph * 7); s *= 1 + nabiz * 0.007; }
   // görselin kendi kenar çerçevesi görünmesin: her yandan %3 pay
-  const P = 0.03; s = Math.max(s, W / (iw * (1 - 2 * P)), H / (ih * (1 - 2 * P)));
+  const P = 0.03; if (!sigdir) s = Math.max(s, W / (iw * (1 - 2 * P)), H / (ih * (1 - 2 * P)));
   const hx = W / (2 * iw * s), hy = H / (2 * ih * s);
-  const fx = Math.min(1 - P - hx, Math.max(P + hx, cam.x)), fy = Math.min(1 - P - hy, Math.max(P + hy, cam.y));
+  const kis = (h, c) => (h >= .5 - P ? .5 : Math.min(1 - P - h, Math.max(P + h, c))), fx = kis(hx, cam.x), fy = kis(hy, cam.y);
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
   g.setTransform(s, 0, 0, s, W / 2 - fx * iw * s, H / 2 - fy * ih * s); donusum = [s, W / 2 - fx * iw * s, H / 2 - fy * ih * s];
-  g.drawImage(img, 0, 0);
+  const cv = canli[id]; if (cv && cv.readyState >= 2 && !az) g.drawImage(cv, 0, 0, iw, ih); else g.drawImage(img, 0, 0);
   if (az) return;
   efekt(id, sn, dt, iw, ih, s, nabiz);
   g.setTransform(1, 0, 0, 1, 0, 0);

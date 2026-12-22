@@ -3,7 +3,7 @@ import { reduced } from './fx.js';
 
 export function kapakKur() {
   const kapak = document.querySelector('.kapak'), tuval = kapak && kapak.querySelector('.kp-yaprak');
-  if (!kapak || !tuval) return;
+  if (!kapak) return;
   const giris = document.getElementById('giris');
   let hx = 0, hy = 0, x = 0, y = 0, raf = 0, gorunur = true;
 
@@ -25,7 +25,7 @@ export function kapakKur() {
   }
 
   // yapraklar: sol üstteki çiçekli ağaçtan (resimde x 0–280, y 520–760 / 1080x1350)
-  if (reduced()) return;
+  if (!tuval || reduced()) return;
   const c = tuval.getContext('2d');
   let W = 0, H = 0, dpr = 1, yapraklar = [], son = 0, dongu = 0;
   const RENK = [[248, 236, 232], [244, 214, 210], [252, 246, 240], [236, 190, 186]];

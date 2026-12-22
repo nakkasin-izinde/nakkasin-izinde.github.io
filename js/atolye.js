@@ -3,17 +3,25 @@
 // tuvalde minyatürlerden kesilmiş figüranlarla bir şenlik sahnesi kurar; sonra o sahneyi yazar ve üstüne çizer.
 import audio from './audio.js';
 import { yorumKur } from './yorum.js';
+import { VAR, KATEGORI, ESKI } from './atolye-figur.js';
+import { ZEMIN, ZEMIN_GORSEL } from './atolye-zemin.js';
 
 const W = 1200, H = 900;                       // tuvalin iç çözünürlüğü (4:3)
 const KAYIT = 'ni-atolye-v1';
-const asset = n => new URL('../assets/atolye/' + n + '.webp', import.meta.url).href;
+const asset = n => new URL('../assets/atolye/' + (VAR[n] ? 'f/' : '') + n + '.webp', import.meta.url).href;
 const azHareket = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------------------------------------------------------------- veriler
+// ufuk: göğün bittiği yer; yer: figürlerin ayak bastığı aralık; su: suyun aralığı (hepsi tuval yüksekliğine oran)
 const PLAN = {
-  deniz: { ad: 'Deniz', yer: 'Haliç', cumle: 'Kayıklar, direkler arası ipler.', sahne: 'Haliç', kelime: [['deryâ', 'deniz'], ['mevc', 'dalga']] },
-  kara: { ad: 'Kara', yer: 'Meydan ve tepe', cumle: 'Alaylar, halk, servili tepe.', sahne: 'meydan', kelime: [['meydân', 'meydan'], ['sahrâ', 'kır, ova']] },
-  hava: { ad: 'Hava', yer: 'Gök', cumle: 'Fişekler ve ipler; en güzeli gece.', sahne: 'gök', kelime: [['sipihr', 'gök'], ['felek', 'gökyüzü, talih']] },
+  deniz: { ad: 'Deniz', yer: 'Haliç', cumle: 'Kayıklar, gemiler, karşı kıyı.', ufuk: .2, bas: [.45, .97], su: [.335, 1] },
+  kara: { ad: 'Meydan', yer: 'Servili tepe', cumle: 'Alaylar ve halk için geniş çimen.', ufuk: .42, bas: [.55, .97] },
+  hava: { ad: 'Hava', yer: 'Gök', cumle: 'Geniş gök, alçak tepe.', ufuk: .88, bas: [.96, .99] },
+  avlu: { ad: 'Avlu', yer: 'Saray duvarının önü', cumle: 'Tuğla duvar, evler, taş döşeme.', ufuk: .4, bas: [.6, .97] },
+  bahce: { ad: 'Bahçe', yer: 'Havuzlu bahçe', cumle: 'Serviler, laleler, ortada havuz.', ufuk: .4, bas: [.58, .97] },
+  otag: { ad: 'Çadırlar', yer: 'Otağ meydanı', cumle: 'Sıra sıra çadır, açık kum zemin.', ufuk: .36, bas: [.66, .97] },
+  rihtim: { ad: 'Rıhtım', yer: 'Su kıyısı', cumle: 'Üstte su, altta ahşap iskele.', ufuk: .24, bas: [.78, .98], su: [.36, .68] },
+  salon: { ad: 'Köşk', yer: 'Kemerli oda', cumle: 'Kemerler, çini duvar, halı.', ufuk: .52, bas: [.74, .98] },
 };
 const VAKIT = {
   sabah: { ad: 'Sabah', ifade: 'sabah vakti', kelime: [['seher', 'tan vakti']] },
@@ -29,85 +37,51 @@ const MUZIK = {
   kartlar: { ad: 'Itrî', not: 'Segâh yürük semâî, güftesi Nef’î.', kulak: 'Itrî’nin segâh yürük semâîsi', kelime: [['tûtî', 'papağan']] },
   halic: { ad: 'Haliç', not: 'Rast saz semâîsi ve su sesi.', kulak: 'Haliç’in su sesi', kelime: [['mevc', 'dalga']] },
   gece: { ad: 'Gece', not: 'Muhayyer peşrev, Kantemiroğlu.', kulak: 'gecenin muhayyer peşrevi', kelime: [['şeb', 'gece']] },
+  kanun: { ad: 'Kanun', not: 'Ruhi Ayangil, gerçek kayıt.', kulak: 'kanunun sesi' },
+  mesk: { ad: 'Meşk', not: 'Kanun, tanbur, rebap ve bendir; gerçek kayıt.', kulak: 'bir meşk' },
   plak: { ad: 'Eski plak', not: 'Hüseynî saz semâîsi, gerçek kayıt.', kulak: 'hüseynî bir saz semâîsi', kelime: [['nağme', 'ezgi']] },
   sessiz: { ad: 'Sessiz', not: 'Yalnız sahne.', kulak: '', kelime: [['sükût', 'sessizlik']] },
 };
-// Figüran varyantları: kaynak minyatürden kesilmiş şeffaf görseller.
-// h: s=1'de tuval yüksekliğine oranla boy. yuzer: Haliç'te sallanır. ip: ip üstünde durur. bayrak: dalgalanır (kol: direğe bağlı yan).
-const VAR = {
-  'cambaz-1': { h: .2, ip: 1, kaynak: 'Haliç (92b)' }, 'cambaz-2': { h: .2, ip: 1, kaynak: 'Haliç (92b)' }, 'cambaz-3': { h: .16, ip: 1, kaynak: 'Haliç (92b)' },
-  'kayik-1': { h: .12, yuzer: 1 }, 'kayik-2': { h: .12, yuzer: 1 }, 'kayik-3': { h: .13, yuzer: 1 },
-  'gosteri-1': { h: .16, ip: 1 }, 'gosteri-2': { h: .19, yuzer: 1 },
-  'esnaf-1': { h: .3 }, 'esnaf-2': { h: .2 }, 'esnaf-3': { h: .19 },
-  'padisah-1': { h: .3, yuzer: 1 }, 'padisah-2': { h: .2 }, 'padisah-3': { h: .3 },
-  'mehter-1': { h: .27 }, 'halk-1': { h: .14 }, 'halk-2': { h: .27, yuzer: 1 },
-  'fil-1': { h: .32 }, 'kale-1': { h: .42 }, 'kale-2': { h: .3 }, 'kale-3': { h: .32 }, 'ejderha-1': { h: .22 },
-  'fisek-1': { h: .32, fisek: 1 }, 'fisek-2': { h: .3, fisek: 1 },
-  'fisek-3': { h: .16, fisek: 1, kaynak: 'Çarkıfelek (30a)' },
-  'cadir-1': { h: .34, kaynak: 'Otağ (27a)' }, 'at-1': { h: .24, kaynak: 'Süslü at (27a)' }, 'vezir-1': { h: .26, kaynak: 'Vezir (27a)' },
-  'kocek-1': { h: .2, kaynak: 'Köçek (31a)' }, 'hokkabaz-1': { h: .3, kaynak: 'Hokkabaz (33a)' }, 'hokkabaz-2': { h: .23, kaynak: 'Hokkabaz (33a)' },
-  'ziyafet-1': { h: .26, kaynak: 'Ziyafet (58b)' }, 'gemi-1': { h: .24, yuzer: 1, kaynak: 'Kadırga (10b)' }, 'leylek-1': { h: .12, kaynak: 'Leylek (gece sahnesi)' }, 'servi-1': { h: .36 },
-  'hamal-1': { h: .17, kaynak: 'Çuval taşıyan (101a)' }, 'cavus-1': { h: .23, kaynak: 'Çavuşlar (101a)' }, 'atesci-1': { h: .3, kaynak: 'Ateşçiler (46a)' },
-  'araba-1': { h: .14, ip: 1, kaynak: 'İpteki araba (92b)' }, 'kosk-1': { h: .26, kaynak: 'Seyir köşkü' }, 'kosk-2': { h: .4, kaynak: 'Kubbeli köşk (17b)' },
-  'ay-1': { h: .1, gok: 1, kaynak: 'Hilal (101a)' }, 'gemi-2': { h: .28, yuzer: 1, kaynak: 'Kadırga (92b)' },
-  'bayrak-1': { h: .1, bayrak: 'r' }, 'bayrak-2': { h: .08, bayrak: 'l' }, 'bayrak-3': { h: .08, bayrak: 'l' },
-};
+// Türler: yorum ve siparişler türe bakar; düğmeler ise tek tek figürlerdir (js/atolye-figur.js).
 const FIG = {
-  cambaz: { ad: 'Cambazlar', tekil: 'cambaz', plan: ['deniz', 'hava'], v: { _: ['cambaz-1', 'cambaz-2', 'cambaz-3'] }, kelime: [['resenbâz', 'ip cambazı'], ['hüner', 'ustalık']] },
-  kayik: { ad: 'Kayıklar', tekil: 'kayık', plan: ['deniz'], v: { _: ['kayik-1', 'kayik-2', 'kayik-3'] }, kelime: [['keştî', 'kayık, gemi']] },
-  gosteri: { ad: 'Kayıkta gösteri', tekil: 'gösteri', plan: ['deniz'], v: { deniz: ['gosteri-2', 'gosteri-1'], _: ['gosteri-1', 'gosteri-2'] }, kelime: [['temâşâ', 'seyir'], ['hüner', 'ustalık']] },
-  esnaf: { ad: 'Esnaf alayı', tekil: 'esnaf alayı', plan: ['kara'], v: { _: ['esnaf-2', 'esnaf-1', 'esnaf-3'] }, kelime: [['esnâf', 'zanaat ehli'], ['alay', 'tören yürüyüşü']] },
-  padisah: { ad: 'Padişah ve erkân', tekil: 'padişah ve erkân', sayisiz: 1, plan: ['deniz', 'kara'], v: { deniz: ['padisah-1', 'padisah-3', 'padisah-2'], _: ['padisah-2', 'padisah-3', 'padisah-1'] }, kelime: [['şehriyâr', 'padişah'], ['erkân', 'devletin ileri gelenleri']] },
-  mehter: { ad: 'Mehter takımı', tekil: 'mehter takımı', plan: ['kara'], v: { _: ['mehter-1'] }, kelime: [['kûs', 'büyük davul'], ['nevbet', 'mehterin vakit vakit çalması']] },
-  halk: { ad: 'Seyirciler', tekil: 'seyirci topluluğu', plan: ['kara', 'deniz', 'hava'], v: { deniz: ['halk-2', 'halk-1'], _: ['halk-1', 'halk-2'] }, kelime: [['temâşâ', 'seyir'], ['nezzâre', 'seyirciler']] },
-  fil: { ad: 'Fil ve köşkü', tekil: 'fil ve köşkü', sayisiz: 1, plan: ['kara'], v: { _: ['fil-1'] }, kelime: [['pîl', 'fil']] },
-  kale: { ad: 'Kale maketi', tekil: 'kale maketi', plan: ['kara', 'hava'], v: { _: ['kale-1', 'kale-3', 'kale-2'] }, kelime: [['kal‘a', 'kale'], ['hisâr', 'hisar']] },
-  ejderha: { ad: 'Ejderha maketi', tekil: 'ejderha maketi', plan: ['kara', 'hava'], v: { _: ['ejderha-1'] }, kelime: [['ejderhâ', 'ejderha']] },
-  fisek: { ad: 'Fişekler', tekil: 'fişek iskelesi', plan: ['hava', 'kara'], v: { hava: ['fisek-2', 'fisek-1', 'fisek-3'], _: ['fisek-1', 'fisek-2', 'fisek-3'] }, kelime: [['şerare', 'kıvılcım'], ['âteşbâz', 'fişekçi']] },
-  cadir: { ad: 'Otağ', tekil: 'otağ', plan: ['kara', 'deniz'], v: { _: ['cadir-1'] }, kelime: [['otâğ', 'padişah çadırı'], ['hayme', 'çadır']] },
-  at: { ad: 'Süslü at', tekil: 'süslü at', plan: ['kara'], v: { _: ['at-1'] }, kelime: [['semend', 'at'], ['esb', 'at']] },
-  vezir: { ad: 'Vezir', tekil: 'vezir', plan: ['kara', 'deniz'], v: { _: ['vezir-1'] }, kelime: [['vezîr', 'vezir'], ['erkân', 'devletin ileri gelenleri']] },
-  kocek: { ad: 'Köçekler', tekil: 'köçek', plan: ['kara'], v: { _: ['kocek-1'] }, kelime: [['raks', 'dans'], ['çalpara', 'parmak zili']] },
-  hokkabaz: { ad: 'Hokkabazlar', tekil: 'hokkabaz', plan: ['kara', 'deniz'], v: { _: ['hokkabaz-1', 'hokkabaz-2'] }, kelime: [['hokkabâz', 'el çabukluğu ustası'], ['hüner', 'ustalık']] },
-  ziyafet: { ad: 'Ziyafet sofrası', tekil: 'ziyafet sofrası', plan: ['kara'], v: { _: ['ziyafet-1'] }, kelime: [['ziyâfet', 'şölen'], ['simât', 'büyük sofra']] },
-  gemi: { ad: 'Kadırga', tekil: 'kadırga', plan: ['deniz'], v: { _: ['gemi-1', 'gemi-2'] }, kelime: [['keştî', 'gemi'], ['bahr', 'deniz']] },
-  servi: { ad: 'Servi', tekil: 'servi', plan: ['kara', 'deniz', 'hava'], v: { _: ['servi-1'] }, kelime: [['serv', 'selvi'], ['kâmet', 'boy']] },
-  leylek: { ad: 'Leylek', tekil: 'leylek', plan: ['kara', 'deniz', 'hava'], v: { _: ['leylek-1'] }, kelime: [['laklak', 'leylek']] },
-  hamal: { ad: 'Çuval taşıyanlar', tekil: 'çuval taşıyan', plan: ['kara'], v: { _: ['hamal-1'] }, kelime: [['hammâl', 'yük taşıyan']] },
-  cavus: { ad: 'Çavuşlar', tekil: 'çavuş takımı', plan: ['kara'], v: { _: ['cavus-1'] }, kelime: [['çavuş', 'tören görevlisi'], ['alay', 'tören yürüyüşü']] },
-  atesci: { ad: 'Ateşçiler', tekil: 'ateşçi takımı', plan: ['kara', 'hava'], v: { _: ['atesci-1'] }, kelime: [['âteşbâz', 'fişekçi'], ['şerare', 'kıvılcım']] },
-  araba: { ad: 'İpteki araba', tekil: 'at arabası', plan: ['deniz', 'hava'], v: { _: ['araba-1'] }, kelime: [['çarh', 'tekerlek; felek'], ['hüner', 'ustalık']] },
-  kosk: { ad: 'Seyir köşkü', tekil: 'seyir köşkü', plan: ['kara', 'deniz'], v: { _: ['kosk-1', 'kosk-2'] }, kelime: [['kasr', 'köşk'], ['temâşâ', 'seyir']] },
-  ay: { ad: 'Hilal', tekil: 'hilal', sayisiz: 1, plan: ['hava', 'kara', 'deniz'], v: { _: ['ay-1'] }, kelime: [['hilâl', 'yeni ay'], ['mâh', 'ay']] },
-  bayrak: { ad: 'Tören bayrakları', tekil: 'tören bayrağı', plan: ['deniz', 'hava', 'kara'], v: { _: ['bayrak-1', 'bayrak-2', 'bayrak-3'] }, kelime: [['sancak', 'bayrak'], ['alem', 'bayrak tepeliği']] },
+  ip: { ad: 'İp', tekil: 'ip' }, cambaz: { ad: 'Cambaz', tekil: 'cambaz' }, araba: { ad: 'İpteki araba', tekil: 'at arabası' },
+  hokkabaz: { ad: 'Hokkabaz', tekil: 'hokkabaz' }, kocek: { ad: 'Köçek', tekil: 'köçek' }, sazende: { ad: 'Sazende', tekil: 'sazende' },
+  padisah: { ad: 'Padişah', tekil: 'padişah', sayisiz: 1 }, vezir: { ad: 'Vezir', tekil: 'vezir' }, devletli: { ad: 'Devletli', tekil: 'devletli' }, icoglani: { ad: 'Saray görevlisi', tekil: 'saray görevlisi' },
+  mehter: { ad: 'Mehter takımı', tekil: 'mehter takımı' }, yeniceri: { ad: 'Yeniçeri', tekil: 'yeniçeri' }, cavus: { ad: 'Çavuş', tekil: 'çavuş' },
+  esnaf: { ad: 'Esnaf', tekil: 'esnaf' }, hamal: { ad: 'Yük taşıyan', tekil: 'yük taşıyan' }, halk: { ad: 'Seyirciler', tekil: 'seyirci topluluğu' },
+  atesci: { ad: 'Ateşçi', tekil: 'ateşçi' }, fisek: { ad: 'Fişek', tekil: 'fişek' }, ejderha: { ad: 'Ejderha maketi', tekil: 'ejderha maketi' }, dev: { ad: 'Dev kuklalar', tekil: 'dev kukla' },
+  kayik: { ad: 'Kayık', tekil: 'kayık' }, gemi: { ad: 'Gemi', tekil: 'gemi' }, gosteri: { ad: 'Eğlence salı', tekil: 'eğlence salı' },
+  fil: { ad: 'Fil ve köşkü', tekil: 'fil' }, okuz: { ad: 'Öküzler', tekil: 'çift öküz' }, deve: { ad: 'Deveci', tekil: 'deveci' }, koc: { ad: 'Koç', tekil: 'koç' }, leylek: { ad: 'Leylek', tekil: 'leylek' },
+  kosk: { ad: 'Köşk', tekil: 'köşk' }, kale: { ad: 'Kale maketi', tekil: 'kale maketi' }, cadir: { ad: 'Çadır', tekil: 'çadır' },
+  servi: { ad: 'Servi', tekil: 'servi' }, bayrak: { ad: 'Bayrak', tekil: 'bayrak' }, ay: { ad: 'Hilal', tekil: 'hilal', sayisiz: 1 },
 };
-const SIRA = ['cambaz', 'hokkabaz', 'kocek', 'kayik', 'gemi', 'gosteri', 'araba', 'esnaf', 'padisah', 'vezir', 'cavus', 'kosk', 'cadir', 'at', 'mehter', 'halk', 'hamal', 'ziyafet', 'fil', 'kale', 'ejderha', 'fisek', 'atesci', 'bayrak', 'servi', 'leylek', 'ay'];
-// Her planda her tür için mantıklı yerler: [x, ayak hizası y] (0..1)
+for (const t in FIG) FIG[t].v = { _: [] };
+for (const v in VAR) FIG[VAR[v].t].v._.push(v);
+// Her zemin için ilk açılan "Önerilen" bölümü
+const ONERI = {
+  deniz: ['ip-1', 'cambaz-1', 'cambaz-4', 'araba-1', 'kayik-1', 'kayik-3', 'gemi-2', 'kadirga', 'sal-1', 'halk-1', 'bayrak-1', 'servi-1'],
+  kara: ['fil-1', 'mehter-1', 'padisah-2', 'vezir-1', 'yeniceri-1', 'kocek-2', 'sazende-1', 'halk-2', 'esnaf-2', 'cadir-4', 'okuz', 'servi-1'],
+  hava: ['kale-1', 'ejderha-1', 'fisek-1', 'fisek-3', 'fisek-5', 'atesci-1', 'atesci-2', 'ip-1', 'cambaz-3', 'leylek-1', 'halk-1', 'ay-1'],
+  avlu: ['padisah-1', 'kasir', 'vezir-1', 'erkan', 'devletli-2', 'devletli-3', 'icoglani-1', 'peyk', 'cavus-1', 'yeniceri-1', 'kosk-3', 'mehter-1'],
+  bahce: ['kocek-1', 'kocek-3', 'kocek-5', 'sazende-1', 'sazende-2', 'kosk-4', 'padisah-2', 'devletli-4', 'servi-2', 'leylek-1', 'koc-1', 'kosk-5'],
+  otag: ['otag', 'cadir-4', 'cadir-2', 'padisah-2', 'erkan', 'deveci', 'okuz', 'ciftci-2', 'tufekci', 'yeniceri-2', 'bayrak-1', 'hamal-2'],
+  rihtim: ['kayik-1', 'kayik-2', 'kadirga', 'sal-1', 'ip-1', 'cambaz-2', 'dev-1', 'fisek-7', 'fisek-8', 'atesci-1', 'hamal-1', 'halk-1'],
+  salon: ['padisah-1', 'vezir-2', 'vezir-3', 'vezir-4', 'devletli-3', 'icoglani-1', 'icoglani-4', 'sazende-1', 'sazende-2', 'kocek-4', 'hokkabaz-2', 'peyk'],
+};
+// Bazı türlerin her zemindeki doğal yeri: [x, ayak hizası y] (0..1). Yazmayanlar zeminin ayak basılan aralığına dizilir.
+const SUDA = [[.26, .56], [.72, .62], [.4, .8], [.8, .9], [.16, .88]], ARKA = [[.8, 0], [.2, 0], [.5, 0]];
 const YER = {
-  deniz: { kayik: [[.24, .6], [.72, .74], [.36, .9], [.82, .95], [.14, .8]], gosteri: [[.5, .66], [.28, .78]], cambaz: [[.3, .48], [.6, .46], [.84, .52]],
-    padisah: [[.7, .62], [.32, .68], [.56, .9]], halk: [[.3, .97], [.75, .88]], esnaf: [[.12, .43], [.88, .43], [.5, .43]], mehter: [[.16, .44], [.84, .44]],
-    fil: [[.5, .45]], kale: [[.86, .44], [.14, .44]], ejderha: [[.5, .92]], fisek: [[.9, .44], [.08, .44]], bayrak: [[.42, .5], [.62, .42], [.2, .44]],
-    gemi: [[.62, .72], [.3, .86]], cadir: [[.2, .44], [.8, .44]], vezir: [[.6, .45], [.4, .45]], hokkabaz: [[.5, .66], [.7, .64]], kocek: [[.5, .64]], at: [[.3, .45]], ziyafet: [[.5, .45]], servi: [[.05, .44], [.95, .44], [.32, .43]], leylek: [[.88, .22], [.12, .24]],
-    araba: [[.5, .5], [.3, .52]], kosk: [[.82, .45], [.18, .45]], hamal: [[.15, .44], [.85, .44]], cavus: [[.3, .44], [.7, .44]], atesci: [[.12, .44], [.88, .44]], ay: [[.8, .17], [.2, .15]] },
-  kara: { halk: [[.3, .5], [.72, .52]], padisah: [[.5, .5], [.2, .55]], mehter: [[.22, .72], [.78, .74]], esnaf: [[.15, .9], [.42, .94], [.66, .9], [.88, .86]],
-    fil: [[.6, .84]], kale: [[.84, .64], [.16, .62]], ejderha: [[.36, .96]], fisek: [[.07, .62], [.93, .68]], cambaz: [[.5, .62], [.3, .64]],
-    gosteri: [[.5, .66]], kayik: [[.5, .98]], bayrak: [[.36, .56], [.63, .56], [.5, .58]],
-    cadir: [[.5, .44], [.2, .47], [.8, .47]], vezir: [[.62, .56], [.38, .56]], at: [[.3, .82], [.72, .84]], kocek: [[.5, .8], [.34, .82]], hokkabaz: [[.64, .76], [.4, .74]], ziyafet: [[.5, .68], [.28, .72]],
-    servi: [[.04, .43], [.96, .43], [.13, .45], [.87, .45]], leylek: [[.85, .3], [.16, .32]], gemi: [[.5, .98]],
-    kosk: [[.5, .47], [.21, .48], [.79, .48]], hamal: [[.24, .9], [.72, .92], [.47, .97]], cavus: [[.36, .68], [.66, .7], [.18, .72]], atesci: [[.72, .8], [.3, .82]], araba: [[.5, .9], [.3, .92]], ay: [[.8, .22], [.2, .2]] },
-  hava: { fisek: [[.14, .98], [.86, .98]], kale: [[.78, .985], [.22, .985]], halk: [[.5, .99], [.3, .99]], padisah: [[.5, .97]], mehter: [[.3, .98]], esnaf: [[.6, .99], [.4, .99]],
-    fil: [[.62, .98]], ejderha: [[.4, .99]], kayik: [[.5, .99]], bayrak: [[.5, .14], [.07, .18], [.93, .18]],
-    servi: [[.06, .99], [.94, .99], [.32, .99]], leylek: [[.62, .99]], cadir: [[.5, .99]], kosk: [[.5, .99]], hamal: [[.45, .99], [.56, .99]], cavus: [[.38, .99]], atesci: [[.2, .99], [.8, .99]], araba: [[.5, .99]], ay: [[.8, .24], [.22, .3]], hokkabaz: [[.42, .99]], kocek: [[.58, .99]], vezir: [[.46, .99]], at: [[.36, .99]], ziyafet: [[.5, .99]], gemi: [[.5, .99]] },
+  deniz: { kayik: SUDA, gemi: [[.66, .72], [.3, .9]], gosteri: [[.5, .92], [.24, .92]], ip: [[.5, .74], [.5, .95]], halk: [[.3, .97], [.75, .92]], servi: [[.05, .44], [.95, .44], [.32, .43]], leylek: [[.88, .24], [.12, .26]] },
+  kara: { servi: [[.05, .45], [.95, .45], [.14, .47], [.86, .47]], halk: [[.27, .52], [.74, .53]], kosk: [[.78, .56], [.24, .57]], leylek: [[.85, .3], [.16, .32]] },
+  hava: { leylek: [[.62, .3], [.3, .26]], bayrak: [[.07, .9], [.93, .9]], kale: [[.76, .985], [.24, .985]] },
+  rihtim: { kayik: [[.25, .5], [.72, .56], [.45, .64]], gemi: [[.72, .62], [.26, .64]], gosteri: [[.3, .72]], leylek: [[.88, .24], [.12, .26]] },
 };
-// Gökteki ipler (hava planı): direkten direğe gerili, sarkık
-const IPLER = [[.07, .44, .93, .44, .07], [.07, .64, .93, .62, .045], [.07, .17, .5, .12, .05], [.5, .12, .93, .17, .05]];
-const ipY = (r, x) => { const [x0, y0, x1, y1, sag] = IPLER[r], u = (x - x0) / (x1 - x0); return y0 + (y1 - y0) * u + sag * 4 * u * (1 - u); };
 const ADIMLAR = [['plan', 'Ana plan'], ['fig', 'Figüranlar'], ['muzik', 'Müzik'], ['vakit', 'Vakit'], ['yorum', 'Minyatürü oku']];
 const SON = ADIMLAR.length - 1;
 
 // Nakkaşbaşının siparişi (oyun için yazıldı): dört sipariş, sitedeki dört minyatürün düzenine göre
 const SIPARIS = [
-  { id: 'halic', soz: 'Haliç’i isterim: gündüz vakti, ipte cambaz, suda kayık, bir de kadırga.', plan: 'deniz', vakit: 'gunduz', fig: ['cambaz', 'kayik', 'gemi'], son: 'Levnî de Haliç sayfasında cambazları kayıkların üstünden geçirir.' },
+  { id: 'halic', soz: 'Haliç’i isterim: gündüz vakti, bir ip, ipte cambaz, suda kayık, bir de gemi.', plan: 'deniz', vakit: 'gunduz', fig: ['ip', 'cambaz', 'kayik', 'gemi'], son: 'Levnî de Haliç sayfasında cambazları kayıkların üstünden geçirir.' },
   { id: 'fil', soz: 'Gece alayını isterim: meydanda fil, yanında fişek, tepede seyirci.', plan: 'kara', vakit: 'gece', fig: ['fil', 'fisek', 'halk'], son: 'Levnî de köşk taşıyan fili fişeklerin arasında yürütür.' },
   { id: 'kale', soz: 'Gökyüzü geniş olsun: gece vakti kale, önünde ejderha, bir ateşçi, kalenin tepesinde leylek.', plan: 'hava', vakit: 'gece', fig: ['kale', 'ejderha', 'atesci', 'leylek'], son: 'Levnî de kalenin tepesine bir leylek kondurur.' },
   { id: 'merdiven', soz: 'Sarayı isterim: gündüz vakti kubbeli köşk, önünde padişah ve vezir.', plan: 'kara', vakit: 'gunduz', fig: ['kosk', 'padisah', 'vezir'], son: 'Levnî de saçı töreninde köşkü sayfanın yarısına yayar.' },
@@ -116,12 +90,15 @@ const SIPARIS = [
 let S = { plan: null, vakit: null, muzik: null, fig: [], adim: 0 };
 try { const k = JSON.parse(localStorage.getItem(KAYIT) || 'null'); if (k && typeof k === 'object') S = Object.assign(S, k); } catch (e) {}
 if (!Array.isArray(S.fig)) S.fig = [];
-S.fig = S.fig.filter(f => f && VAR[f.v] && FIG[f.t]);
+// eski kayıtlar: değişen görseller yenisine geçer, ipteki figürün altına ayrı bir ip konur
+S.fig = S.fig.filter(f => { if (!f) return false; if (S.k !== 2 && ESKI[f.v]) f.v = ESKI[f.v]; if (!VAR[f.v]) return false; f.t = VAR[f.v].t; return true; });
+if (S.k !== 2) { for (const f of S.fig.slice()) if (VAR[f.v].ip) S.fig.push({ id: 'ip' + f.id, t: 'ip', v: 'ip-2', x: f.x, y: f.y + .012, s: .8, f: 0, p: 0 }); S.k = 2; }
+if (!PLAN[S.plan]) S.plan = null;
 let kayitZaman = 0;
 function kaydet() { siparisBak(); clearTimeout(kayitZaman); kayitZaman = setTimeout(() => { try { localStorage.setItem(KAYIT, JSON.stringify(S)); } catch (e) {} }, 250); }
 
 let kok, tuval, c, L, Lc, G, Gc, zeminOnbellek = null, zeminAnahtar = '';
-const RES = {}; let secili = null, aktif = false, raf = 0, sonKare = 0, yuklendi = false;
+const RES = {}; let secili = null, aktif = false, raf = 0, sonKare = 0;
 let parcacik = [], roket = [], isik = [], sonrakiFisek = 0, sonFisekSes = 0, zaman0 = performance.now() / 1000;
 const $ = (s, r = kok) => r.querySelector(s);
 const $$ = (s, r = kok) => Array.from(r.querySelectorAll(s));
@@ -136,16 +113,19 @@ function tohum(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) 
 
 // ---------------------------------------------------------------- görseller
 let cizBekle = 0;
-function yukle() {
-  const adlar = [...Object.keys(VAR), 'doku-su', 'doku-cimen', 'doku-tepe', 'doku-gece', 'kiyi'];
-  let kalan = adlar.length;
-  for (const n of adlar) {
-    const im = new Image(); im.decoding = 'async';
-    im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { RES[n] = im; if (VAR[n]) Object.defineProperty(VAR[n], 'alfa', { configurable: true, get() { const a = alfaHarita(im); Object.defineProperty(this, 'alfa', { value: a, configurable: true }); return a; } }); if (--kalan === 0) yuklendi = true; if (n.startsWith('doku') || n === 'kiyi' || !kalan) zeminAnahtar = ''; if (!cizBekle) cizBekle = requestAnimationFrame(() => { cizBekle = 0; ciz(); }); });
-    im.onerror = () => { if (--kalan === 0) yuklendi = true; };
-    im.src = asset(n);
-  }
+const istenen = {}; let dokuSay = 0;
+function gorselAl(n) { // yalnız gereken görsel iner
+  if (istenen[n] || (VAR[n] && VAR[n].ciz)) return; istenen[n] = 1;
+  const im = new Image(); im.decoding = 'async';
+  im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => {
+    RES[n] = im; if (VAR[n]) VAR[n].alfa = alfaHarita(im);
+    if (ZEMIN_GORSEL.includes(n)) dokuSay++;
+    if (!cizBekle) cizBekle = requestAnimationFrame(() => { cizBekle = 0; ciz(); });
+  });
+  im.onerror = () => { delete istenen[n]; };
+  im.src = asset(n);
 }
+function yukle() { ZEMIN_GORSEL.forEach(gorselAl); S.fig.forEach(f => gorselAl(f.v)); }
 function alfaHarita(im) { // tıklama denetimi için küçük alfa haritası
   try {
     const k = 64, sc = k / Math.max(im.naturalWidth, im.naturalHeight), w = Math.max(1, Math.round(im.naturalWidth * sc)), h = Math.max(1, Math.round(im.naturalHeight * sc));
@@ -156,17 +136,27 @@ function alfaHarita(im) { // tıklama denetimi için küçük alfa haritası
 }
 
 // ---------------------------------------------------------------- figür yerleşimi
-const varyantlar = t => FIG[t].v[S.plan] || FIG[t].v._;
-function figurEkle(t) {
-  const sayi = S.fig.filter(f => f.t === t).length, vs = varyantlar(t), v = vs[sayi % vs.length];
-  const yerler = (YER[S.plan || 'kara'] || {})[t] || [];
-  let x, y;
-  if (S.plan === 'hava' && VAR[v].ip) { // gökteki iplere yerleştir
-    const r = [0, 1, 2, 3][sayi % 4], [x0, , x1] = IPLER[r]; x = x0 + (x1 - x0) * (.3 + ((sayi * .37) % .4)); y = ipY(r, x);
-  } else if (yerler.length) {
+function figurEkle(ad) { // figür adı ya da tür adı
+  const tur = VAR[ad] ? null : FIG[ad].v._, v = tur ? tur[S.fig.filter(f => f.t === ad).length % tur.length] : ad, V = VAR[v], t = V.t;
+  gorselAl(v);
+  const plan = S.plan || 'kara', P = PLAN[plan], ipler = V.ip ? S.fig.filter(f => f.t === 'ip') : [];
+  let x, y, bin = null;
+  if (ipler.length) { // sahnede ip varsa en boş ipin üstüne
+    const [ip, n] = ipler.map(i => [i, binenler(i).length]).sort((a, b) => a[1] - b[1])[0], b = kutu(ip);
+    x = (b.x + b.w * [.5, .3, .7, .4, .6, .2, .8][n % 7]) / W; y = ipY(ip, x); bin = ip;
+  } else {
     // en boş yeri seç: yeni figürün kutusu mevcut figürlerin kutularıyla en az çakışan yer
+    const [y0, y1] = P.bas, orta = (y0 + y1) / 2;
+    let yerler = (YER[plan] || {})[t];
+    if (!yerler) {
+      if (V.gok) yerler = [[.8, .2], [.2, .18]];
+      else if (V.yuzer && !P.su) yerler = [[.5, .98], [.25, .96], [.75, .96]];
+      else if (t === 'ip') yerler = [[.5, Math.min(.97, orta + .08)], [.5, y1]];
+      else if (['kosk', 'cadir', 'kale', 'servi', 'bayrak'].includes(t)) yerler = ARKA.map(([a]) => [a, y0]).concat([[.94, y0 + .02], [.06, y0 + .02]]);
+      else yerler = [[.5, orta], [.28, orta], [.72, orta], [.4, y1 - .02], [.62, y1 - .02], [.16, y1 - .04], [.86, y1 - .04], [.38, y0 + .02], [.62, y0 + .02], [.12, y0 + .04], [.9, y0 + .04]];
+    }
     let en = Infinity;
-    const kutular = S.fig.map(kutu);
+    const kutular = S.fig.filter(f => f.t !== 'ip').map(kutu);
     for (const [px, py] of yerler) {
       const b = kutu({ v, x: px, y: py, s: 1, f: 0 }); let ort = 0, d = 9;
       for (const k of kutular) { const ox = Math.max(0, Math.min(b.x + b.w, k.x + k.w) - Math.max(b.x, k.x)), oy = Math.max(0, Math.min(b.y + b.h, k.y + k.h) - Math.max(b.y, k.y)); ort += ox * oy / Math.min(b.w * b.h, k.w * k.h); }
@@ -174,24 +164,71 @@ function figurEkle(t) {
       const puan = ort - d * .05;
       if (puan < en) { en = puan; x = px; y = py; }
     }
-    if (en > .5) { x += (Math.random() - .5) * .18; y += (Math.random() - .5) * .05; }
-  } else { x = .15 + Math.random() * .7; y = .55 + Math.random() * .4; }
+    if (en > .5) { x += (Math.random() - .5) * .18; y += (Math.random() - .5) * .04; }
+  }
   const f = { id: Date.now().toString(36) + Math.floor(Math.random() * 1e4), t, v, x: sinir(x, .03, .97), y: sinir(y, .08, 1), s: 1, f: 0, p: Math.random() * 6.28 };
-  if (t === 'bayrak' && S.plan !== 'hava') f.f = x > .5 ? 1 : 0;
-  if (t === 'leylek') { const k = S.fig.filter(g => g.t === 'kale')[sayi]; if (k) { const b = kutu(k); f.x = (b.x + b.w * .5) / W; let ust = .04; const A = VAR[k.v].alfa; if (A) { const cx = Math.floor(A.w / 2); for (let r = 0; r < A.h; r++) { let on = 0; for (let c = Math.max(0, cx - 2); c <= Math.min(A.w - 1, cx + 2); c++) on = Math.max(on, A.a[r * A.w + c]); if (on > 120) { ust = r / A.h; break; } } } f.y = sinir((b.y + b.h * ust) / H + .035, .08, 1); } }
+  if (V.bayrak) f.f = (V.bayrak === 'l') === (x > .5) ? 1 : 0;
+  if (t === 'leylek') { const sayi = S.fig.filter(f => f.t === t).length, k = S.fig.filter(g => g.t === 'kale')[sayi]; if (k) { const b = kutu(k); f.x = (b.x + b.w * .5) / W; let ust = .04; const A = VAR[k.v].alfa; if (A) { const cx = Math.floor(A.w / 2); for (let r = 0; r < A.h; r++) { let on = 0; for (let c = Math.max(0, cx - 2); c <= Math.min(A.w - 1, cx + 2); c++) on = Math.max(on, A.a[r * A.w + c]); if (on > 120) { ust = r / A.h; break; } } } f.y = sinir((b.y + b.h * ust) / H + .035, .08, 1); } }
   S.fig.push(f); secili = f.id; kaydet();
+  if (V.ip && !bin) ipucu('Cambaza bir ip ekle, sonra onu ipin üstüne bırak.');
   return f;
+}
+// ---------------------------------------------------------------- ipler: ayrı figür, kodla çizilir
+function ipUclari(f) { // tuval birimiyle: [x0, y0, x1, y1, sarkma]
+  const b = kutu(f), c = VAR[f.v].ciz;
+  if (c === 'direk') return [b.x + 8, b.y + b.h * .1, b.x + b.w - 8, b.y + b.h * .1, b.h * .1];
+  if (c === 'duz') return [b.x, b.y + b.h * .1, b.x + b.w, b.y + b.h * .1, b.h * .8];
+  return f.f ? [b.x + 8, b.y + b.h * .08, b.x + b.w, b.y + b.h, b.h * .06] : [b.x, b.y + b.h, b.x + b.w - 8, b.y + b.h * .08, b.h * .06];
+}
+function ipY(f, x) { const [x0, y0, x1, y1, sag] = ipUclari(f), u = (x * W - x0) / (x1 - x0); return u < 0 || u > 1 ? null : (y0 + (y1 - y0) * u + sag * 4 * u * (1 - u)) / H; }
+function binenler(ip) { return S.fig.filter(f => { if (!VAR[f.v].ip) return false; const y = ipY(ip, f.x); return y != null && Math.abs(y - f.y) < .008; }); }
+function altindakiIp(f) { return VAR[f.v].ip ? S.fig.find(i => i.t === 'ip' && binenler(i).includes(f)) : null; }
+function degistir(f, is) { // ip oynayınca üstündekiler de onunla gider
+  if (f.t !== 'ip') { is(); return; }
+  const o = kutu(f), b = binenler(f).map(g => [g, (g.x * W - o.x) / o.w]); is();
+  const n = kutu(f); for (const [g, u] of b) { g.x = (n.x + n.w * u) / W; const y = ipY(f, g.x); if (y != null) g.y = y; }
+}
+function ipCiz(x, f, kalin = 1) {
+  const [x0, y0, x1, y1, sag] = ipUclari(f), b = kutu(f), c = VAR[f.v].ciz, gece = S.vakit === 'gece';
+  const direk = (dx, ust) => {
+    x.strokeStyle = '#4a3320'; x.lineWidth = Math.max(4, 7 * f.s) * kalin; x.beginPath(); x.moveTo(dx, b.y + b.h); x.lineTo(dx, ust); x.stroke();
+    x.strokeStyle = 'rgba(232,207,134,.55)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(dx - 2, b.y + b.h); x.lineTo(dx - 2, ust); x.stroke();
+    x.fillStyle = '#c9a24a'; x.beginPath(); x.arc(dx, ust - 5, 5 + 3 * f.s, 0, 7); x.fill();
+  };
+  x.save(); x.lineCap = 'round';
+  if (c === 'direk') { direk(x0, b.y + 12); direk(x1, b.y + 12); } else if (c === 'egik') f.f ? direk(x0, b.y + 12) : direk(x1, b.y + 12);
+  x.strokeStyle = gece ? 'rgba(232,207,134,.95)' : 'rgba(60,38,20,.92)'; x.lineWidth = 2.6 * kalin;
+  x.beginPath(); for (let i = 0; i <= 30; i++) { const u = i / 30; x.lineTo(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + sag * 4 * u * (1 - u)); } x.stroke();
+  x.restore();
+}
+let ipResim = {};
+function kucukResim(v) { // düğmedeki küçük resim
+  if (!VAR[v].ciz) return asset(v);
+  if (!ipResim[v]) {
+    const k = document.createElement('canvas'), a = VAR[v]; k.width = 220; k.height = 110; const x = k.getContext('2d'), s = Math.min(200 / (a.h * a.a * H), 96 / (a.h * H));
+    x.translate(110, 104); x.scale(s, s); x.translate(-W / 2, -H / 2); const v0 = S.vakit; S.vakit = null; ipCiz(x, { v, x: .5, y: .5, s: 1, f: 0 }, 3); S.vakit = v0;
+    ipResim[v] = k.toDataURL();
+  }
+  return ipResim[v];
 }
 const sinir = (v, a, b) => Math.max(a, Math.min(b, v));
 function kutu(f) { // tuvaldeki dikdörtgen (döndürmesiz)
-  const V = VAR[f.v], im = RES[f.v]; const h = V.h * f.s * H, ar = im ? im.naturalWidth / im.naturalHeight : 1, w = h * ar;
+  const V = VAR[f.v], h = V.h * f.s * H, w = h * V.a;
   if (V.bayrak) { const ph = h * 2.6 + 12, sag = (V.bayrak === 'l') !== !!f.f; return { x: f.x * W - (sag ? 8 : w + 4), y: f.y * H - ph, w: w + 12, h: ph }; }
   return { x: f.x * W - w / 2, y: f.y * H - h, w, h };
 }
+// arkadan öne: ipteki figür ipin hemen önünde durur
+function siraliFig() { return S.fig.map(f => { const i = altindakiIp(f); return [f, i ? i.y + .001 : f.y]; }).sort((a, b) => a[1] - b[1]).map(o => o[0]); }
+const suda = f => { const s = PLAN[S.plan] && PLAN[S.plan].su; return !!(s && VAR[f.v].yuzer && f.y > s[0] && f.y <= s[1] + .06); };
 function isabet(px, py) {
-  const sirali = S.fig.slice().sort((a, b) => a.y - b.y);
+  const hepsi = siraliFig(), sirali = [...hepsi.filter(f => f.t === 'ip'), ...hepsi.filter(f => f.t !== 'ip')]; // figür ipten önce seçilir
   for (let i = sirali.length - 1; i >= 0; i--) {
     const f = sirali[i], b = kutu(f);
+    if (VAR[f.v].ciz) { // ip: ipin ya da direğin yakınına dokunmak yeter
+      const y = ipY(f, px / W), [x0, , x1] = ipUclari(f), c = VAR[f.v].ciz, dik = py > b.y - 14 && py < b.y + b.h + 14;
+      if ((y != null && Math.abs(y * H - py) < 20) || (dik && c !== 'duz' && ((Math.abs(px - x0) < 20 && (c === 'direk' || f.f)) || (Math.abs(px - x1) < 20 && (c === 'direk' || !f.f))))) return f;
+      continue;
+    }
     if (px < b.x || py < b.y || px > b.x + b.w || py > b.y + b.h) continue;
     const V = VAR[f.v];
     if (V.bayrak || !V.alfa) return f;
@@ -208,7 +245,7 @@ function isabet(px, py) {
 let gokDesen = null, varakBenek = null, yildizlar = null, hilal = null;
 function hazirlaSusler() {
   const r = tohum(11);
-  yildizlar = Array.from({ length: 150 }, () => ({ x: r() * W, y: r() * H * .9, r: r() < .12 ? 2.5 + r() * 2 : .6 + r() * 1.1, p: r() * 6.28, h: r() * 1.5 + .6, altin: r() < .25 }));
+  yildizlar = Array.from({ length: 240 }, () => ({ x: r() * W, y: r() * H * .9, r: r() < .12 ? 2.5 + r() * 2 : .6 + r() * 1.1, p: r() * 6.28, h: r() * 1.5 + .6, altin: r() < .25 }));
   varakBenek = document.createElement('canvas'); varakBenek.width = 256; varakBenek.height = 256;
   const v = varakBenek.getContext('2d');
   for (let i = 0; i < 900; i++) { v.fillStyle = r() < .5 ? 'rgba(255,240,190,.22)' : 'rgba(120,80,20,.10)'; v.fillRect(r() * 256, r() * 256, 1 + r() * 2, 1 + r() * 2); }
@@ -225,15 +262,8 @@ const GOK = {
 function cizGok(x, t, ufuk) {
   const v = S.vakit || 'gunduz';
   if (v === 'gece') {
-    x.fillStyle = '#16141f'; x.fillRect(0, 0, W, H);
-    const im = RES['doku-gece'];
-    if (im) { // minyatürdeki gece göğü (fil, 101a): üst bant; altı yumuşakça koyulaşır
-      const sc = W / im.naturalWidth * 1.1, hh = im.naturalHeight * sc;
-      x.save(); x.globalAlpha = .95; x.drawImage(im, -W * .05, 0, im.naturalWidth * sc, hh);
-      const f = x.createLinearGradient(0, hh * .55, 0, hh); f.addColorStop(0, 'rgba(22,20,31,0)'); f.addColorStop(1, 'rgba(22,20,31,1)');
-      x.globalAlpha = 1; x.fillStyle = f; x.fillRect(0, hh * .55, W, hh * .45 + 2); x.restore();
-      const a = x.createLinearGradient(0, hh, 0, H); a.addColorStop(0, '#16141f'); a.addColorStop(1, '#1d2540'); x.fillStyle = a; x.fillRect(0, hh, W, H - hh);
-    }
+    // sade gece göğü: lacivertten aydınlığa iner; fişek yalnızca kullanıcı eklerse görünür
+    const a = x.createLinearGradient(0, 0, 0, Math.max(260, ufuk)); a.addColorStop(0, '#12142a'); a.addColorStop(.6, '#1b2445'); a.addColorStop(1, '#2b3a63'); x.fillStyle = a; x.fillRect(0, 0, W, H);
     const hareket = !azHareket();
     for (const s of yildizlar) {
       if (s.y > ufuk) continue;
@@ -277,61 +307,18 @@ function cinBulutu(x, cx, cy, s, v) { // çintemani bulutu: yassı, kıvrık uç
 }
 
 // ---------------------------------------------------------------- çizim: zemin
-function desen(x, im, sc) { const p = x.createPattern(im, 'repeat'); if (p && p.setTransform && window.DOMMatrix) p.setTransform(new DOMMatrix().scale(sc)); return p; }
-function zemin() { // plana göre sabit zemin katmanı (önbellek)
-  const ana = S.plan + ':' + yuklendi + ':' + Object.keys(RES).length;
+function zemin() { // plana göre sabit zemin katmanı (önbellek); çizimler js/atolye-zemin.js'te
+  const ana = S.plan + ':' + dokuSay;
   if (zeminOnbellek && zeminAnahtar === ana) return zeminOnbellek;
   zeminAnahtar = ana;
   const k = zeminOnbellek || document.createElement('canvas'); k.width = W; k.height = H;
-  const x = k.getContext('2d'); x.clearRect(0, 0, W, H);
-  const r = tohum(23);
-  if (S.plan === 'deniz') {
-    const su = RES['doku-su'], kiyi = RES['kiyi'];
-    x.fillStyle = su ? desen(x, su, 1.3) : '#8fc9b0'; x.fillRect(0, H * .32, W, H * .68);
-    if (kiyi) { const hh = H * .31, sc = hh / kiyi.naturalHeight, ww = kiyi.naturalWidth * sc; for (let xx = -60; xx < W; xx += ww - 1) x.drawImage(kiyi, xx, H * .035, ww, hh); }
-    x.strokeStyle = 'rgba(40,70,60,.55)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, H * .343); x.lineTo(W, H * .343); x.stroke();
-  } else if (S.plan === 'kara') {
-    const tepe = RES['doku-tepe'], cimen = RES['doku-cimen'];
-    // uzak tepe
-    x.beginPath(); x.moveTo(0, H); x.lineTo(0, H * .36);
-    for (let i = 0; i <= 12; i++) x.quadraticCurveTo(W * (i - .5) / 12, H * (.28 + .05 * Math.sin(i * 1.7)), W * i / 12, H * (.33 + .03 * Math.cos(i * 1.3)));
-    x.lineTo(W, H); x.closePath(); x.fillStyle = tepe ? desen(x, tepe, 1.6) : '#4e5746'; x.fill();
-    x.fillStyle = 'rgba(122,150,82,.42)'; x.fill();
-    x.strokeStyle = 'rgba(25,30,20,.5)'; x.lineWidth = 2; x.stroke();
-    for (let i = 0; i < 16; i++) { const sx = r() * W, sy = H * (.31 + .04 * Math.sin(sx / W * 12)); servi(x, sx, sy + 4, 18 + r() * 14, 70 + r() * 60); }
-    // yakın çimen
-    x.beginPath(); x.moveTo(0, H); x.lineTo(0, H * .45);
-    for (let i = 0; i <= 6; i++) x.quadraticCurveTo(W * (i - .5) / 6, H * (.39 + .025 * Math.sin(i * 2.1)), W * i / 6, H * (.43 + .015 * Math.cos(i)));
-    x.lineTo(W, H); x.closePath(); x.fillStyle = cimen ? desen(x, cimen, 1.4) : '#cfe0a8'; x.fill();
-    x.strokeStyle = 'rgba(80,95,45,.6)'; x.lineWidth = 2.4; x.stroke();
-    for (let i = 0; i < 110; i++) tutam(x, r() * W, H * (.47 + r() * .53), 6 + r() * 9, r);
-  } else if (S.plan === 'hava') {
-    const tepe = RES['doku-tepe'];
-    x.beginPath(); x.moveTo(0, H); x.lineTo(0, H * .88);
-    for (let i = 0; i <= 8; i++) x.quadraticCurveTo(W * (i - .5) / 8, H * (.82 + .02 * Math.sin(i * 2.3)), W * i / 8, H * (.86 + .01 * Math.cos(i)));
-    x.lineTo(W, H); x.closePath(); x.fillStyle = tepe ? desen(x, tepe, 1.4) : '#4e5746'; x.fill();
-    x.strokeStyle = 'rgba(25,30,20,.6)'; x.lineWidth = 2; x.stroke();
-    for (let i = 0; i < 10; i++) { const sx = r() * W; servi(x, sx, H * (.86 + .01 * Math.sin(sx)), 14 + r() * 10, 50 + r() * 40); }
-    for (let i = 0; i < 30; i++) tutam(x, r() * W, H * (.88 + r() * .12), 5 + r() * 6, r, 'rgba(160,140,70,.6)');
-  }
+  ZEMIN[S.plan](k.getContext('2d'), { W, H, RES, r: tohum(23) });
   zeminOnbellek = k; return k;
 }
-function servi(x, cx, by, w, h) {
-  x.save(); x.fillStyle = '#2d4a2f'; x.strokeStyle = 'rgba(15,30,18,.8)'; x.lineWidth = 1.2;
-  x.beginPath(); x.moveTo(cx, by - h); x.bezierCurveTo(cx + w * .75, by - h * .6, cx + w * .55, by - h * .1, cx + w * .2, by);
-  x.lineTo(cx - w * .2, by); x.bezierCurveTo(cx - w * .55, by - h * .1, cx - w * .75, by - h * .6, cx, by - h); x.fill(); x.stroke();
-  x.strokeStyle = 'rgba(120,160,90,.45)'; x.beginPath(); x.moveTo(cx, by - h * .9); x.quadraticCurveTo(cx + w * .3, by - h * .5, cx + w * .1, by - 4); x.stroke();
-  x.restore();
-}
-function tutam(x, cx, cy, s, r, renk) {
-  x.strokeStyle = renk || (r() < .5 ? 'rgba(96,120,50,.75)' : 'rgba(140,120,60,.6)'); x.lineWidth = 1.3; x.beginPath();
-  for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * .28; x.moveTo(cx, cy); x.quadraticCurveTo(cx + Math.cos(a) * s * .4, cy + Math.sin(a) * s * .6, cx + Math.cos(a) * s, cy + Math.sin(a) * s); }
-  x.stroke();
-}
-function dalgalar(x, t) { // Haliç suyunun kıvrık çizgileri; yavaşça kayar
+function dalgalar(x, t, [y0, y1]) { // Haliç suyunun kıvrık çizgileri; yavaşça kayar
   const k = azHareket() ? 0 : t;
-  x.save(); x.lineWidth = 1.6;
-  for (let row = 0, y = H * .37; y < H + 20; row++, y += 30 + row * 1.5) {
+  x.save(); x.beginPath(); x.rect(0, H * y0, W, H * (y1 - y0)); x.clip(); x.lineWidth = 1.6;
+  for (let row = 0, y = H * (y0 + .035); y < H * y1 + 20; row++, y += 30 + row * 1.5) {
     const ad = 64 + row * 3, kay = ((k * (8 + row) * (row % 2 ? 1 : -1)) % ad + ad) % ad;
     x.strokeStyle = row % 3 === 0 ? 'rgba(255,255,245,.38)' : 'rgba(40,110,100,.28)';
     x.beginPath();
@@ -340,45 +327,24 @@ function dalgalar(x, t) { // Haliç suyunun kıvrık çizgileri; yavaşça kayar
   }
   x.restore();
 }
-function iplerVeDirekler(x) { // hava planı: direkler ve aralarına gerili cambaz ipleri
-  x.save();
-  for (const [dx, ust] of [[.07, .15], [.5, .1], [.93, .15]]) {
-    x.strokeStyle = '#4a3320'; x.lineWidth = 7; x.beginPath(); x.moveTo(W * dx, H * .9); x.lineTo(W * dx, H * ust); x.stroke();
-    x.strokeStyle = 'rgba(232,207,134,.5)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(W * dx - 2, H * .9); x.lineTo(W * dx - 2, H * ust); x.stroke();
-    x.fillStyle = '#c9a24a'; x.beginPath(); x.arc(W * dx, H * ust - 8, 8, 0, 7); x.fill();
-    x.beginPath(); x.moveTo(W * dx, H * ust - 30); x.lineTo(W * dx + 5, H * ust - 14); x.lineTo(W * dx - 5, H * ust - 14); x.fill();
-  }
-  x.strokeStyle = S.vakit === 'gece' ? 'rgba(232,207,134,.95)' : 'rgba(60,38,20,.9)'; x.lineWidth = 2.2;
-  for (let r = 0; r < IPLER.length; r++) { const [x0, , x1] = IPLER[r]; x.beginPath(); for (let i = 0; i <= 30; i++) { const xx = x0 + (x1 - x0) * i / 30; x.lineTo(xx * W, ipY(r, xx) * H); } x.stroke(); }
-  x.restore();
-}
-function tekIp(x, f) { // deniz ve karada her cambaz kendi ipini getirir
-  const cx = f.x * W, cy = f.y * H, yay = W * .26 * Math.max(.6, f.s);
-  const g = x.createLinearGradient(cx - yay, 0, cx + yay, 0);
-  const ip = S.vakit === 'gece' ? '232,207,134' : '60,38,20';
-  g.addColorStop(0, `rgba(${ip},0)`); g.addColorStop(.15, `rgba(${ip},.9)`); g.addColorStop(.85, `rgba(${ip},.9)`); g.addColorStop(1, `rgba(${ip},0)`);
-  x.strokeStyle = g; x.lineWidth = 2.2; x.beginPath(); x.moveTo(cx - yay, cy - H * .02); x.quadraticCurveTo(cx, cy + H * .02, cx + yay, cy - H * .02); x.stroke();
-}
-
 // ---------------------------------------------------------------- çizim: figürler
 function cizFigur(x, f, t) {
+  if (VAR[f.v].ciz) { ipCiz(x, f); return; }
   const im = RES[f.v]; if (!im) return;
-  const V = VAR[f.v], h = V.h * f.s * H, w = h * im.naturalWidth / im.naturalHeight;
+  const V = VAR[f.v], h = V.h * f.s * H, w = h * V.a, yuz = suda(f);
   const hareket = !azHareket();
-  if (V.ip && !(S.plan === 'hava' && ipteMi(f))) tekIp(x, f);
   x.save(); x.translate(f.x * W, f.y * H);
-  if (V.yuzer && S.plan === 'deniz' && hareket) { x.translate(0, Math.sin(t * 1.3 + f.p) * 3.5 * f.s); x.rotate(Math.sin(t * 1.05 + f.p) * .016); }
+  if (yuz && hareket) { x.translate(0, Math.sin(t * 1.3 + f.p) * 3.5 * f.s); x.rotate(Math.sin(t * 1.05 + f.p) * .016); }
   if (V.bayrak) { bayrakCiz(x, f, im, w, h, t, hareket); x.restore(); return; }
   if (f.f) x.scale(-1, 1);
   x.drawImage(im, -w / 2, -h, w, h);
-  if (V.yuzer && S.plan === 'deniz') { // su çizgisi
+  if (yuz) { // su çizgisi
     x.strokeStyle = 'rgba(255,255,245,.5)'; x.lineWidth = 1.6; x.beginPath();
     for (let i = -2; i <= 2; i++) { const xx = i * w * .18; x.moveTo(xx - w * .07, 3); x.quadraticCurveTo(xx, -2, xx + w * .07, 3); }
     x.stroke();
   }
   x.restore();
 }
-function ipteMi(f) { for (let r = 0; r < IPLER.length; r++) { const [x0, , x1] = IPLER[r]; if (f.x >= x0 && f.x <= x1 && Math.abs(ipY(r, f.x) - f.y) < .035) return true; } return false; }
 function bayrakCiz(x, f, im, w, h, t, hareket) {
   const ph = h * 2.6, sol = VAR[f.v].bayrak === 'l'; // görselde direğe bağlı yan
   x.strokeStyle = '#4a3320'; x.lineWidth = Math.max(3, 5 * f.s); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -ph); x.stroke();
@@ -406,10 +372,10 @@ function tonla(kaynak) {
 function fisekKaynaklari() { return S.fig.filter(f => VAR[f.v].fisek).map(f => { const b = kutu(f); return [b.x + b.w * (.3 + Math.random() * .4), b.y + b.h * .15]; }); }
 function fisekZamanla(t) {
   const kaynak = fisekKaynaklari(), gece = S.vakit === 'gece';
-  if (!gece && !kaynak.length) return;
+  if (!kaynak.length) return; // fişek yalnızca kullanıcı sahneye fişek koyduysa atılır
   if (t < sonrakiFisek) return;
-  sonrakiFisek = t + (kaynak.length ? (gece ? 1.4 : 2.6) : 3) + Math.random() * (gece ? 2.4 : 3.5);
-  const [sx, sy] = kaynak.length ? kaynak[Math.floor(Math.random() * kaynak.length)] : [W * (.1 + Math.random() * .8), H * (S.plan === 'hava' ? .86 : S.plan === 'deniz' ? .34 : .45)];
+  sonrakiFisek = t + (gece ? 1.4 : 2.6) + Math.random() * (gece ? 2.4 : 3.5);
+  const [sx, sy] = kaynak[Math.floor(Math.random() * kaynak.length)];
   const hedefY = H * (.08 + Math.random() * .22), sure = .95;
   roket.push({ x: sx, y: sy, sx, sy, tx: sx + (Math.random() - .5) * 160, ty: hedefY, t0: t, sure });
   if (aktif && t - sonFisekSes > 4.5) { sonFisekSes = t; audio.sfx('fisek', { pan: (sx / W * 2 - 1) * .8, gain: .14 }); }
@@ -447,7 +413,7 @@ function cizIsiklar(x, t, dt) {
   x.restore();
 }
 function durgunFisek(x) { // hareket azaltıldığında: donmuş birkaç patlama
-  if (S.vakit !== 'gece' && !S.fig.some(f => VAR[f.v].fisek)) return;
+  if (!S.fig.some(f => VAR[f.v].fisek)) return;
   x.save(); x.globalCompositeOperation = 'lighter'; x.strokeStyle = 'rgba(232,207,134,.8)'; x.lineWidth = 1.6;
   for (const [cx, cy] of [[W * .25, H * .14], [W * .58, H * .22]]) { x.beginPath(); for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; x.moveTo(cx + Math.cos(a) * 14, cy + Math.sin(a) * 14); x.lineTo(cx + Math.cos(a) * 60, cy + Math.sin(a) * 60); } x.stroke(); }
   x.restore();
@@ -459,20 +425,17 @@ function ciz(tAbs) {
   if (!c) return;
   const t = (tAbs != null ? tAbs : performance.now() / 1000) - zaman0, dt = Math.min(.05, Math.max(0, t - sonT)); sonT = t;
   if (!S.plan) { bosSayfa(); return; }
-  const ufuk = S.plan === 'deniz' ? H * .2 : S.plan === 'kara' ? H * .42 : H * .88;
-  const zk = 1;
+  const P = PLAN[S.plan], ufuk = H * P.ufuk;
   cizGok(c, t, ufuk); c.globalAlpha = 1;
   Lc.clearRect(0, 0, W, H);
-  Lc.globalAlpha = zk; Lc.drawImage(zemin(), 0, 0); Lc.globalAlpha = 1;
-  if (S.plan === 'deniz') dalgalar(Lc, t);
+  Lc.drawImage(zemin(), 0, 0);
+  if (P.su) dalgalar(Lc, t, P.su);
   if (S.vakit === 'gece') { // gecede yalnız gök ve deniz kararır; kıyı ve figürler kendi renginde kalır
     c.drawImage(L, 0, 0);
-    if (S.plan === 'deniz') { const g = tonla(L); c.save(); c.beginPath(); c.rect(0, H * .335, W, H); c.clip(); c.drawImage(g, 0, 0); c.restore(); }
+    if (P.su) { const g = tonla(L); c.save(); c.beginPath(); c.rect(0, H * P.su[0], W, H * (P.su[1] - P.su[0])); c.clip(); c.drawImage(g, 0, 0); c.restore(); }
     Lc.clearRect(0, 0, W, H);
   }
-  if (S.plan === 'hava') iplerVeDirekler(Lc);
-  const sirali = S.fig.slice().sort((a, b) => a.y - b.y);
-  for (const f of sirali) cizFigur(Lc, f, t);
+  for (const f of siraliFig()) cizFigur(Lc, f, t);
   c.drawImage(S.vakit && S.vakit !== 'gunduz' && S.vakit !== 'gece' ? tonla(L) : L, 0, 0);
   if (!azHareket()) { if (aktif) fisekZamanla(t); cizIsiklar(c, t, dt); } else durgunFisek(c);
   if (secili && S.adim < 4) seciliCiz(c);
@@ -494,7 +457,7 @@ function bosSayfa() {
   if (arguments[0]) return;
   c.fillStyle = 'rgba(29,23,18,.62)'; c.textAlign = 'center';
   c.font = 'italic 500 46px Alegreya, Georgia, serif'; c.fillText('Nakkaşın masasında boş bir sayfa', W / 2, H / 2 - 10);
-  c.font = '400 30px "Alegreya Sans", sans-serif'; c.fillStyle = 'rgba(29,23,18,.5)'; c.fillText('Sahneni anlat ya da bir zemin seç.', W / 2, H / 2 + 44);
+  c.font = '400 30px "Alegreya Sans", sans-serif'; c.fillStyle = 'rgba(29,23,18,.5)'; c.fillText('Bir zemin seç.', W / 2, H / 2 + 44);
 }
 function dongu(ts) {
   raf = requestAnimationFrame(dongu);
@@ -519,38 +482,40 @@ function tuvalBagla() {
   tuval.addEventListener('pointermove', e => {
     if (!isaretler.has(e.pointerId)) { tuval.style.cursor = S.adim < 4 && S.plan && isabet(...tuvalNoktasi(e)) ? 'grab' : 'default'; return; }
     isaretler.set(e.pointerId, tuvalNoktasi(e));
-    if (kiskac && isaretler.size === 2) { const [a, b] = [...isaretler.values()]; const f = S.fig.find(f => f.id === secili); if (f) { f.s = sinir(kiskac.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(10, kiskac.d), .35, 2.6); ciz(); } return; }
+    if (kiskac && isaretler.size === 2) { const [a, b] = [...isaretler.values()]; const f = S.fig.find(f => f.id === secili); if (f) { degistir(f, () => { f.s = sinir(kiskac.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(10, kiskac.d), .35, 2.6); }); ciz(); } return; }
     if (!surukle) return;
     const f = S.fig.find(f => f.id === surukle.id); if (!f) return;
-    const [px, py] = tuvalNoktasi(e); f.x = sinir((px - surukle.dx) / W, .02, .98); f.y = sinir((py - surukle.dy) / H, .06, 1.02); surukle.oynadi = true;
+    const [px, py] = tuvalNoktasi(e); degistir(f, () => { f.x = sinir((px - surukle.dx) / W, .02, .98); f.y = sinir((py - surukle.dy) / H, .06, 1.02); }); surukle.oynadi = true;
     tuval.style.cursor = 'grabbing'; if (!raf) ciz();
   });
   const birak = e => {
     isaretler.delete(e.pointerId); if (isaretler.size < 2) kiskac = null;
-    if (surukle && surukle.oynadi) { const f = S.fig.find(f => f.id === surukle.id); if (f && S.plan === 'hava' && VAR[f.v].ip) ipeOturt(f); kaydet(); }
+    if (surukle && surukle.oynadi) { const f = S.fig.find(f => f.id === surukle.id); if (f && VAR[f.v].ip) ipeOturt(f); kaydet(); }
     if (surukle) kaydet(); surukle = null; tuval.style.cursor = 'default'; ciz();
   };
   tuval.addEventListener('pointerup', birak); tuval.addEventListener('pointercancel', birak);
   tuval.addEventListener('wheel', e => {
     if (S.adim >= 4 || !S.plan) return;
     const [px, py] = tuvalNoktasi(e), f = isabet(px, py); if (!f) return;
-    e.preventDefault(); secili = f.id; f.s = sinir(f.s * (e.deltaY < 0 ? 1.08 : 1 / 1.08), .35, 2.6); kaydet(); seciliGuncelle(); ciz();
+    e.preventDefault(); secili = f.id; degistir(f, () => { f.s = sinir(f.s * (e.deltaY < 0 ? 1.08 : 1 / 1.08), .35, 2.6); }); kaydet(); seciliGuncelle(); ciz();
   }, { passive: false });
   tuval.addEventListener('keydown', e => {
     const f = S.fig.find(f => f.id === secili); if (!f || S.adim >= 4) return;
     const k = e.key, adim = e.shiftKey ? .05 : .012; let ok = true;
+    degistir(f, () => {
     if (k === 'ArrowLeft') f.x = sinir(f.x - adim, .02, .98); else if (k === 'ArrowRight') f.x = sinir(f.x + adim, .02, .98);
     else if (k === 'ArrowUp') f.y = sinir(f.y - adim, .06, 1.02); else if (k === 'ArrowDown') f.y = sinir(f.y + adim, .06, 1.02);
     else if (k === '+' || k === '=') f.s = sinir(f.s * 1.1, .35, 2.6); else if (k === '-') f.s = sinir(f.s / 1.1, .35, 2.6);
     else if (k === 'Delete' || k === 'Backspace') { cikar(f.id); } else if (k === 'f' || k === 'F') f.f = f.f ? 0 : 1;
     else if (k === 'Escape') { secili = null; seciliGuncelle(); } else ok = false;
+    });
     if (ok) { e.preventDefault(); kaydet(); ciz(); }
   });
 }
-function ipeOturt(f) {
-  let en = null, ed = .06;
-  for (let r = 0; r < IPLER.length; r++) { const [x0, , x1] = IPLER[r]; if (f.x < x0 || f.x > x1) continue; const d = Math.abs(ipY(r, f.x) - f.y); if (d < ed) { ed = d; en = r; } }
-  if (en != null) f.y = ipY(en, f.x);
+function ipeOturt(f) { // ipin yakınına bırakılan cambaz ipe oturur
+  let en = null, ed = .07;
+  for (const i of S.fig) if (i.t === 'ip') { const y = ipY(i, f.x); if (y != null && Math.abs(y - f.y) < ed) { ed = Math.abs(y - f.y); en = y; } }
+  if (en != null) { f.y = en; audio.sfx('tik', { gain: .08 }); }
 }
 function cikar(id) { S.fig = S.fig.filter(f => f.id !== id); if (secili === id) secili = null; kaydet(); figurPaneliGuncelle(); seciliGuncelle(); ciz(); }
 
@@ -580,8 +545,8 @@ function mountHTML() {
       el('span', { class: 'at-plan-resim', 'aria-hidden': 'true' }), el('span', { class: 'at-plan-ad' }, el('b', { text: p.ad }), ' ', el('span', { text: p.yer })), el('span', { class: 'at-plan-cumle', text: p.cumle })))));
   const p2 = el('section', { class: 'at-adim', 'data-adim': '1', 'aria-labelledby': 'at-b1' },
     el('h3', { id: 'at-b1', text: 'Figüranlar' }), el('p', { class: 'at-yon', text: 'Dokun, gelsin. Sürükle, iki parmakla büyüt.' }),
-    el('h4', { class: 'at-grup-ad at-yakisan-ad' }), el('div', { class: 'at-figler at-yakisan' }),
-    el('h4', { class: 'at-grup-ad', text: 'Başka sahnelerden' }), el('div', { class: 'at-figler at-diger' }),
+    el('div', { class: 'at-katlar', role: 'group', 'aria-label': 'Figür bölümleri' }, ...Object.entries({ oneri: 'Önerilen', ...KATEGORI }).map(([k, a]) => el('button', { type: 'button', class: 'at-kat', 'data-kat': k, 'aria-pressed': 'false', onclick: () => katSec(k) }, a))),
+    el('div', { class: 'at-figler' }),
     el('div', { class: 'at-sahnedekiler' }, el('h4', { class: 'at-grup-ad', text: 'Sahnedekiler' }), el('ul', { class: 'at-liste' }),
       el('button', { type: 'button', class: 'at-ufak', 'data-is': 'temizle-sahne', onclick: () => { S.fig = []; secili = null; kaydet(); figurPaneliGuncelle(); seciliGuncelle(); ciz(); audio.sfx('sayfa'); } }, 'Sahneyi boşalt')));
   const p3 = el('section', { class: 'at-adim', 'data-adim': '2', 'aria-labelledby': 'at-b2' },
@@ -589,14 +554,14 @@ function mountHTML() {
     el('div', { class: 'at-muzikler' }, ...Object.entries(MUZIK).map(([k, m]) => el('button', { type: 'button', class: 'at-muzik', 'data-muzik': k, 'aria-pressed': 'false', onclick: () => muzikSec(k) },
       el('span', { class: 'at-muzik-ad', text: m.ad }), el('span', { class: 'at-muzik-not', text: m.not })))));
   const p4 = el('section', { class: 'at-adim', 'data-adim': '3', 'aria-labelledby': 'at-b3' },
-    el('h3', { id: 'at-b3', text: 'Vakit' }), el('p', { class: 'at-yon', text: 'Gece fişek getirir.' }),
+    el('h3', { id: 'at-b3', text: 'Vakit' }), el('p', { class: 'at-yon', text: 'Günün ışığını seç. Fişek istersen figürlerden ekle.' }),
     el('div', { class: 'at-vakitler' }, ...Object.entries(VAKIT).map(([k, v]) => el('button', { type: 'button', class: 'at-vakit at-vakit-' + k, 'data-vakit': k, 'aria-pressed': 'false', onclick: () => vakitSec(k) },
       el('span', { class: 'at-vakit-gok', 'aria-hidden': 'true' }), el('span', { text: v.ad })))));
   const p6 = el('section', { class: 'at-adim at-yorum', 'data-adim': '4', 'aria-labelledby': 'at-b4' },
     el('h3', { id: 'at-b4', text: 'Minyatürünü oku' }),
     el('p', { class: 'at-yon', text: 'Bir nakkaş gözüyle: düzen, renk, ses ve motifler.' }),
-    el('div', { class: 'at-yorum-ic', 'aria-live': 'polite' }),
-    el('div', { class: 'at-pano' }, el('button', { type: 'button', class: 'at-ana', onclick: () => panoyaKopyala() }, 'Sahneyi panoya kopyala'), el('p', { class: 'at-pano-not', 'aria-live': 'polite' })));
+    el('div', { class: 'at-pano' }, el('button', { type: 'button', class: 'at-ana at-indir', onclick: () => indir() }, 'Minyatürümü indir'), el('p', { class: 'at-pano-not', 'aria-live': 'polite' })),
+    el('div', { class: 'at-yorum-ic', 'aria-live': 'polite' }));
   const yol = el('nav', { class: 'at-yol', 'aria-label': 'Adımlar arasında geçiş' },
     el('button', { type: 'button', class: 'at-geri', onclick: () => adimaGit(S.adim - 1) }, 'Geri'),
     el('button', { type: 'button', class: 'at-ileri at-ana', onclick: () => ileri() }, 'Devam'));
@@ -624,58 +589,60 @@ function siparisYaz() {
 let sipT = 0;
 function siparisBak() { clearTimeout(sipT); sipT = setTimeout(siparisYaz, 60); }
 
-function figurDugmesi(t) {
-  const F = FIG[t];
-  const say = el('span', { class: 'at-say', 'aria-hidden': 'true' });
-  const b = el('button', { type: 'button', class: 'at-fig', 'data-fig': t, onclick: () => { if (!S.plan) return; figurEkle(t); audio.sfx('tik', { pan: Math.random() - .5 }); figurPaneliGuncelle(); seciliGuncelle(); ciz(); } },
-    el('img', { src: asset(F.v._[0]), alt: '', loading: 'lazy', decoding: 'async' }), el('span', { class: 'at-fig-ad', text: F.ad }), say);
-  const eksi = el('button', { type: 'button', class: 'at-eksi', 'data-eksi': t, 'aria-label': F.ad + ': sonuncuyu çıkar', onclick: () => { const son = S.fig.filter(f => f.t === t).pop(); if (son) { cikar(son.id); audio.sfx('tik', { gain: .08 }); } } }, '−');
-  return el('div', { class: 'at-fig-kutu' }, b, eksi);
+let kat = 'oneri', panelAnahtar = ''; const dugmeler = {};
+function katSec(k) { kat = k; audio.sfx('tik', { gain: .08 }); figurPaneliGuncelle(); const f = $('.at-figler').getBoundingClientRect().top - $('.at-katlar').getBoundingClientRect().bottom; if (f < 0) ($('.at-panel-ic').scrollHeight > $('.at-panel-ic').clientHeight + 2 ? $('.at-panel-ic') : window).scrollBy(0, f - 10); }
+function figurDugmesi(v) {
+  if (dugmeler[v]) return dugmeler[v];
+  const V = VAR[v];
+  const b = el('button', { type: 'button', class: 'at-fig', 'data-fig': v, onclick: () => { if (!S.plan) return; figurEkle(v); audio.sfx('tik', { pan: Math.random() - .5 }); figurPaneliGuncelle(); seciliGuncelle(); ciz(); } },
+    el('img', { src: kucukResim(v), alt: '', loading: 'lazy', decoding: 'async' }), el('span', { class: 'at-fig-ad', text: V.ad }), el('span', { class: 'at-say', 'aria-hidden': 'true' }));
+  const eksi = el('button', { type: 'button', class: 'at-eksi', 'aria-label': V.ad + ': sonuncuyu çıkar', onclick: () => { const son = S.fig.filter(f => f.v === v).pop(); if (son) { cikar(son.id); audio.sfx('tik', { gain: .08 }); } } }, '−');
+  return dugmeler[v] = el('div', { class: 'at-fig-kutu' }, b, eksi);
 }
 function figurPaneliGuncelle() {
-  const yak = $('.at-yakisan'), dig = $('.at-diger'); if (!yak) return;
-  const plan = S.plan || 'kara';
-  $('.at-yakisan-ad').textContent = S.plan ? PLAN[plan].yer + ' sahnesine yakışanlar' : 'Önce ana planı seç';
-  const kutular = {}; $$('.at-fig-kutu').forEach(k => kutular[k.querySelector('.at-fig').dataset.fig] = k);
-  for (const t of SIRA) { const k = kutular[t] || figurDugmesi(t); (FIG[t].plan.includes(plan) ? yak : dig).append(k); }
-  for (const t of SIRA) {
-    const n = S.fig.filter(f => f.t === t).length, k = $(`.at-fig[data-fig="${t}"]`);
+  const kap = $('.at-figler'); if (!kap || S.adim !== 1) return;
+  const adlar = kat === 'oneri' ? ONERI[S.plan || 'kara'] : Object.keys(VAR).filter(v => VAR[v].k === kat);
+  const ana = kat + ':' + (kat === 'oneri' ? S.plan : '');
+  if (panelAnahtar !== ana) { panelAnahtar = ana; kap.replaceChildren(...adlar.map(figurDugmesi)); }
+  $$('.at-kat').forEach(b => b.setAttribute('aria-pressed', b.dataset.kat === kat ? 'true' : 'false'));
+  for (const v of adlar) {
+    const n = S.fig.filter(f => f.v === v).length, [k, eksi] = dugmeler[v].children;
     k.setAttribute('aria-pressed', n ? 'true' : 'false'); k.querySelector('.at-say').textContent = n ? String(n) : '';
-    k.setAttribute('aria-label', FIG[t].ad + (n ? `, sahnede ${n}` : '') + ': bir tane ekle');
-    k.disabled = !S.plan; $(`.at-eksi[data-eksi="${t}"]`).hidden = !n;
+    k.setAttribute('aria-label', VAR[v].ad + (n ? `, sahnede ${n}` : '') + ': bir tane ekle');
+    k.disabled = !S.plan; eksi.hidden = !n;
   }
   const ul = $('.at-liste'); ul.textContent = '';
   const sayac = {};
   S.fig.forEach(f => {
-    sayac[f.t] = (sayac[f.t] || 0) + 1; const tek = FIG[f.t].tekil, ad = tek[0].toLocaleUpperCase('tr') + tek.slice(1) + (S.fig.filter(g => g.t === f.t).length > 1 ? ' ' + sayac[f.t] : '');
+    sayac[f.v] = (sayac[f.v] || 0) + 1; const ad = VAR[f.v].ad + (S.fig.filter(g => g.v === f.v).length > 1 ? ' ' + sayac[f.v] : '');
     ul.append(el('li', {}, el('button', { type: 'button', class: 'at-liste-ogesi' + (f.id === secili ? ' secik' : ''), 'aria-pressed': f.id === secili ? 'true' : 'false', onclick: () => { secili = f.id; seciliGuncelle(); ciz(); tuval.focus({ preventScroll: true }); } }, ad)));
   });
   $('.at-sahnedekiler').hidden = !S.fig.length;
 }
 function seciliGuncelle() {
   const kutu = $('.at-secili'), f = S.fig.find(f => f.id === secili);
-  if (!f || S.adim >= 4) { kutu.hidden = true; } else { kutu.hidden = false; $('.at-secili-ad').textContent = 'Seçili: ' + FIG[f.t].tekil; }
+  if (!f || S.adim >= 4) { kutu.hidden = true; } else { kutu.hidden = false; $('.at-secili-ad').textContent = 'Seçili: ' + VAR[f.v].ad; }
   $$('.at-liste-ogesi').forEach((b, i) => { const on = S.fig[i] && S.fig[i].id === secili; b.classList.toggle('secik', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
 }
 function seciliIs(is) {
   const f = S.fig.find(f => f.id === secili); if (!f) return;
+  if (is === 'cikar') { cikar(f.id); audio.sfx('tik', { gain: .08 }); return; }
+  degistir(f, () => {
   if (is === 'kucult') f.s = sinir(f.s / 1.12, .35, 2.6); else if (is === 'buyut') f.s = sinir(f.s * 1.12, .35, 2.6);
-  else if (is === 'aynala') f.f = f.f ? 0 : 1; else if (is === 'cikar') { cikar(f.id); audio.sfx('tik', { gain: .08 }); return; }
+  else if (is === 'aynala') f.f = f.f ? 0 : 1;
+  });
   audio.sfx('tik', { gain: .08 }); kaydet(); ciz();
 }
 
 function planSec(k) {
   const ilk = S.plan !== k; S.plan = k; zeminAnahtar = '';
-  if (ilk) { // planı değişen ip cambazlarını yeni plana göre oturt
-    for (const f of S.fig) if (k === 'hava' && VAR[f.v].ip) { f.y = Math.min(f.y, .7); ipeOturt(f); }
-    audio.sfx(k === 'deniz' ? 'su' : 'sayfa', { gain: .22 });
-  }
+  if (ilk) audio.sfx(PLAN[k].su ? 'su' : 'sayfa', { gain: .22 });
   audio.sfx('tik'); kaydet(); arayuzGuncelle(); ciz();
 }
 function muzikSec(k) { S.muzik = k; audio.music(k); audio.sfx('tik'); kaydet(); arayuzGuncelle(); }
 function vakitSec(k) { S.vakit = k; sonrakiFisek = 0; audio.sfx('tik'); if (k === 'gece') audio.sfx('su', { gain: .04 }); kaydet(); arayuzGuncelle(); ciz(); }
 function ileri() {
-  if (S.adim === 0 && !S.plan) { ipucu('Önce sahneni anlat ya da bir zemin seç.'); return; }
+  if (S.adim === 0 && !S.plan) { ipucu('Önce bir zemin seç.'); return; }
   if (S.adim === 3 && !S.vakit) S.vakit = 'gunduz';
   if (S.adim === 2 && !S.muzik) { S.muzik = 'fasil'; }
   if (S.adim < SON) { audio.sfx(S.adim >= 3 ? 'ding' : 'zil'); adimaGit(S.adim + 1, true); }
@@ -694,7 +661,7 @@ function adimaGit(i, sessiz) {
 let ipucuZaman = 0;
 function ipucu(m) { const p = $('.at-ipucu'); p.textContent = m; clearTimeout(ipucuZaman); ipucuZaman = setTimeout(() => { p.textContent = varsayilanIpucu(); }, 4200); }
 function varsayilanIpucu() {
-  if (!S.plan) return 'Sahneni anlat ya da bir zemin seç.';
+  if (!S.plan) return 'Bir zemin seç.';
   if (S.adim === 4) return 'Geri dönüp figür ekleyince yorum da değişir.';
   if (!S.fig.length) return PLAN[S.plan].yer + ' hazır. Figüran ekle.';
   return 'Sürükle, iki parmakla büyüt.';
@@ -724,23 +691,33 @@ function arayuzGuncelle() {
 function liste(ogeler) { return ogeler.length < 2 ? ogeler.join('') : ogeler.slice(0, -1).join(', ') + ' ve ' + ogeler[ogeler.length - 1]; }
 function yorumGoster() {
   const kap = $('.at-yorum-ic'); if (!kap) return;
-  yorumKur(kap, { S, FIG, W, H, kutu, alan: f => { const b = kutu(f); return b.w * b.h; }, ust: f => kutu(f).y, gorsel: v => asset(v) })
+  yorumKur(kap, { S, FIG, W, H, kutu, alan: f => { const b = kutu(f); return b.w * b.h; }, ust: f => kutu(f).y, gorsel: v => kucukResim(v) })
     .then(liste => { if (liste && liste.length) dispatchEvent(new CustomEvent('ni:kaynak', { detail: liste })); })
     .catch(() => { kap.textContent = 'Yorum verisi yüklenemedi; sayfayı yenileyip tekrar dene.'; });
 }
-async function panoyaKopyala() {
-  const not = $('.at-pano-not');
-  const k = document.createElement('canvas'); k.width = W; k.height = H; const x = k.getContext('2d');
-  ciz(); x.drawImage(tuval, 0, 0);
-  const blob = new Promise(res => k.toBlob(b => res(b), 'image/png'));
+async function indir() { // sahneyi varak çerçeveli bir PNG olarak verir
+  const not = $('.at-pano-not'), p = 60;
+  const k = document.createElement('canvas'); k.width = W + p * 2; k.height = H + p * 2; const x = k.getContext('2d');
+  ciz();
+  x.fillStyle = '#efe3c3'; x.fillRect(0, 0, k.width, k.height);
+  if (varakBenek) { x.fillStyle = x.createPattern(varakBenek, 'repeat'); x.fillRect(0, 0, k.width, k.height); }
+  x.strokeStyle = '#1f2f5c'; x.lineWidth = 3; x.strokeRect(22, 22, k.width - 44, k.height - 44);
+  x.strokeStyle = '#c9a24a'; x.lineWidth = 9; x.strokeRect(p - 9, p - 9, W + 18, H + 18);
+  x.drawImage(tuval, p, p);
+  x.strokeStyle = '#4a3320'; x.lineWidth = 2; x.strokeRect(p, p, W, H);
+  const ad = 'nakkasin-izinde-minyaturum.png';
   try {
-    if (!navigator.clipboard || !window.ClipboardItem) throw new Error('yok');
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-    not.textContent = 'Sahnen panoya kopyalandı; bir belgeye ya da mesaja yapıştırabilirsin.';
-    audio.sfx('ding');
-  } catch (e) {
-    not.textContent = 'Bu tarayıcı görseli panoya almadı. Sahneyi saklamak için ekran görüntüsü alabilirsin; sahnen burada kayıtlı kalır.';
-  }
+    const blob = await new Promise((ok, ret) => k.toBlob(b => b ? ok(b) : ret(new Error('bos')), 'image/png'));
+    const ios = /iP(ad|hone|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios && navigator.canShare) { // iPhone ve iPad: paylaş penceresinden "Görüntüyü Kaydet"
+      const dosya = new File([blob], ad, { type: 'image/png' });
+      if (navigator.canShare({ files: [dosya] })) {
+        try { await navigator.share({ files: [dosya] }); not.textContent = 'Minyatürün hazır.'; return; } catch (e) { if (e.name === 'AbortError') { not.textContent = 'Kaydetmek için açılan pencerede “Görüntüyü Kaydet”i seç.'; return; } }
+      }
+    }
+    const u = URL.createObjectURL(blob), a = el('a', { href: u, download: ad }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000);
+    not.textContent = 'Minyatürün indirildi: ' + ad; audio.sfx('ding');
+  } catch (e) { not.textContent = 'Görsel hazırlanamadı; bir kez daha dene.'; }
 }
 
 // ---------------------------------------------------------------- sözleşme

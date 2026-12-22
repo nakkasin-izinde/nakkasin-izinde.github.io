@@ -1,9 +1,9 @@
 // Nakkaşın İzinde — ses motoru. Müzik ve efektler Web Audio ile burada sentezlenir. Eserlerin notaları
-// js/eserler.js'te (SymbTr, CC BY-NC-SA 4.0); tek ses dosyası kamu malı eski plaktır (assets/plak-huseyni.m4a).
+// js/eserler.js'te (SymbTr, CC BY-NC-SA 4.0); ses dosyaları: kamu malı eski plak ile Freesound'dan CC BY 4.0 iki kayıt (KAYIT tablosu).
 // Kullanım:
 //   import audio from './audio.js'  (ya da window.NI.audio)
 //   audio.unlock()            -> ilk tıklamada çağır (tarayıcı kuralı)
-//   audio.music('mehter')     -> 'ney' 'girizgah' 'mehter' 'fasil' 'gece' 'halic' 'kartlar' 'saray' 'plak' 'sessiz'
+//   audio.music('mehter')     -> 'ney' 'girizgah' 'mehter' 'fasil' 'gece' 'halic' 'kartlar' 'saray' 'plak' 'kanun' 'mesk' 'sessiz'
 //   audio.sfx('cevir')        -> 'tik' 'zil' 'cevir' 'sayfa' 'kalem' 'fisek' 'patlama' 'kos' 'gecis' 'su' 'ding' 'esik'(kapi)
 //                                'davul' 'zurna' 'alkis' 'fil' 'savrul' 'ates' 'selam' 'nakkare' 'cingene'
 //   audio.sfx('fisek',{pan:-.4,gain:.6})
@@ -243,14 +243,15 @@ function eserKur(ad, { saz, dem, guc = .6, kat = 1, hiz = 1, vur = 'kudum', basl
   const top = Math.ceil(son / G) + 12; // sonda kısa bir soluk, sonra baştan
   return { bpm: 75, start: basla, stop: dur, uzun: top, olcu: 1, step(t, n) { const k = n % top; ek && ek(t, k); const o = olay[k]; if (o) for (const [g, f] of o) f(t + g); } };
 }
-// kamu malı eski plak: ses dosyası yalnızca bu parça seçilince iner
-let plakEl = null;
-function plakKur() {
-  let kaynak = null, kazanc = null;
+// gerçek kayıtlar (kamu malı eski plak; Freesound'dan CC BY 4.0 kanun ve meşk): dosya yalnızca o parça seçilince iner
+const KAYIT = { plak: ['plak-huseyni', .62], kanun: ['kanun-ayangil', .7], mesk: ['mesk-ayangil', .62] }, kayitEl = {};
+function kayitKur(ad) {
+  let kaynak = null, kazanc = null; const [dosya, guc] = KAYIT[ad];
   return { bpm: 60, step() {}, start() {
-    if (!plakEl) { plakEl = new Audio('assets/plak-huseyni.m4a'); plakEl.loop = true; plakEl.preload = 'auto'; plakEl._src = ctx.createMediaElementSource(plakEl); }
-    kaynak = plakEl._src; kazanc = ctx.createGain(); kazanc.gain.value = .62; kaynak.connect(kazanc).connect(musicBus); plakEl.currentTime = 0; plakEl.play().catch(() => {});
-  }, stop() { const g = kazanc; setTimeout(() => { try { kaynak.disconnect(g); } catch (e) {} if (curName !== 'plak') plakEl.pause(); }, 1600); } };
+    const e = kayitEl[ad] || (kayitEl[ad] = new Audio('assets/' + dosya + '.m4a'));
+    if (!e._src) { e.loop = true; e.preload = 'auto'; e._src = ctx.createMediaElementSource(e); }
+    kaynak = e._src; kazanc = ctx.createGain(); kazanc.gain.value = guc; kaynak.connect(kazanc).connect(musicBus); e.currentTime = 0; e.play().catch(() => {});
+  }, stop() { const g = kazanc; setTimeout(() => { try { kaynak.disconnect(g); } catch (e) {} if (curName !== ad) kayitEl[ad].pause(); }, 1600); } };
 }
 const PIECES = {
   sessiz: null,
@@ -262,7 +263,9 @@ const PIECES = {
   fasil: () => eserKur('fasil', { dem: 305, guc: .8, hiz: 1.08, saz: [[['tanbur', 0], ['kanun', 1]], [['ney', 0], ['tanbur', 0]], [['kanun', 0], ['ney', 0]]] }),
   gece: () => eserKur('gece', { dem: 305, guc: .6, ek(t, k) { if (k % 47 === 21) cricket(t); }, saz: [[['tanbur', 0]], [['ney', 0]], [['ney', 0], ['tanbur', 0]], [['kanun', 0], ['tanbur', 0]]] }),
   mehter: () => eserKur('mehter', { dem: 296, guc: .9, vur: 'mehter', hiz: 1.05, saz: [[['zurna', 0]]] }),
-  plak: plakKur,
+  plak: () => kayitKur('plak'),
+  kanun: () => kayitKur('kanun'),
+  mesk: () => kayitKur('mesk'),
 };
 function cricket(t) {
   const f = rnd(4200, 4800), p = rnd(-1, 1);

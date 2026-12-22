@@ -32,7 +32,7 @@ const SAYI = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz
 // Sitedeki dört minyatürde görülen motifler (yalnızca resimde olanlar)
 const LEVNI = [
   { id: 'merdiven', motif: ['kosk', 'halk'], not: 'Kubbeli köşk ve perdenin ardından bakanlar.' },
-  { id: 'halic', motif: ['cambaz', 'kayik', 'gemi', 'bayrak', 'araba', 'halk'], not: 'İpte cambazlar, at arabası; kayıklarda seyirci.' },
+  { id: 'halic', motif: ['ip', 'cambaz', 'kayik', 'gemi', 'bayrak', 'araba', 'halk'], not: 'İpte cambazlar, at arabası; kayıklarda seyirci.' },
   { id: 'fil', motif: ['fil', 'kosk', 'fisek'], not: 'Köşk taşıyan fil, yıldızlı köşk maketi, fişek çerçevesi.' },
   { id: 'kale', motif: ['kale', 'ejderha', 'fisek', 'atesci', 'hamal', 'halk', 'leylek'], not: 'Kale ve ejderha maketi, ateşçiler, tepede seyirci, kulede leylek.' },
 ];
@@ -44,13 +44,15 @@ const SES = {
   ney: 'Ney, kalabalığın ortasında içe dönük bir ses açar; şenlik biraz uzaktan izlenir.',
   gece: 'Uzak davul ve cırcır, gecenin genişliğini duyurur; fişek beklenir.',
   halic: 'Su sesi, sahneyi Haliç kıyısına bağlar; kayık ve gemi daha canlı okunur.',
+  kanun: 'Tek bir kanun, sahneye sakin bir saray havası verir; göz figürlerde yavaş gezinir.',
+  mesk: 'Kanun, tanbur, rebap ve bendir birlikte çalar; sahne bir meclis gibi okunur.',
   sessiz: 'Sessizlik bakışı yalnızca resme bırakır; figürlerin duruşu öne çıkar.',
 };
 const RENK = {
   sabah: 'Sabahın soluk sarısı figürlerin renklerini yumuşatır; şenlik daha yeni başlıyor gibidir.',
   gunduz: 'Gündüz ışığında her renk tam görünür. Levnî’de de gölge yoktur; al, firuze ve yeşil yan yana parlar.',
   aksam: 'Akşam kızıllığı sahneyi tek bir sıcak tona bağlar; gündüzden gece ateşlerine geçilir.',
-  gece: 'Gece laciverdi zemini kapatır; göz varak fişeklere ve ışıklı figürlere gider.',
+  gece: 'Gece laciverdi göğü kapatır; göz açık renkli, ışıklı figürlere gider.',
 };
 
 // Kaynağın kısa adı: "Erdem 2023" gibi; künyenin ilk soyadı ve yılı

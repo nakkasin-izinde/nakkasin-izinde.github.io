@@ -116,7 +116,7 @@
 .atolye .at-vakit-sabah .at-vakit-gok{background:linear-gradient(#d7b98a,#ecd3a8 55%,#f6e4c4)}
 .atolye .at-vakit-gunduz .at-vakit-gok{background:linear-gradient(#c9a24a,#dcbd6e 55%,#ecd597)}
 .atolye .at-vakit-aksam .at-vakit-gok{background:linear-gradient(#26375e,#8c4b3f 45%,#c9683a 80%,#e7a35c)}
-.atolye .at-vakit-gece .at-vakit-gok{background:radial-gradient(circle at 76% 32%,#ecd590 0 7px,transparent 8px),radial-gradient(circle at 80% 26%,#120f16 0 7px,transparent 8px),url(../assets/atolye/doku-gece.webp) 20% 0/auto 140%}
+.atolye .at-vakit-gece .at-vakit-gok{background:radial-gradient(circle at 79% 27%,#192040 0 6px,transparent 7px),radial-gradient(circle at 76% 32%,#ecd590 0 7px,transparent 8px),radial-gradient(circle at 18% 30%,#f4e3b0 0 1.5px,transparent 2px),radial-gradient(circle at 34% 62%,#fff8e6 0 1px,transparent 1.6px),radial-gradient(circle at 52% 26%,#f4e3b0 0 1.5px,transparent 2px),radial-gradient(circle at 62% 70%,#fff8e6 0 1px,transparent 1.6px),radial-gradient(circle at 90% 66%,#f4e3b0 0 1.5px,transparent 2px),linear-gradient(#12142a,#2b3a63)}
 .atolye .at-vakit[aria-pressed="true"]{background:#fffaf0;border-color:var(--lacivert);box-shadow:inset 0 0 0 1px var(--lacivert)}
 
 /* sonuç */
@@ -274,4 +274,31 @@ html.tek-ekran .atolye[data-adim="4"] .at-masa{grid-template-columns:minmax(0,1f
 }
 @media (max-height:520px) and (min-width:600px){
   html.tek-ekran .atolye .at-duraklar{display:none}
+}
+
+/* ---------- atölye: sekiz zemin, figür bölümleri, indirme ---------- */
+.atolye .at-planlar{grid-template-columns:repeat(2,minmax(0,1fr))}
+.atolye .at-plan{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;row-gap:4px;min-height:0;padding:6px 6px 10px}
+.atolye .at-plan-resim{grid-row:auto;width:100%;height:auto;aspect-ratio:16/9}
+.atolye .at-plan .at-plan-resim{background-size:cover;background-position:center;background-repeat:no-repeat}
+.atolye .at-plan-deniz .at-plan-resim{background-image:url(../assets/atolye/zemin-deniz.webp)}
+.atolye .at-plan-kara .at-plan-resim{background-image:url(../assets/atolye/zemin-kara.webp)}
+.atolye .at-plan-hava .at-plan-resim{background-image:url(../assets/atolye/zemin-hava.webp)}
+.atolye .at-plan-avlu .at-plan-resim{background-image:url(../assets/atolye/zemin-avlu.webp)}
+.atolye .at-plan-bahce .at-plan-resim{background-image:url(../assets/atolye/zemin-bahce.webp)}
+.atolye .at-plan-otag .at-plan-resim{background-image:url(../assets/atolye/zemin-otag.webp)}
+.atolye .at-plan-rihtim .at-plan-resim{background-image:url(../assets/atolye/zemin-rihtim.webp)}
+.atolye .at-plan-salon .at-plan-resim{background-image:url(../assets/atolye/zemin-salon.webp)}
+.atolye .at-plan-ad{line-height:1.15}
+.atolye .at-katlar{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:3;margin:0 0 10px;padding:4px 0 8px;background:var(--at-panel-zemin,#efe3c3)}
+.atolye .at-kat{min-height:40px;padding:4px 12px;border:1px solid var(--cizgi);border-radius:20px;background:rgba(255,252,240,.7);color:var(--lacivert);font-family:var(--f-baslik);font-size:17px;font-weight:600}
+.atolye .at-kat[aria-pressed="true"]{background:var(--lacivert);border-color:var(--lacivert);color:var(--varak-acik)}
+.atolye .at-fig-kutu{scroll-margin-top:118px}
+.atolye .at-yorum .at-pano{margin:0 0 16px;border-top:0;padding-top:0}
+@media (max-width:860px){
+  .atolye .at-kat{min-height:44px;font-size:16px;padding:4px 12px;flex:none}
+  .atolye .at-katlar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;padding:2px 0 6px}
+  .atolye .at-katlar::after{content:"";flex:none;width:34px}
+  .atolye .at-adim[data-adim="1"]>h3,.atolye .at-adim[data-adim="1"]>.at-yon{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .atolye .at-fig-kutu{scroll-margin-top:62px}
 }

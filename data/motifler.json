@@ -30,7 +30,12 @@
  "planlar": {
   "deniz": "Sahnen suda geçiyor. Haliç'te hem gösteri hem de seyirciler kayıktadır.",
   "kara": "Sahnen meydanda geçiyor. Burası alayların geçtiği ve halkın toplandığı yerdir.",
-  "hava": "Sahnen gökte geçiyor. İp, fişek ve yıldız aynı göğü paylaşır."
+  "hava": "Sahnen gökte geçiyor. Fişek, leylek ve yıldız aynı göğü paylaşır.",
+  "avlu": "Sahnen saray duvarının önünde geçiyor. Duvar arkayı kapatır, göz öndeki figürlerde kalır.",
+  "bahce": "Sahnen bahçede geçiyor. Serviler sahneyi çerçeveler, havuz ortayı tutar.",
+  "otag": "Sahnen çadırların arasında geçiyor. Şenlik için kurulan çadırlar arkada sıralanır.",
+  "rihtim": "Sahnen su kıyısında geçiyor. Üstte kayıklar, altta iskeledeki kalabalık var.",
+  "salon": "Sahnen kemerli bir odada geçiyor. Kalabalık dışarıda kalır, burası meclis yeridir."
  },
  "vakitler": {
   "sabah": "Sabah, şenliğin yeni başladığı serin vakittir.",
@@ -212,6 +217,63 @@
     "ates"
    ],
    "minyatur": "101a yaprağının gece göğünde, fişeklerin arasında bir hilal görülür."
+  },
+  "ip": {
+   "tema": [
+    "huner"
+   ],
+   "minyatur": "Haliç minyatüründe ipler direklerin arasına gerilir; cambazlar suyun üstünden geçer."
+  },
+  "sazende": {
+   "tema": [
+    "bezm"
+   ],
+   "minyatur": "Sazendeler yere oturur, çalgılarıyla köçeklere eşlik eder.",
+   "kelime": "Sâz çalgı demektir; sâzende çalgı çalan kişidir."
+  },
+  "devletli": {
+   "tema": [
+    "kudret"
+   ],
+   "minyatur": "Uzun kaftanlı, büyük kavuklu devlet adamları ellerini önünde kavuşturup sırayla dizilir."
+  },
+  "icoglani": {
+   "tema": [
+    "kudret"
+   ],
+   "minyatur": "Saray görevlileri ayakta, padişahın ve devlet adamlarının çevresinde bekler."
+  },
+  "yeniceri": {
+   "tema": [
+    "kudret"
+   ],
+   "minyatur": "Ak başlıkları arkaya sarkan yeniçeriler hızlı adımlarla koşar."
+  },
+  "dev": {
+   "tema": [
+    "huner",
+    "ates"
+   ],
+   "minyatur": "Çiçekli kaftan giymiş iki dev kukla, fişekli salın üstünde yükselir."
+  },
+  "okuz": {
+   "tema": [
+    "tabiat",
+    "bezm"
+   ],
+   "minyatur": "Çiftçilerin geçişinde boyunduruğa koşulmuş iki öküz vardır."
+  },
+  "deve": {
+   "tema": [
+    "bezm"
+   ],
+   "minyatur": "Alayda süslü bir deve ve üstünde sürücüsü görülür."
+  },
+  "koc": {
+   "tema": [
+    "tabiat"
+   ],
+   "minyatur": "Kıvrık boynuzlu koçlar, su üstündeki gösterinin çatısında karşı karşıya durur."
   }
  }
 }

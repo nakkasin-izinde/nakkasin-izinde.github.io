@@ -2,13 +2,13 @@
 html.tanitim-acik{overflow:hidden}
 .tanitim{position:fixed;inset:0;z-index:380;display:grid;place-items:center;padding:16px;background:rgba(6,10,22,.94);opacity:0;transition:opacity .3s ease}
 .tanitim.gorun{opacity:1}
-.tn-ic{width:min(1120px,100%,calc((100dvh - 120px)*16/9))}
+.tn-ic{width:min(1120px,100%,calc((var(--gv) - 120px)*16/9))}
 .tanitim video{display:block;width:100%;aspect-ratio:16/9;background:#050a16;box-shadow:0 0 0 1px #c39a52,0 24px 60px -12px rgba(0,0,0,.8)}
 .tn-alt{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
 .tn-alt p{margin:0;font:italic 400 18px/1.4 var(--f-beyit,Georgia,serif);color:#f3e1bc}
 .tn-gec{flex:none}
 @media (max-width:640px){.tn-alt{flex-direction:column;text-align:center}}
-@media (max-height:480px){.tanitim{padding:8px}.tn-ic{width:min(100%,calc((100dvh - 72px)*16/9))}.tn-alt{margin-top:8px}.tn-alt p{font-size:15px}}
+@media (max-height:480px){.tanitim{padding:8px}.tn-ic{width:min(100%,calc((var(--gv) - 72px)*16/9))}.tn-alt{margin-top:8px}.tn-alt p{font-size:15px}}
 /* site adındaki i harfinin noktası (yazı tipi küçük boy i'yi noktasız çiziyor) */
 .noktali{position:relative;font-style:normal}
 .noktali::before{content:"";position:absolute;left:50%;top:.13em;width:.135em;height:.135em;border-radius:50%;background:currentColor;-webkit-text-fill-color:initial;transform:translateX(-50%)}
@@ -18,7 +18,7 @@ html.tanitim-acik{overflow:hidden}
 /* kapak: kitaptan taranan 21b yaprağı */
 .kapak{aspect-ratio:1080/1736}
 .kapak figcaption{margin-top:14px;font:400 14px/1.3 var(--f-govde,system-ui);color:#f3e1bc;text-align:center}
-@media (max-width:860px){.giris .kapak{width:min(58vw,27svh)!important}.kapak figcaption{margin-top:10px}}
+@media (max-width:860px){.giris .kapak{width:min(58vw,calc(var(--gv)*.27))!important}.kapak figcaption{margin-top:10px}}
 /* oyun hakkında */
 .gezinti.gz-kok .gz-tanit{margin:14px 0 0}
 .gezinti.gz-kok .gz-tanit summary{display:inline-block;padding:10px 2px;cursor:pointer;color:var(--varak-acik,#e8cf86);font-weight:600;text-decoration:underline;text-underline-offset:4px}

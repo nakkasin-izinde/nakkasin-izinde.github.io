@@ -29,12 +29,19 @@
 .gr-secim button[aria-pressed="true"],.gr-secim button[aria-expanded="true"]{background:var(--lacivert);color:var(--ahar)}
 .gr-kitap button:focus-visible,.gr-gez button:focus-visible{outline:2px solid #b5452c;outline-offset:3px}
 
-/* nazım / nesir: aynı satırlar iki düzende */
-.gr-kagit{position:relative;height:clamp(150px,30vh,270px);margin-bottom:16px;background:#fffaf0;border:1px solid #c39a52;outline:1px solid rgba(195,154,82,.55);outline-offset:3px}
-.gr-kagit i{position:absolute;height:5px;border-radius:3px;background:var(--lacivert);left:var(--nx);top:var(--ny);width:var(--nw);transition:left .6s cubic-bezier(.3,.7,.2,1) var(--g),top .6s cubic-bezier(.3,.7,.2,1) var(--g),width .6s cubic-bezier(.3,.7,.2,1) var(--g),background-color .6s}
-.gr-kagit i::after{content:"";position:absolute;right:0;top:0;width:15%;height:100%;border-radius:3px;background:#b5452c;opacity:0;transition:opacity .5s}
-.gr-duzen[data-hal="nazim"] .gr-kagit i.kafiye::after{opacity:1}
-.gr-duzen[data-hal="nesir"] .gr-kagit i{left:var(--dx);top:var(--dy);width:var(--dw);background:var(--lacivert)}
+/* nazım / nesir: aynı kâğıtta gerçek beyitler ve gerçek düz yazı */
+.gr-kagit{display:grid;container-type:inline-size;margin-bottom:16px;background:#fffaf0;border:1px solid #c39a52;outline:1px solid rgba(195,154,82,.55);outline-offset:3px}
+.gr-ornek{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:14px 16px 10px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.gr-duzen[data-hal="nazim"] .gr-nazim,.gr-duzen[data-hal="nesir"] .gr-nesir{opacity:1;visibility:visible}
+.gr-siir{align-self:center;max-width:100%}
+.gr-beyit{position:relative;margin:0 0 .75em;padding-left:1.7em;font:italic 500 15px/1.45 var(--f-beyit);font-size:clamp(12px,3.75cqw,20px);color:var(--lacivert)}
+.gr-beyit i{position:absolute;left:0;top:50%;translate:0 -50%;width:1.35em;height:1.35em;border:1px solid #c39a52;border-radius:50%;font:600 .78em/1.3em var(--f-govde);text-align:center;color:#8a6a24}
+.gr-beyit span{display:block;white-space:nowrap}
+.gr-kagit b.kaf,.gr-aciklama b.kaf{color:#b5301c;font-weight:700}
+.gr-kagit b.red,.gr-aciklama b.red{color:#2456a8;font-weight:700}
+.gr-duzen[data-hal="nazim"] .gr-beyit{animation:gr-soz .45s ease var(--g) backwards}
+.gr-duz{margin:0;font:400 17px/1.55 var(--f-beyit);font-size:clamp(14px,3.5cqw,18.5px);text-align:justify;hyphens:auto;color:var(--murekkep)}
+.gr-ornek .gr-kunye{margin:6px 0 0;font-size:13.5px;text-align:right}
 
 /* seci */
 .gr-alinti{margin:0;font:italic 400 clamp(20px,2vw,29px)/1.6 var(--f-beyit);color:var(--murekkep);text-wrap:pretty}
@@ -107,11 +114,11 @@
   .gr-sayfa{overflow:visible;padding:20px 20px 0}
   .gr-sayfa.sag{padding:10px 20px 24px}
   .gr-sayfa h3{font-size:27px}
-  .gr-kagit{height:150px}
   .gr-karsi{height:auto;width:min(100%,330px)!important}
   .gr-ok{padding:6px 14px}
   .gr-gez li button{width:32px}
 }
+@media (max-width:420px){.gr-gez{gap:6px;padding:0 2px}.gr-gez ol{gap:0}.gr-gez li button{width:23px}.gr-ok{padding:6px 11px;white-space:nowrap}}
 @media (max-width:420px){.gr-gez .ileri{font-size:0}.gr-gez .ileri::after{content:"Sonraki";font-size:16px}}
 @media (min-width:821px) and (max-height:560px){
   .gr-sayfa{padding:12px 26px}
@@ -119,7 +126,7 @@
   .gr-karsi{height:auto;width:min(100%,250px)!important}
   .gr-gez li button,.gr-ok{height:38px;min-height:38px}
 }
-@media (prefers-reduced-motion:reduce){.gr-yaprak,.gr-aciklama,.gr-sade{animation:none!important}.gr-kagit i{transition:none}}
+@media (prefers-reduced-motion:reduce){.gr-yaprak,.gr-aciklama,.gr-sade{animation:none!important}.gr-beyit{animation:none!important}}
 
 /* bölüm içinde anahtar sayacı görev şeridinin üstüne binmesin: şerit zaten aynı bilgiyi verir */
 html.tek-ekran .ust-anahtar{display:none}

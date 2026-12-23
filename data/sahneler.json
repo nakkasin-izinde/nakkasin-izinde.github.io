@@ -58,23 +58,17 @@
     "Kılıçlarını havaya kaldıran cambaz, dengesini bir an bile bozmuyor.",
     "Aşağıda balıklar bile bu şenliği seyre çıkmış gibi."
    ],
-   "aciklama": {
-    "tarihi": "Gündüz, Haliç'in sularında bir ip cambazlığı gösterisi. Hangi güne ait olduğunu gösteren bir kaynak bulamadık.",
-    "mekan": "Su, düz bir turkuaz zemin olarak çizilmiş; ipler sayfayı katlara ayırır. Uzaktaki kişiler küçülmez, bu yüzden her şey açıkça görünür.",
-    "figurler": "Sağ üstteki teknede devletin ileri gelenleri oturuyor. İplerde çalpara çalan, kılıçla denge kuran ve araba süren cambazlar var. Ortadaki şapkalı kişiler bize göre yabancı seyircilerdir (yorum).",
-    "senlik": "Cambazlık, düğünlerin en sevilen gösterisidir. Sûrnâme bu hüneri nesirle anlatır, minyatür gözle gösterir."
-   },
    "noktalar": [
     {
      "x": 0.17,
      "y": 0.32,
-     "etiket": "Çalparalarla ip üstünde dans eden cambazlar",
+     "etiket": "İp üstünde oynayan iki rakkas",
      "kart": 7
     },
     {
      "x": 0.41,
      "y": 0.57,
-     "etiket": "İp üstünde at arabası",
+     "etiket": "İp üstünde yürüyen araba: “talika”",
      "kart": 10
     },
     {
@@ -86,7 +80,7 @@
     {
      "x": 0.77,
      "y": 0.22,
-     "etiket": "Teknedeki devlet erkânı",
+     "etiket": "Kalyondan izleyen Sadrazam",
      "kart": 3
     },
     {
@@ -98,7 +92,7 @@
     {
      "x": 0.74,
      "y": 0.87,
-     "etiket": "Seyircilerle dolu gemi",
+     "etiket": "“Şayka” denilen donanma gemisi",
      "kart": 8
     },
     {
@@ -110,7 +104,7 @@
     {
      "x": 0.86,
      "y": 0.06,
-     "etiket": "Kıyıdaki yapı",
+     "etiket": "Tersane gözleri",
      "kart": 13
     }
    ],
@@ -122,7 +116,20 @@
     11,
     13,
     14
-   ]
+   ],
+   "kitap": {
+    "gun": "Yedinci gün",
+    "baslik": "Düğünün yedinci gününde Aynalıkavak Sarayı önünde denizde gerçekleştirilen gündüz gösterileri",
+    "giris": [
+     "Yedinci gün, şenlik boyunca yapılan gösteriler içinde en göz alıcı ve ilgi çekici gösterilerin yapıldığı gündür. Ayrıca gündüz gösterileri iki ayrı mekânda yapılmıştır. İlk gösterilerin yeri Haliç'te Aynalıkavak Sahilsarayı'nın önleridir. Denizde yapılan şaşırtıcı gösterileri Okmeydanı'nda karada yapılan gösteriler izlemiştir. Bu gösterileri harem mensupları da kafesli köşkün pencere kafeslerinin ardından seyretmişlerdir.",
+     "Görüldüğü gibi, Levnî iki sayfalık bu minyatürde kenarlara yerleştirdiği ayrıntılı ve çok canlı figürlerle bir çerçeve oluşturmuş, yerleştireceği az sayıda figür için ortada büyük bir boşluk bırakarak âdeta herkesin rahatlıkla görebileceği geniş bir sahne hazırlamıştır. Bu kompozisyon çok ilgi çekici ve aynı zamanda ustalıkla hazırlanmış hayret verici gösterileri ön plana çıkarma düşüncesine dayanıyor olmalıdır."
+    ],
+    "metin": [
+     "Levhanın sağ üst kısmında, Kapudane kalyonu ve gösterileri buradan izleyen Sadrazam görülüyor. Yanında damadı Tevkiî Mustafa Paşa bulunmaktadır. Daha sonra gelen Anadolu Kazaskeri Seyyid Abdullah Efendi de onların yanındadır. Vehbî'nin nakline göre, diğer vezirler de bu sırada kalyonlarda oturmaktadırlar. Sağ alt köşede görülen “şayka” denilen donanma gemisidir. Sadrazam'ın oturmakta olduğu kalyonun ardında Tersane gözleri ve sol üst köşede sarayın giriş kapısı ile duvarın iç kısmında saray binaları görülür.",
+     "Bu sahnenin ortasında “talika” denilen kırmızı çuha kaplı, yeşil tekerlekli bir araba yer almıştır. Bu araba eski mimar İbrahim'in bir buluşudur. İçinde feraceli, yaşmaklı, ayna yelpazeli bir kukla oturmakta; araba, üzerindeki koçaşın [sürücüsünün] kamçıyla dehlediği bir at tarafından çekilmektedir. Tekerlekleri paralel iki ip üzerinde dönen bu araba iskeleden hareket eder, şaykaya varır, oradan Delibalta kalyonuna ulaşır; sonra geri geri gelmek suretiyle yeniden iskeleye döner. Bunun için Aynalıkavak İskelesi kıyısındaki çınar ağacına, oradan iskeleye yakın şayka direğine, oradan Delibalta kalyonuna, oradan da Fener İskelesi'nde karada bir yere iki sıra halat çekilmiş ve sıkıca bağlanmıştır.",
+     "Arabanın üst kısmında iki rakkas görülmektedir. Bunlar, karşı sayfadakilerle birlikte sahilden çekilip Delibalta kalyonunun serenine bağlanmış halatlar üzerinde oynamaktadır. Bunun nasıl olduğunu Vehbî bütün ayrıntılarıyla anlatmıştır."
+    ]
+   }
   },
   {
    "id": "kale",
@@ -134,32 +141,26 @@
     "Gece iniyor; gök laciverdî bir perde gibi gerili.",
     "İki ateşçi uzun sırıklarıyla fişek iskelesini tutuşturuyor.",
     "Toplarla donanmış ak kale maketi sırasını bekliyor; tepesinde bir leylek nöbette.",
-    "Yerde çok başlı bir ejderha, karanlığın içinden kıpırdanıyor.",
+    "Yerde yedi başlı bir ejderha, karanlığın içinden kıpırdanıyor.",
     "Tepedeki seyirciler parmaklarıyla gösteriyor: işte şimdi başlıyor!"
    ],
-   "aciklama": {
-    "tarihi": "Gece gösterilerinin çoğu Tersane Sarayı'nda yapıldı. Bu yaprakta fişekli ve maketli bir gece gösterisi var, ancak hangi gece olduğunu gösteren bir kaynak bulamadık.",
-    "mekan": "Koyu gece zemininde açık renkli figürler parlar. Üstte seyirciler, ortada kale ile fişek iskelesi, altta ejderha yer alır.",
-    "figurler": "İki ateşçi fişek iskelesini tutuşturuyor. Kalenin tepesinde bir leylek, altta çok başlı bir ejderha var. Torba taşıyan iki kişinin kim olduğunu doğrulayamadık.",
-    "senlik": "Ateşle canlanan maketler şenliğin en merak edilen bölümüdür. Vehbî, atılan fişekleri türü ve sayısıyla tek tek sayar."
-   },
    "noktalar": [
     {
      "x": 0.74,
      "y": 0.52,
-     "etiket": "Toplu kale maketi",
+     "etiket": "“Efrâsiyâb'ın türbesi” adlı ateş ocağı",
      "kart": 6
     },
     {
      "x": 0.8,
      "y": 0.18,
-     "etiket": "Kalenin tepesindeki leylek",
+     "etiket": "Leylek görünümündeki fişek",
      "kart": 6
     },
     {
      "x": 0.38,
      "y": 0.61,
-     "etiket": "Piramit biçimli fişek iskelesi",
+     "etiket": "Çadır biçimindeki fişek: “ukbe”",
      "kart": 12
     },
     {
@@ -171,7 +172,7 @@
     {
      "x": 0.36,
      "y": 0.85,
-     "etiket": "Çok başlı ejderha maketi",
+     "etiket": "Yedi başlı ejder fişeği",
      "kart": 10
     },
     {
@@ -186,7 +187,15 @@
     10,
     11,
     12
-   ]
+   ],
+   "kitap": {
+    "baslik": "Düğünün ikinci gününün gecesinde Okmeydanı'nda yapılan fişek gösterileri",
+    "metin": [
+     "Tabloyu tamamlayan ikinci levhada Levnî, Sultan'ın önünde yapılan fişek gösterilerini tasvir etmiştir. Bunlardan en önemlisi “Efrâsiyâb'ın türbesi” adı verilen, içi bin iki yüz kadar rengârenk fişekle dolu ateş ocağıdır. Çatısının tepesinde uçmaya hazır kanat açmış leylek görünümünde bir fişek bulunmaktadır. Gagası barutla tutuşturulduğunda “lak, lak” diye sesler çıkararak yanmaya başlamış, bu sırada hâsıl olan gülünç tablo ortalığı şenlendirmiştir.",
+     "Bunun yanında görülen çadır biçimindeki fişek “ukbe” adlı ateş ocağıdır. Vehbî'nin tasvirine göre, sekiz yüz kadar rengârenk fişekle süslenip donatılmıştır. Eteğinden tutuşturulduğunda bir ışık çadırına dönmüş, içinden fırlayan havâî fişekler göğe yükselmiştir.",
+     "Nihayet sahnenin önünde yedi başlı ejder görünümündeki fişeğe yer verilmiştir. Ateşlenen bu fişek havanın sağladığı hareketlenmeyle bir o yana, bir bu yana yönelmiş, bu arada atılıp hızlanarak ağızlarını açıp alevden oluşan dillerini uzatmış ve seyircilere korkulu anlar yaşatmıştır."
+    ]
+   }
   },
   {
    "id": "fil",
@@ -201,35 +210,29 @@
     "Fişeklerle donanmış bir adam, omzundaki tahtayla alayın ortasında duruyor.",
     "Her yandan yükselen ışıklar karanlığı bir anlığına gündüze çeviriyor."
    ],
-   "aciklama": {
-    "tarihi": "Hilalli ve yıldızlı bir gecede fişekli maketler görülüyor. Hangi gece olduğunu ve filin gerçek mi maket mi olduğunu gösteren bir kaynak bulamadık.",
-    "mekan": "Gece yalnızca üstteki koyu şeritle gösterilmiş. Zemin açık yeşil olduğu için her figür kolayca seçilir.",
-    "figurler": "Sırtında kırmızı bir köşk taşıyan bir fil, altı köşeli yıldızlarla süslü bir köşk maketi ve sırtında fişekli bir tahta taşıyan bir adam görülüyor.",
-    "senlik": "Fişekler maketlere yerleştirilerek gösteriye dönüşür. Vehbî, bir kale maketini hortumuyla çekiyormuş gibi yapan maket bir fili de anlatır."
-   },
    "noktalar": [
     {
      "x": 0.2,
      "y": 0.37,
-     "etiket": "Altı köşeli yıldızlı köşk maketi",
+     "etiket": "Yeşil kubbeli köşk",
      "kart": 2
     },
     {
      "x": 0.63,
      "y": 0.79,
-     "etiket": "Sırtında köşk taşıyan fil",
+     "etiket": "Tersanelilerin yaptığı fil",
      "kart": 6
     },
     {
      "x": 0.69,
      "y": 0.5,
-     "etiket": "Fişeklerle donatılmış figür",
+     "etiket": "Kaftanı tutuşmuş adam",
      "kart": 12
     },
     {
      "x": 0.24,
      "y": 0.72,
-     "etiket": "Fişekli oval çerçeve",
+     "etiket": "Bostan kuyusu dolabı biçiminde fişek",
      "kart": 10
     },
     {
@@ -251,12 +254,22 @@
     10,
     11,
     12
-   ]
+   ],
+   "kitap": {
+    "giris": [
+     "[…] yanıcı maddeden imal edilmiş ve içleri fişeklerle dolu maket fişeklerle düğün alanına eşsiz bir görünüm kazandırılmıştı. Bunların her birine ateş verilir, yanmaya başladıklarında saçtıkları renkli ışıklarla ortaya inanılmaz görüntüler çıkar. Levnî, Vehbî'nin uzun uzun tasvir ettiği bu fişeklerin ve bunlarla yapılan gösterilerin bir kısmını kompozisyona dahil etmiştir."
+    ],
+    "metin": [
+     "Resmin üst yanında yeşil kubbeli köşk, onun yanında içinden püskürme ve kestane fişekleri savrulan bir çadır fişeği görülmektedir. Bunların hemen yanında kaftanı ve başlığı tutuşmuş biri vardır, boynuna geçirilmiş tabla da yanmaktadır. Vehbî'nin anlattığına göre, bu gösteriyi Cebeciler Ocağı hazırlamıştır. Bir adamın üzerine çeşit çeşit fişeklerden yapılmış bir aba kaftan, başına da bir tahta külah giydirilmiştir. Sultan'ın önünden geçerken kaftanın eteği tutuşturulur ve adam kıvılcım gibi oraya buraya sıçramaya başlar.",
+     "Altta sağda görülen fil ise Tersaneliler tarafından yapılmıştır. Üzerine yerleştirilmiş köşk içinde fil sürücüsü kılığında üç kişi oturmaktadır. Hortumunda maytap, çiçekli ve daha başka çeşit çeşit fişekler bulunmaktadır. Meydanda bir süre gezinir ve sonra hortumundan kıvılcımlar saçarak ortalığı şenlendirir.",
+     "Filin ardında görülen bostan kuyusu dolabı biçiminde düzenlenmiş bir fişektir. Hızla dönmekte ve kovaları su yerine kıvılcım saçmaktadır."
+    ]
+   }
   },
   {
    "id": "mehter",
-   "ad": "Köşk Önünde Mehter",
-   "yaprak": null,
+   "ad": "Döner Kale ve Mehter",
+   "yaprak": "113a",
    "sayfa": null,
    "muzik": "mehter",
    "hikaye": [
@@ -266,17 +279,11 @@
     "Bir ateşçi uzun sırığıyla kalenin fişeklerini tutuşturuyor.",
     "Ses ile ışık aynı anda patlıyor; şenlik suyun kıyısında çoğalıyor."
    ],
-   "aciklama": {
-    "tarihi": "Bu renkli baskıyı ekibimiz verdi. Yaprak bilgisi olmadığı için hangi güne ait olduğu bilinmiyor. Sahnede köşkten izlenen bir mehter ve fişekli bir kale maketi var.",
-    "mekan": "Üstte kafesli bir seyir köşkü, altta çitle çevrili bir gösteri alanı var. Bu alan su üstünde kurulmuş bir platform olabilir (yorum).",
-    "figurler": "Köşkteki kürk yakalı iri kişi büyük olasılıkla padişahtır (yorum). Aşağıda mehterler çalıyor, sağda ateşçiler kaleyi yakıyor.",
-    "senlik": "Mehter şenliğin sesidir. Vehbî, padişahın kösünün gümbürtüsünün göğün doruğuna yükseldiğini yazar."
-   },
    "noktalar": [
     {
      "x": 0.31,
      "y": 0.25,
-     "etiket": "Köşkte oturan padişah ve erkânı",
+     "etiket": "Gösteriyi izleyen Sultan",
      "kart": 3
     },
     {
@@ -288,13 +295,13 @@
     {
      "x": 0.3,
      "y": 0.8,
-     "etiket": "Davul ve zurnalarıyla mehter takımı",
+     "etiket": "Saldaki mehter takımı",
      "kart": 4
     },
     {
      "x": 0.8,
      "y": 0.74,
-     "etiket": "Fişeklerle donatılmış kale maketi",
+     "etiket": "Döner kale maketi",
      "kart": 6
     },
     {
@@ -323,38 +330,39 @@
     10,
     12,
     13
-   ]
+   ],
+   "kitap": {
+    "baslik": "Haliç'te gece gösterileri",
+    "metin": [
+     "Sultan iki şehzadesiyle sallardaki gösterileri seyretmektedir. Önde görülen sal önceki gecelerde geçen sallardan farklı bir saldır. Üzerinde, giriş ve çıkışları hendekli ve çarkıfelek fişekleriyle düşmana karşı emniyete alınmış bir döner kale vardır.",
+     "Vehbî'nin anlattığına göre, önce havâî ve diğer fişekleri ateşlenir, ardından baruthanesine ateş verilir, burçları ve duvarları tutuşturulur. Salın içinde bir mehter takımı görülmektedir."
+    ]
+   }
   },
   {
    "id": "merdiven",
    "ad": "Köşkte Altın Saçısı",
-   "yaprak": "17b",
+   "yaprak": "174b",
    "sayfa": 423,
    "muzik": "saray",
    "hikaye": [
     "Kubbeli köşkün beyaz zemininde altınlar parlıyor.",
-    "Perdelerin ardından saçılan sikkeler, yere yağmur taneleri gibi dökülüyor.",
+    "Sultan'ın saçtığı sikkeler, yere yağmur taneleri gibi dökülüyor.",
     "Sivri başlıklı gençler diz çöküp avuç avuç topluyor.",
     "Ayakta bekleyenler ellerindeki taslarla sessizce sıralarını gözlüyor.",
     "Şenlikte cömertlik de bir gösteridir: sevinç, altınla paylaşılır."
    ],
-   "aciklama": {
-    "tarihi": "Saray düğünlerinde halka para saçılırdı. Bir doktora tezi, padişahın Enderun'a altın saçtığı bir sahneden söz eder. 17b yaprağının o anı gösterdiğini düşünüyoruz, ancak doğrulayamadık (yorum).",
-    "mekan": "Solda çardaklı bir bahçe, sağda kubbeli bir köşk var. Köşkün içi ve dışı aynı anda görünür; zemin saçılan paralar için boş bırakılmış.",
-    "figurler": "Ayaktaki kişiler altın başlıklı ve renkli kaftanlıdır. Sol altta üç kişi yerden para topluyor, perdenin ardından bakanlar da var.",
-    "senlik": "Saçı, sevincin armağanla paylaşılmasıdır. Kıyafetlerin renkleri de saraydaki makamları gösterir."
-   },
    "noktalar": [
     {
      "x": 0.14,
      "y": 0.72,
-     "etiket": "Yere saçılmış altınları toplayanlar",
+     "etiket": "Sultan'ın saçtığı altınları kapışanlar",
      "kart": null
     },
     {
      "x": 0.71,
      "y": 0.15,
-     "etiket": "Kubbeli saray köşkü",
+     "etiket": "Bağdat Köşkü",
      "kart": 13
     },
     {
@@ -366,7 +374,7 @@
     {
      "x": 0.43,
      "y": 0.6,
-     "etiket": "Altın başlıklı, renkli kaftanlı saraylılar",
+     "etiket": "Saf tutmuş enderunlular",
      "kart": 3
     },
     {
@@ -378,21 +386,27 @@
     {
      "x": 0.87,
      "y": 0.55,
-     "etiket": "Perdenin ardında oturan figür",
+     "etiket": "Kapı önündekiler",
      "kart": 3
     }
    ],
    "kartlar": [
     3,
     13
-   ]
+   ],
+   "kitap": {
+    "metin": [
+     "Dört şehzade özel olarak hazırlanmış odada görülür. Burası taşlığın bir yanında, sünnet odasının tam karşısında bulunan Bağdat Köşkü'dür. Her biri sorguçlu sayvanlar içindeki döşeklerde yatmaktadır.",
+     "Sadrazam kapı önünde Cerrahbaşı ile konuşur durumda resmedilmiştir. Oda önünde bir grup enderunlu ile Silâhdar Ağa saf tutmuştur. Birkaç enderunlu Sultan'ın saçtığı altınları kapışmaktadır."
+    ]
+   }
   }
  ],
  "anlatim_halic": "Efendim, Haliç'te öyle bir şenlik ki gemi direklerine gerilen iplerde cambazlar yürür, at arabası bile yol alır; seyreden hayran kalır!",
  "hakkimizda": {
   "amac": "Divan edebiyatı çoğu zaman şiirden ibaret görülür; soyut ve hayattan uzak sanılır. Biz onu nesir yönüyle tanıtmak ve somutlaştırmak istedik. Bunun için Sûrnâme-i Vehbî'yi ve Levnî'nin minyatürlerini göze, kulağa ve ele hitap eden bir e-öğrenme ortamına dönüştürdük.",
   "yontem": "Sahneleri çözümledik, kavramları kartlara aktardık. Minyatürleri hareket ve sesle canlandırdık, içinde gezilebilen bir oyuna dönüştürdük.",
-  "yapay_zeka": "Yapay zekâ kullandık ve bunu açıkça belirtiyoruz. Haliç videosunu ekibimiz yapay zekâ destekli bir araçla hareketlendirdi; anlatımı ElevenLabs ile seslendirildi. Videonun ikinci yarısında görülen bugünkü biçimli ay-yıldızlı bayrak minyatürün aslında yoktur; onu yapay zekâ eklemiştir. Diğer sahneler kodla, hareket ve ışık efektleriyle canlandırıldı. Sitenin ve oyunun kodunun büyük bölümünü, 3B Oyun’un Blender modellerini, oyundaki görev ve konuşmaların taslağını, Nakkaş Sensin’deki yeni figürlerin kesimini ve tanıtım videosunu Claude (Anthropic) ile hazırladık. Müziklerin çoğu dönemin besteleridir; açık lisanslı notalardan, tarayıcıda kodla seslendiriliyor. Üç parça ise gerçek kayıttır. Anket ifadelerinin düzenlenmesinde de Claude’dan yararlandık; ifadeleri ekip ve danışman kontrol etti. Sahne açıklamalarında ve kaynak taramasında yapay zekâdan yardım aldık, doğrulayamadıklarımızı 'yorum' diye işaretledik."
+  "yapay_zeka": "Yapay zekâ kullandık ve bunu açıkça belirtiyoruz. Haliç videosunu ekibimiz yapay zekâ destekli bir araçla hareketlendirdi; anlatımı ElevenLabs ile seslendirildi. Videonun ikinci yarısında görülen bugünkü biçimli ay-yıldızlı bayrak minyatürün aslında yoktur; onu yapay zekâ eklemiştir. Diğer sahneler kodla, hareket ve ışık efektleriyle canlandırıldı. Sitenin ve oyunun kodunun büyük bölümünü, 3B Oyun’un Blender modellerini, oyundaki görev ve konuşmaların taslağını, Nakkaş Sensin’deki yeni figürlerin kesimini ve tanıtım videosunu Claude (Anthropic) ile hazırladık. Müziklerin çoğu dönemin besteleridir; açık lisanslı notalardan, tarayıcıda kodla seslendiriliyor. Üç parça ise gerçek kayıttır. Anket ifadelerinin düzenlenmesinde de Claude’dan yararlandık; ifadeleri ekip ve danışman kontrol etti. Nakış Rehberi’ndeki sahne açıklamaları Tulum’un (2021) kitabından aynen alınmıştır. Kaynak taramasında yapay zekâdan yardım aldık, doğrulayamadıklarımızı 'yorum' diye işaretledik."
  },
  "kaynakca": [
   {

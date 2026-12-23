@@ -1,6 +1,7 @@
 /* Nakkaşın İzinde — tasarım dili (ortak). Tüm bölümler bu değişkenleri kullanır. */
 /* yazı tipleri index.html içinde doğrudan bağlanır (sıra beklemesin) */
 :root{
+  --gv:100vh;              /* görünen ekran boyu; eski tarayıcıda js/app.js ölçer */
   color-scheme:dark;
   /* Renkler: Levnî paleti + ekibin kart tasarımı (lacivert zemin, âhar kâğıt, varak altın) */
   --lacivert:#1c2c52;      /* ana zemin: gece lacivert (kart tasarımındaki zemin) */
@@ -35,3 +36,4 @@
 /* Cetvel: minyatür çerçevesi gibi çift altın çizgi (kartlar ve resimler için) */
 .cetvel{position:relative;border:2px solid var(--varak);outline:1px solid var(--varak);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@supports (height:1dvh){:root{--gv:100dvh}}

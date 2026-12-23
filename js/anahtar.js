@@ -8,7 +8,7 @@ const AD = { girizgah: 'Girizgâh', hareketli: 'Canlı Nakış', sahneler: 'Nak�
 const GOREV = {
   girizgah: 'Beş yaprağı oku, sonda resmi aç',
   hareketli: 'Haliç videosunu sonuna kadar izle',
-  sahneler: 'Dört minyatürün sayfasını da aç',
+  sahneler: 'Beş minyatürün sayfasını da aç',
   kartlar: 'Altı kavram kartını çevir',
   atolye: 'Sahneni kur, yorum adımına gel',
   gezinti: 'Ejderhayı ney ezgisiyle sakinleştir, ışıktan geçip eve dön',

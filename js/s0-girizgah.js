@@ -7,11 +7,13 @@ const ses = (ad, o) => { try { audio.sfx(ad, o); } catch (e) {} };
 
 let kok, no = 0, gorulen = new Set(), acildi = false;
 
-// yazı satırlarının yerini tutan çizgiler: nazımda alt alta iki dizelik beyitler, nesirde kesintisiz satırlar
-const SATIR = Array.from({ length: 10 }, (_, i) => {
-  const alt = i % 2, beyit = i >> 1, son = i === 9, kafiye = i === 0 || alt; // gazelde ilk beytin iki dizesi, sonra her beytin ikinci dizesi kafiyelidir
-  return `<i${kafiye ? ' class="kafiye"' : ''} style="--nx:20%;--ny:${5 + beyit * 19.4 + alt * 7.4}%;--nw:60%;--dx:4%;--dy:${6 + i * 9.4}%;--dw:${son ? 46 : 92}%;--g:${i * 28}ms"></i>`;
-}).join('');
+// 1. yaprağın örnekleri: gerçek bir gazelin ilk üç beyti (aa, ba, ca) ve Vehbî'den düz yazı bir parça
+const KR = (bas, kaf, redif = 'maz mı') => `${bas}<b class="kaf">${kaf}</b><b class="red">${redif}</b>`;
+const SIIR = [
+  ['Beni candan usandırdı cefâdan yâr ' + KR('us', 'an'), 'Felekler yandı âhımdan murâdım şem’i ' + KR('y', 'an')],
+  ['Kamu bîmârına cânân devâ-yı derd eder ihsân', 'Niçin kılmaz bana dermân beni bîmâr ' + KR('s', 'an')],
+  ['Şeb-i hicrân yanar cânım döker kan çeşm-i giryânım', 'Uyarır halkı efgânım kara bahtım ' + KR('uy', 'an')],
+].map(([a, b], i) => `<p class="gr-beyit" style="--g:${i * 110}ms"><i aria-hidden="true">${i + 1}</i><span>${a}</span><span>${b}</span></p>`).join('');
 
 const NELER = [
   ['esnaf-2', 'Esnaf alayları', 'Esnaf, hünerini göstererek padişahın önünden alay hâlinde geçer.'],
@@ -29,7 +31,7 @@ const SAYI = [
 ];
 
 function yapraklar(alinti) {
-  const seci = alinti('kos-nevbet'), fil = alinti('fil-kale');
+  const seci = alinti('kos-nevbet'), fil = alinti('fil-kale'), duz = alinti('carkifelek');
   // sesi birbirine benzeyen sözler: aynı renk, aynı çift
   // cümlenin her kelimesi dokunulabilir; ses eşleri aynı numarayı taşır
   const es = { 'lûle': 1, 'gulgule': 1, 'şâhî': 2, 'pâdişâhî': 2, 'âsmâna': 3, 'Keyvân’a': 3 }, gecen = new Set();
@@ -42,8 +44,10 @@ function yapraklar(alinti) {
     { ad: 'Yalnızca şiir mi?',
       sol: `<p>Divan edebiyatı deyince çoğumuzun aklına aruz ve beyit gelir. 164 lise öğrencisiyle yapılan bir araştırmada da en çok verilen cevap bu olmuş: yüzde 32,9.</p>
         <p>Oysa Divan edebiyatının iki kanadı var: <b>nazım</b> ve <b>nesir</b>. Biz bu sitede daha az bilinen kanadın, nesrin peşindeyiz.</p>`,
-      sag: `<div class="gr-duzen" data-hal="nazim"><div class="gr-kagit" aria-hidden="true">${SATIR}</div>
-        <div class="gr-secim" role="group" aria-label="Yazı düzeni"><button type="button" data-hal="nazim" aria-pressed="true">Nazım</button><button type="button" data-hal="nesir" aria-pressed="false">Nesir</button></div>
+      sag: `<div class="gr-duzen" data-hal="nazim"><div class="gr-kagit">
+          <div class="gr-ornek gr-nazim"><div class="gr-siir">${SIIR}</div><p class="gr-kunye">Fuzûlî, gazelinden üç beyit (16. yüzyıl)</p></div>
+          <div class="gr-ornek gr-nesir"><p class="gr-duz">${duz.metin || ''}</p><p class="gr-kunye">Vehbî, Sûrnâme, s. ${duz.sayfa || ''} (bugünkü dile aktarım)</p></div></div>
+        <div class="gr-secim" role="group" aria-label="Yazı düzeni"><button type="button" data-hal="nazim" aria-pressed="true">Nazım (şiir)</button><button type="button" data-hal="nesir" aria-pressed="false">Nesir (düz yazı)</button></div>
         <p class="gr-aciklama" aria-live="polite"></p></div>` },
     { ad: 'Nesrin de bir sesi var',
       sol: `<p>Nesir, cümle cümle ilerleyen düz yazıdır; ölçüye bağlı değildir. Bu yüzden bir olayı, kişileri ve yeri uzun uzun anlatabilir.</p>
@@ -86,8 +90,8 @@ export function mount(el, v) {
       <button type="button" class="gr-ok ileri">Sonraki yaprak</button></nav>`;
 
   // 1. yaprak: nazım / nesir
-  const duzen = $('.gr-duzen', el), soz = { nazim: 'Nazım dizelerle kurulur. Alt alta iki dize bir beyit eder; dizeler aynı ölçüdedir, renkli uçlar kafiyeyi gösterir. Gazel ve kaside böyle yazılır.', nesir: 'Nesir cümlelerle akar; satır dolunca alt satıra geçer. Tarihler, seyahatnameler ve bizim Sûrnâme böyle yazılmıştır.' };
-  const halYaz = h => { duzen.dataset.hal = h; $$('.gr-secim button', duzen).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hal === h))); $('.gr-aciklama', duzen).textContent = soz[h]; };
+  const duzen = $('.gr-duzen', el), soz = { nazim: 'Nazım, yani şiir, dizelerle kurulur. Alt alta iki dize bir beyit eder ve dizelerin ölçüsü aynıdır. Dize sonundaki <b class="kaf">kırmızı</b> sesler kafiye, <b class="red">mavi</b> tekrarlar rediftir.', nesir: 'Nesir, yani düz yazı, cümlelerle akar; satır dolunca alt satıra geçer. Dize, beyit ve ölçü yoktur. Tarihler, seyahatnameler ve bizim Sûrnâme böyle yazılmıştır.' };
+  const halYaz = h => { duzen.dataset.hal = h; $$('.gr-secim button', duzen).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hal === h))); $('.gr-aciklama', duzen).innerHTML = soz[h]; $('.gr-nazim', duzen).setAttribute('aria-hidden', String(h !== 'nazim')); $('.gr-nesir', duzen).setAttribute('aria-hidden', String(h !== 'nesir')); };
   $$('.gr-secim button', duzen).forEach(b => b.addEventListener('click', () => { halYaz(b.dataset.hal); ses('kalem', { gain: 0.1 }); ses('tik', { gain: 0.1 }); })); halYaz('nazim');
   // 2. yaprak: seci
   const seci = $('.gr-seci', el), sd = $('[data-is="sade"]', seci);

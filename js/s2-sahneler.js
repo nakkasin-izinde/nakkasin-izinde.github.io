@@ -2,8 +2,8 @@
 import audio from './audio.js';
 import { reduced, kosebentSVG } from './fx.js';
 
-const SIRA = ['merdiven', 'halic', 'fil', 'kale'];
-const BASLIK = [['tarihi', 'Tarihî arka plan'], ['mekan', 'Mekân'], ['figurler', 'Figürler'], ['senlik', 'Şenlikteki yeri']];
+const SIRA = ['merdiven', 'halic', 'fil', 'kale', 'mehter'];
+const KITAP_KUNYE = 'Açıklama: M. Tulum, Surname-i Vehbi, Ketebe Yayınları, 2021.'; // metinler kitaptan aynen alınır (data/sahneler.json, "kitap")
 const BUYUT = 2.2;
 
 let snAlinti = {}, snKaynak = {};
@@ -11,7 +11,7 @@ let kok, liste = [], secili = 0, kitap, solSayfa, sagSayfa, sekmeler = [], kartA
 
 export function mount(el, v) {
   kok = el;
-  const mins = (v && v.sahneler && v.sahneler.minyaturler) || [];
+  const mins = [...((v && v.sahneler && v.sahneler.minyaturler) || []), ...((v && v.ek) || [])];
   liste = SIRA.map(id => mins.find(m => m.id === id)).filter(Boolean);
   ((v && v.kartlar) || []).forEach(k => { kartAd[k.no] = k.ad; });
   const sn = (v && v.surname) || {};
@@ -70,6 +70,7 @@ function goster(i) {
   gorulenS.add(i); ilerle('sahneler', gorulenS.size, liste.length);
   const m = liste[i];
   sekmeler.forEach((b, k) => { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+  { const b = sekmeler[i], s = b.parentElement; s.scrollLeft = b.offsetLeft - s.offsetLeft - (s.clientWidth - b.offsetWidth) / 2; } // telefonda seçili sekme görünür kalsın
   kitap.setAttribute('aria-label', m.ad);
   const kunye = [m.yaprak && `Sûrnâme-i Vehbî, yaprak ${m.yaprak}`, m.sayfa && `tıpkıbasım sayfa ${m.sayfa}`].filter(Boolean).join(', ') || (m.id === 'mehter' ? 'Ekibimizin verdiği renkli baskı' : '');
   solSayfa.innerHTML = `<figure style="margin:0"><div class="s2-resim"><img src="assets/min/${m.id}.jpg" alt="" loading="lazy" width="1411" height="2215"><div class="s2-lup" aria-hidden="true"></div></div><figcaption class="s2-kunye"></figcaption></figure>`;
@@ -88,12 +89,13 @@ function goster(i) {
     b.addEventListener('click', () => avBasla(m)); sagSayfa.querySelector('.s2-sag-ad').after(b);
   }
   const ac = sagSayfa.querySelector('.s2-acik');
-  const a = m.aciklama || {};
-  BASLIK.forEach(([k, t]) => {
-    if (!a[k]) return;
-    const h = document.createElement('h4'); h.textContent = t; ac.append(h);
-    String(a[k]).split(/\n\s*\n/).forEach(par => { const p = document.createElement('p'); p.textContent = par; ac.append(p); });
-  });
+  const k = m.kitap || {}, yaz = (etiket, sinif, yazi) => { const e = document.createElement(etiket); if (sinif) e.className = sinif; e.textContent = String(yazi).replace(/'/g, '’'); ac.append(e); };
+  if (k.gun) yaz('p', 's2-gun', k.gun);
+  if (k.baslik) yaz('h4', '', k.baslik);
+  (k.giris || []).forEach(p => yaz('p', '', p));
+  if (k.giris) yaz('h4', '', `Bu yaprakta (${m.yaprak})`);
+  (k.metin || []).forEach(p => yaz('p', '', p));
+  if (k.metin) yaz('p', 's2-kitap-kunye', KITAP_KUNYE);
   const al = snAlinti[m.id]; if (al) sagSayfa.append(surnameKutusu(al));
   sagSayfa.scrollTop = 0;
 }

@@ -370,8 +370,9 @@ async function hazirla() {
     getJSON('data/surname-alinti.json').catch(() => null),
   ]);
   // sitede dört asıl minyatür var; mehter baskısı çıkarıldı
+  const kale113 = ((sh.veri && sh.veri.minyaturler) || []).find(m => m.id === 'mehter'); // 113a yalnızca Nakış Rehberi'nde
   if (sh.veri && sh.veri.minyaturler) sh.veri.minyaturler = sh.veri.minyaturler.filter(m => m.id !== 'mehter');
-  veriler = { sahneler: sh.veri || { minyaturler: [] }, mazmun: mz.veri || { mazmunlar: [] }, kartlar: kr || [], surname: sn, ornek: { sahneler: sh.ornek, mazmun: mz.ornek } };
+  veriler = { ek: kale113 ? [kale113] : [], sahneler: sh.veri || { minyaturler: [] }, mazmun: mz.veri || { mazmunlar: [] }, kartlar: kr || [], surname: sn, ornek: { sahneler: sh.ornek, mazmun: mz.ornek } };
   window.NI = window.NI || {}; window.NI.veri = veriler;
   if (sh.ornek || mz.ornek) console.info('Nakkaşın İzinde: örnek veri kullanılıyor', veriler.ornek);
 
@@ -389,6 +390,14 @@ function basla() {
   tanitim.kur(() => audio.music(MUZIK[aktif] || 'ney'));
   addEventListener('scroll', ustDolu, { passive: true });
   addEventListener('hashchange', hashIsle);
+  // dvh bilmeyen eski tarayıcı (ör. akıllı tahta): görünen boyu ölçüp --gv'ye yaz
+  if (!(window.CSS && CSS.supports && CSS.supports('height', '1dvh'))) { const olc = () => document.documentElement.style.setProperty('--gv', innerHeight + 'px'); olc(); addEventListener('resize', olc); addEventListener('orientationchange', () => setTimeout(olc, 300)); }
+  // tek ekranlık sayfalarda gizli kaydırma birikip alt düğmeleri ekran dışına itmesin
+  addEventListener('scroll', e => {
+    const k = e.target; if (!document.documentElement.classList.contains('tek-ekran')) return;
+    if (k === document) { if (scrollY || scrollX) scrollTo(0, 0); }
+    else if (k.matches && k.matches('main,main>.bolum,.bolum-ic,[data-mount],.s1,.s2-kitap,.gr-kitap,.gz-kok') && getComputedStyle(k).overflowY === 'hidden' && (k.scrollTop || k.scrollLeft)) { k.scrollTop = 0; k.scrollLeft = 0; }
+  }, true);
   document.addEventListener('click', kapidanGir);
   // Sûr meydanı: imleç duvarda kandil ışığı gezdirir
   const duvar = document.querySelector('.kapi-listesi');

@@ -8,7 +8,7 @@
   -webkit-tap-highlight-color:transparent;
 }
 .gezinti.gz-kok *,.gezinti.gz-kok *::before,.gezinti.gz-kok *::after{box-sizing:border-box}
-.gezinti.gz-kok:fullscreen{width:100vw;margin:0;height:100vh;height:100dvh;min-height:0}
+.gezinti.gz-kok:fullscreen{width:100vw;margin:0;height:var(--gv);min-height:0}
 
 /* ---------- sahne (tuval) ---------- */
 .gezinti.gz-kok .gz-sahne{position:absolute;inset:0;outline:none}
@@ -231,7 +231,7 @@
 
 /* ---------- tam ekran (yedek), sayfa kilidi ---------- */
 html.gz-kilit,html.gz-kilit body{overflow:hidden;overscroll-behavior:none}
-.gezinti.gz-kok.sahte-tam{position:fixed;inset:0;z-index:9999;width:100vw;height:100vh;height:100dvh;min-height:0;max-height:none;border-radius:0;margin:0}
+.gezinti.gz-kok.sahte-tam{position:fixed;inset:0;z-index:9999;width:100vw;height:var(--gv);min-height:0;max-height:none;border-radius:0;margin:0}
 /* ---------- level geçiş perdesi ---------- */
 .gezinti.gz-kok .gz-perde{position:absolute;inset:0;background:#07090f;opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:30}
 .gezinti.gz-kok .gz-perde.acik{opacity:1}
@@ -243,7 +243,7 @@ html.gz-kilit,html.gz-kilit body{touch-action:none;overscroll-behavior:none}
 .gezinti.gz-kok .gz-hud button{touch-action:manipulation}
 /* ---------- yatay telefon (ör. 844×390): kısa ekranda arayüz sıkışmasın ---------- */
 @media (max-height:520px) and (orientation:landscape){
-  .gezinti.gz-kok{min-height:0;height:100vh;height:100dvh}
+  .gezinti.gz-kok{min-height:0;height:var(--gv)}
   .gezinti.gz-kok .gz-ust{top:10px;left:12px;right:12px;gap:6px;flex-wrap:nowrap}
   .gezinti.gz-kok .gz-ust .gz-dugme{min-height:40px;padding:6px 11px;font-size:13.5px}
   .gezinti.gz-kok .gz-ipucu{bottom:12px;font-size:13px;padding:6px 10px;max-width:min(460px,calc(100% - 300px))}

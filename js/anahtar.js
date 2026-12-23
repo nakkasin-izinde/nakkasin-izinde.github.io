@@ -7,7 +7,7 @@ const SIRA = ['girizgah', 'hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti
 const AD = { girizgah: 'Girizgâh', hareketli: 'Canlı Nakış', sahneler: 'Nakış Rehberi', kartlar: 'Kavram Sandığı', atolye: 'Nakkaş Sensin', gezinti: '3B Oyun' };
 const GOREV = {
   girizgah: 'Beş yaprağı oku, sonda resmi aç',
-  hareketli: 'Haliç videosunu sonuna kadar izle',
+  hareketli: 'Bir videoyu sonuna kadar izle',
   sahneler: 'Beş minyatürün sayfasını da aç',
   kartlar: 'Altı kavram kartını çevir',
   atolye: 'Sahneni kur, yorum adımına gel',

@@ -2,7 +2,7 @@
 import audio from './audio.js';
 import { lobedPath, RUMI, reduced } from './fx.js';
 
-const GORSELLI = new Set([1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14]);
+const GORSELLI = new Set([1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17]);
 // dört minyatürün dışından gelen görseller: nahıl (Sûrnâme'nin başka bir yaprağı), tulumlu figürler (21b) ve esnaf kesiti
 const BASKA = { 9: ['assets/atolye/esnaf-2.webp', ''] };
 const gorselYol = no => GORSELLI.has(no) ? `assets/kart/kart-${iki(no)}.webp` : BASKA[no] && BASKA[no][0];

@@ -2,99 +2,120 @@
  {
   "no": 1,
   "ad": "Nahıl Ağacı",
-  "kavram": "Nahıl, balmumu, tel ve kâğıttan yapılan süslü bir tören ağacıdır. Bereketi ve gücü simgeler.",
-  "analiz": "Levnî nahılları insanlardan kat kat yüksek çizer. Böylece şenliğin ne kadar görkemli olduğunu gösterir.",
-  "bag": "Nahıl, surnâmelerin anlattığı düğün ve sünnet şenliklerinin simgesidir. Edebî metin ile halk geleneğini buluşturur."
+  "kavram": "Şenlik alaylarında taşınan; balmumu, çiçek, yemiş, şekerleme ve süslemelerle donatılmış görkemli ağaç maketi; özellikle çocukların da ilgisine ve sevincine hitap eden şenlik unsurlarından biri olarak hazırlanır.",
+  "analiz": "Levnî minyatürlerinde alayların en dikkat çekici odak noktalarından biri olarak öne çıkar; bereketi, hanedan ihtişamını ve şenliğin coşkusunu görünür kılar.",
+  "bag": "Surnâmelerde ve klasik metinlerde nahılların boyutları ve bezemeleri törenin görkemini anlatan güçlü birer gösterge olarak karşılık bulur."
  },
  {
   "no": 2,
   "ad": "Davut Yıldızı",
-  "kavram": "Altı köşeli yıldız, Mühr-i Süleymân olarak da bilinen eski bir süsleme işaretidir.",
-  "analiz": "Minyatürde hem süs hem de kötülükten koruyan bir tılsım olarak kullanılır.",
-  "bag": "Mühr-i Süleymân, edebiyatta da süsleme sanatında da kullanılan ortak bir simgedir. Minyatür onu göze gösterir."
+  "kavram": "Mimari detaylarda, süslemelerde ve kumaşlarda yer alan altı köşeli yıldız motifi; semavi dinlerde köklü ve önemli bir yere sahip simgesel bir işarettir.",
+  "analiz": "Levnî minyatürlerindeki şenlik yapılarında, çadır alınlıklarında ve kemerlerde koruyucu bir bezeme ve düzen simgesi olarak belirir.",
+  "bag": "Klasik edebiyatta Mühür-i Süleyman ve Hâtem çağrışımlarıyla hükmetme kudretini, hikmeti ve ilahi korumayı simgeler."
  },
  {
   "no": 3,
   "ad": "Saray Kıyafetleri",
-  "kavram": "Kaftan, kürk ve kavuk, saraydaki makamları gösteren giysilerdir.",
-  "analiz": "Nakkaş kişileri yüzlerinden çok kıyafetleri ve başlıklarıyla birbirinden ayırır.",
-  "bag": "Nesrin sözle anlattığı saray düzenini, minyatür giysilerin rengi ve biçimiyle görünür kılar."
+  "kavram": "Padişah, vezirler, teşrifatçılar ve saray erkânının rütbe ve makamını gösteren kaftan ve kumaş düzeni; kıyafetlerin renkleri aynı zamanda kişinin statüsünün yüksek olduğunu gösterir; bazı renklerin ulaşılmazlığı ve maliyetinin yüksek olması, bu renkleri kullanan kişilerin yüksek statü ve zenginlik göstergesi olarak öne çıkmasını sağlar.",
+  "analiz": "Levnî’nin minyatürlerinde kıyafetlerin kesimi, başlık biçimleri ve renkleri hiyerarşiyi, protokol düzenini ve toplumsal statü farklarını yansıtır.",
+  "bag": "Surnâmelerde ve teşrifat anlatılarında hil’at giydirme ve kaftan tasvirleri devlet ihtişamının ve tören ciddiyetinin dilidir."
  },
  {
   "no": 4,
   "ad": "Musiki ve Mehter",
-  "kavram": "Mehter; kös, davul, zurna ve nakkareden oluşan tören müziğidir.",
-  "analiz": "Levnî çalgıcıları ya sıra hâlinde ya da halka biçiminde dizer.",
-  "bag": "Vehbî, padişahın kösünün sesini göğün doruğuna yükseltir. Nesir sesi sözle, minyatür çalgıcılarla anlatır."
+  "kavram": "Şenliklere ritim ve coşku katan sazendeler, çalgılar ve mehter takımı unsurları; mehter takımı, askeri bir bando olarak devletin gücünü siyasi olarak vurgulamaya çalışan ve savaş atmosferinin yaratıldığı zamanlarda güç gösterisi olarak kullanılan kurumsal bir unsurdur.",
+  "analiz": "Minyatür sahnelerindeki müzik toplulukları ve mehter düzeni, şenliğin işitsel atmosferini, tören akışının temposunu ve siyasi/askeri heybeti gözler önüne serer.",
+  "bag": "Klasik edebiyatta musiki ve mehter kullanılır; neşe, heybet, makam ve ahenk imgeleriyle tören sahnelerinin canlılığını pekiştirir."
  },
  {
   "no": 5,
   "ad": "Tulumbacılar",
-  "kavram": "Tulumbacılar, İstanbul'da yangına koşan ve çeviklikleriyle tanınan görevlilerdir.",
-  "analiz": "Kandil ve fişekle dolu bir şenlikte yangına karşı alınan önlemi hatırlatırlar.",
-  "bag": "Ateş ile suyun şenlikte yan yana gelişini somut olarak gösterirler."
+  "kavram": "Şenlik alanında düzeni ve yangın/ateş güvenliğini sağlayan tulumbacı teşkilatı ve görevlileri.",
+  "analiz": "Kalabalık şenlik meydanlarında özellikle ateş ve fişek gösterilerinin bulunduğu ortamlarda güvenlik ve düzen anlayışının görsel karşılığıdır.",
+  "bag": "İstanbul’un gündelik hayat ve şehir kültürüne dair anlatılarda mahalle/şehir güvenliği ve kolektif dayanışma hafızasını temsil eder; aynı zamanda divan şiirinde bir mazmun olarak da yer bulur."
  },
  {
   "no": 6,
   "ad": "Mekanik Maketler",
-  "kavram": "Çark ve makarayla hareket eden kale, figür ve yüzen gemi maketleridir.",
-  "analiz": "Ustaların becerisini ve devletin teknik gücünü sergilerler.",
-  "bag": "Vehbî, bir kale maketini hortumuna bağlı halatla çekiyormuş gibi yapan maket bir fili anlatır. Nesir böyle hünerleri ayrıntısıyla kaydeder."
+  "kavram": "Şenlik alaylarında sergilenen mekanik düzenekler, otomatlar ve tematik maketler; devrin mühendislerinin neler yapabileceklerinin yabancı konuklara da gösterildiğinin birer kanıtıdır.",
+  "analiz": "Dönemin zanaat ve mühendislik hayal gücünü yansıtan bu maketler—özellikle çarklı sistemlerin kullanımı bilimsel ve teknik birikimle de ilişkilendirilebilecek şekilde— minyatürlerde şaşırtıcılık ve merak uyandıran ögeler olarak yer alır.",
+  "bag": "Surnâmelerde tasvir edilen ustalık ve hüner gösterileri, metinde hayret ve beğeni uyandıran sahnelerin temelini oluşturur."
  },
  {
   "no": 7,
   "ad": "Raks ve Dans",
-  "kavram": "Çengi ve köçeklerin meydanda yaptığı ritimli danslardır.",
-  "analiz": "Açılan kollar ve dönen etekler, durgun resme hareket katar.",
-  "bag": "Minyatür, sözle anlatılması zor olan hareketi dansçıların duruşuyla göze gösterir."
+  "kavram": "Şenlik eğlenceleri sırasında sahnelenen dans, raks ve kolbaşı/oyuncu gösterileri; bu sahnelerde kadın figürü bulunmaz, bunun yerine zenneler yer alır ve zenneler erkek sanatçılardan oluşur.",
+  "analiz": "Minyatürlerdeki hareketli figür duruşları, zennelerin yer aldığı sahne kurgusu ve çalgı eşlikleri, şenlik meydanındaki eğlence ve seyir kültürünün dinamizmini yansıtır.",
+  "bag": "Klasik metinlerde raks ve oyun tasvirleri; coşku, kıvraklık ve şenlik meclislerinin hareketli atmosferini anlatmada kullanılır."
  },
  {
   "no": 8,
   "ad": "Haliç ve Kayıklar",
-  "kavram": "Şenlik sırasında kayık, sal ve teknelerle dolan Haliç, yüzen bir sahneye dönüşür.",
-  "analiz": "Su süslü çizgilerle çizilir. Böylece şenliğin karadan denize taşındığı görülür.",
-  "bag": "Vehbî, gece şenliğini izlemek için Haliç kıyısındaki Tersane Sarayı'na geçilişini anlatır. Metin, gerçek bir şehirde geçer."
+  "kavram": "Haliç sularında sıralanan kayıklar, saltanat/şenlik tekneleri ve su üzerindeki tören hareketliliği.",
+  "analiz": "Levnî minyatürlerinde su yüzeyinin ritmi ve kayıkların dizilimi, İstanbul’un coğrafyasıyla iç içe geçmiş şenlik kültürünü görünür kılar.",
+  "bag": "İstanbul merkezli klasik edebiyat metinlerinde Haliç ve kayık imgeleri, kentin zarafetini ve suyla kurulan gündelik/törensel bağı çağrıştırır."
  },
  {
   "no": 9,
   "ad": "Esnaf Alayları",
-  "kavram": "Loncalar, ürünlerini taşıyarak padişahın önünden alay hâlinde geçer.",
-  "analiz": "Her esnaf kendi işini sergiler. Bu yüzden alaylar dönemin ekonomisini de belgeler.",
-  "bag": "Sûrnâme nesrinin en zengin bölümüdür ve emeğin edebiyata nasıl yansıdığını gösterir."
+  "kavram": "Lonca düzeni içinde kendi meslek ve hünerlerini sergileyerek geçit yapan esnaf grupları; mesleklere özgü araçlar, ürünler ve dikkat çekici gösterilerle şenliklerde yer alır.",
+  "analiz": "Esnaf alayları, Osmanlı toplumunda mesleklerin çeşitliliğini ve zanaatkârların ustalığını yansıtır. Minyatürlerde farklı meslek gruplarının kendilerine özgü kıyafetleri, araçları ve çalışma biçimleriyle tasvir edilmesi, dönemin ekonomik ve sosyal yaşamı hakkında bilgi verir.",
+  "bag": "Esnaf geçitleri, Osmanlı’nın lonca kültürünü, mesleki dayanışmasını ve geleneksel zanaat anlayışını ortaya koyar."
  },
  {
   "no": 10,
   "ad": "Gösteri Nesneleri",
-  "kavram": "Cambaz ipi, sırık, ateş çemberi ve kukla, gösterici ustaların araçlarıdır.",
-  "analiz": "Bu nesneler sıradan bir meydanı seyir alanına çevirir.",
-  "bag": "Surnâme bu gösterileri kaydederek dönemin eğlence hayatını bugüne taşır."
+  "kavram": "Cambazlık, denge, hüner ve meydan oyunlarında kullanılan özel nesneler ve düzenekler; cambazların yanı sıra bazı tutsakların yaptıkları çok dikkat çekici, büyük ve tehlikeli gösteriler neticesinde esaretlerine son verilmesi de bu meydan anlatılarının çarpıcı yönleri arasında yer alır.",
+  "analiz": "Sahnedeki denge sırıkları, oyun gereçleri ve hareketli ögeler, meydan gösterilerinin fiziksel beceri, cesaret ve ustalık boyutunu ortaya koyar.",
+  "bag": "Klasik metinlerdeki hüner ve marifet vurgusu, şenlik anlatılarında olağanüstülük ve seyir zevkiyle iç içe işlenir."
  },
  {
   "no": 11,
   "ad": "Seyirciler",
-  "kavram": "Meydanda, tepelerde ve kayıklarda şenliği izleyen halktır.",
-  "analiz": "Levnî seyircileri birbirine dönüp konuşan canlı gruplar hâlinde çizer.",
-  "bag": "Divan edebiyatı ile halkın aynı şenlikte buluştuğunu gösterir."
+  "kavram": "Törenleri ve gösterileri izleyen farklı yaş ve kesimlerden halk ile izleyiciler.",
+  "analiz": "Minyatürlerdeki izleyici kalabalıkları, şenliğin yalnızca izlenen bir gösteri değil, kentin geniş kesimlerinin ortaklaşa yaşadığı bir toplumsal buluşma olduğunu gösterir.",
+  "bag": "Seyirci tepkileri ve kalabalığın coşkusu, surnâme anlatılarında şenliğin kamusal ve paylaşımcı ruhunu yansıtır."
  },
  {
   "no": 12,
   "ad": "Fişekler ve Ateş",
-  "kavram": "Gece göğüne atılan fişekler, yakılan kandiller ve ateş oyunlarıdır.",
-  "analiz": "Lacivert gökyüzü üstündeki altın kıvılcımlar güçlü bir zıtlık kurar.",
-  "bag": "Vehbî, topçuların attığı fişekleri türü ve sayısıyla tek tek sayar. Divan nesri burada çok somuttur."
+  "kavram": "Gece şenliklerinde gökyüzünü ve meydanı aydınlatan fişekler, kandiller ve ateş düzenekleri; baruthanenin çalışmalarının, teknik kapasitenin ve savaş ortamlarında da yapılabilecek bazı uygulamaların göstergeleri niteliği taşır.",
+  "analiz": "Gece sahnelerinde karanlıkla ışık ve ateşin karşıtlığı, şenliğe masalsı bir parıltı ve dramatik bir görsel vurgu kazandırırken ateş teknolojisinin simgesel gücünü de görünür kılar.",
+  "bag": "Klasik edebiyatta ateş, ışık ve kıvılcım mazmunları; gece şenliklerinin görkemi ve göz kamaştırıcı etkisiyle örtüşür."
  },
  {
   "no": 13,
   "ad": "Mimari ve Köşkler",
-  "kavram": "Otağ, kasır, seyir köşkü ve tribünler şenliğin yapıldığı mekânlardır.",
-  "analiz": "Nakkaş binaların önünü ve üstten görünüşünü bir arada çizer. Böylece hem süs hem düzen görünür.",
-  "bag": "Şenlik Okmeydanı ve Tersane Sarayı gibi gerçek yerlerde geçer. Bu yerler metni İstanbul'un hayatına bağlar."
+  "kavram": "Şenlik alanını çevreleyen kasır, köşk, kemer, çadır ve mimari süsleme ögeleri.",
+  "analiz": "Levnî minyatürlerinde mimari yapılar, sahneyi çerçeveleyen ve törenin gerçekleştiği mekânın görkemini belirleyen temel kurgu unsurlarıdır.",
+  "bag": "Kasır, köşk ve çadır tasvirleri; divan edebiyatında mekânın zarafeti, hükümdar ihtişamı ve tören düzeniyle birlikte anılır."
  },
  {
   "no": 14,
   "ad": "Tören Bayrakları",
-  "kavram": "Alayın önünde taşınan sancak, tuğ ve flamalardır.",
-  "analiz": "Bayraklar kalabalığa yön verir ve birliklerin sırasını gösterir.",
-  "bag": "Metnin anlattığı tören düzenini, minyatür sancak ve tuğlarla gösterir."
+  "kavram": "Alaylarda ve tören alanlarında taşınan sancaklar, bayraklar ve sembolik flamalar.",
+  "analiz": "Minyatürlerdeki bayrak ve sancaklar, hareket yönünü, birlik düzenini ve törensel temsil gücünü görsel olarak öne çıkarır.",
+  "bag": "Bayrak ve sancak imgeleri; klasik metinlerde zafer, dirlik, düzen ve tören görkeminin simgesel karşılıkları arasında yer alır."
+ },
+ {
+  "no": 15,
+  "ad": "Altın Saçma Geleneği",
+  "kavram": "Şenlik veya tören sırasında yere altın ve sikkeler saçılması geleneği; ihsan, bereket ve nasibin kamusal alanda görünür kılınmasını amaçlar.",
+  "analiz": "Sahneye saçılan sikkeleri toplayan kişiler, şenliğin yalnızca izlenen bir gösteri değil, katılımcıların da yer aldığı bir tören olduğunu gösterir. Üstteki kubbeli köşk ve alttaki toplama alanı, sahnedeki görsel düzeni tamamlar.",
+  "bag": "Divan edebiyatında altın, gümüş ve saçıp dağıtmak; cömertlik ve ihsanla ilişkilendirilir. Şairler altın saçmayı gökten yağan yağmura ve dökülen gözyaşlarına benzetir."
+ },
+ {
+  "no": 16,
+  "ad": "Ateşbazlık ve Şenlik Fişekleri",
+  "kavram": "Gece şenliklerinde ateş, meşale ve fişeklerle ışık, kıvılcım ve hareket gösterileri düzenleyen ateşbazlık geleneği ve gece fişekleri.",
+  "analiz": "Hilal, yıldızlar ve uzanan ışık çizgileri gece atmosferini oluşturur. Şenlik, gündüz merasimlerinden ayrılarak farklı bir sahneye dönüşür. Elinde fişek tutan figürler ve çevredeki ışıklar, sahneye hareket ve canlılık katar.",
+  "bag": "Divan edebiyatında ateş, kıvılcım ve mum; aşkın yakıcılığını ve gece eğlencelerini anlatır. Şenliklerdeki fişekler ve kıvılcımlar, şiirlerdeki yıldız ve ateş benzetmeleriyle ilişkilendirilir."
+ },
+ {
+  "no": 17,
+  "ad": "Yedi Başlı Ejderha",
+  "kavram": "Surnâme anlatısında hünerli bir maket olarak öne çıkan, masalsı ve mitolojik bir yaratığı temsil eden yedi başlı ejderha figürüdür.",
+  "analiz": "Gece şenliği sahnesindeki ejderha, gerçek bir yaratıktan çok sanat ve mekanik beceriyi gösteren bir şenlik maketidir. Çok başlı yapısı ve kıvrımlı gövdesi sahneye hareket ve şaşkınlık katar. Yedi başlı oluşu, onu masalsı ve olağanüstü varlıklarla ilişkilendirir.",
+  "bag": "Klasik Türk edebiyatında ejderha; heybet, güç ve ateşle ilişkilendirilir. Masal ve halk anlatılarında ise masalsı varlıkların simgesidir. Surnâme’de bu imge, bir şenlik maketine dönüşerek görsel bir gösteri hâline gelir."
  }
 ]

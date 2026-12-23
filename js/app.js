@@ -370,7 +370,7 @@ async function hazirla() {
     getJSON('data/surname-alinti.json').catch(() => null),
   ]);
   // sitede dört asıl minyatür var; mehter baskısı çıkarıldı
-  const kale113 = ((sh.veri && sh.veri.minyaturler) || []).find(m => m.id === 'mehter'); // 113a yalnızca Nakış Rehberi'nde
+  const kale113 = ((sh.veri && sh.veri.minyaturler) || []).find(m => m.id === 'mehter'); // 113a: Canlı Nakış ve Nakış Rehberi'nde
   if (sh.veri && sh.veri.minyaturler) sh.veri.minyaturler = sh.veri.minyaturler.filter(m => m.id !== 'mehter');
   veriler = { ek: kale113 ? [kale113] : [], sahneler: sh.veri || { minyaturler: [] }, mazmun: mz.veri || { mazmunlar: [] }, kartlar: kr || [], surname: sn, ornek: { sahneler: sh.ornek, mazmun: mz.ornek } };
   window.NI = window.NI || {}; window.NI.veri = veriler;

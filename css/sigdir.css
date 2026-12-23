@@ -103,3 +103,30 @@ html.tek-ekran .s1-ekran:fullscreen{height:100%;width:100%}
 /* çok büyük ekran: minyatür kendi sayfasından taşmaz */
 @media (min-height:1000px) and (min-width:821px){html.tek-ekran .s2-sayfa.sol figure{justify-content:center}html.tek-ekran .s2-resim{flex:0 1 auto;height:min(calc(100% - 34px),800px)}}
 @media (min-height:1000px) and (min-width:821px) and (max-width:1200px){html.tek-ekran .s2-resim{height:auto;width:100%}}
+
+/* ---- Canlı Nakış: beş video, altyazı, oynat/durdur ---- */
+.s1-ekran.vid,html.tek-ekran .s1-ekran.vid{aspect-ratio:1080/1694}
+.s1-ekran.vid video{object-fit:contain;cursor:pointer}
+.s1-yazi{position:absolute;z-index:3;left:0;right:0;bottom:10px;margin:0;padding:0 8px;display:flex;justify-content:center;pointer-events:none}
+.s1-yazi span{max-width:34em;padding:6px 12px;border:1px solid #c39a52;border-radius:4px;background:rgba(18,24,46,.86);color:#f8ecd0;font:600 clamp(12.5px,calc(var(--gv)*.021),17px)/1.3 var(--f-beyit);text-align:center;text-wrap:balance}
+.s1-yazi span.gel{animation:gr-soz .4s ease}
+.s1-ekran.tam .s1-yazi{bottom:max(28px,5vh)}
+.s1-ekran.tam .s1-yazi span{padding:10px 22px;font-size:clamp(17px,calc(var(--gv)*.03),30px)}
+.s1-oynat{position:absolute;z-index:3;left:8px;top:8px;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid rgba(232,207,134,.85);border-radius:50%;background:rgba(16,22,40,.8);color:#f7ead0;cursor:pointer}
+.s1-oynat svg{width:20px;height:20px;fill:currentColor}.s1-oynat .bas{display:none}.durdu .s1-oynat .bas{display:block}.durdu .s1-oynat .dur{display:none}
+.s1-ekran:fullscreen .s1-tam,.s1-ekran.sahte-tam .s1-tam{display:inline-flex!important}
+.s1-hikaye button{display:block;width:100%;max-width:34em;margin:0 0 4px;padding:8px 12px;border:0;border-left:3px solid rgba(201,162,74,.35);background:none;color:var(--yazi-2);font:italic 400 clamp(16px,1.5vw,20px)/1.45 var(--f-beyit);text-align:left;cursor:pointer;transition:color .3s,border-color .3s,background-color .3s}
+.s1-hikaye button.bakilan{border-left-color:#e8c27a;background:rgba(232,194,122,.09);color:#f7ead0}
+.s1-hikaye button:focus-visible{outline:2px solid #e8c27a;outline-offset:2px}
+.s1-anlatim p{max-width:38em;font:400 17px/1.6 var(--f-govde)}
+/* kart arkası: uzun metinler okunur boyda, kart içinde kayar */
+.kart-arka .icerik{overflow-y:auto}
+.s1-ekran:fullscreen::before{display:none}
+.s1-ekran:fullscreen video,.s1-ekran.sahte-tam video{object-fit:contain!important;background:#07090f}
+@media (max-width:860px),(max-height:700px){.s1-ekran:not(.tam) .s1-yazi{display:none}}
+
+/* menü kısa ekranda taşmaz: kendi içinde kayar, yan telefonda iki sütun olur */
+.menu{overflow-y:auto}
+@media (max-height:620px){.menu .menu-ic{margin-block:auto;max-height:none}}
+@media (max-height:480px) and (min-width:560px){.menu .menu-bas{display:none}body.forty .menu .ust-nav.menu-linkler{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}}
+@media (max-width:480px){.s1-ekran:not(.tam) .s1-tam{width:38px;padding:0!important;justify-content:center}.s1-ekran:not(.tam) .s1-tam span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

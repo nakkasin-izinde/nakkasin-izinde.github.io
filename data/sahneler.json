@@ -52,11 +52,9 @@
    "sayfa": 237,
    "muzik": "halic",
    "hikaye": [
-    "Haliç'in suları bugün koca bir sahneye dönüşüyor.",
-    "Gemi direklerine gerilen iplerde iki cambaz, ellerindeki çalparaları şakırdatarak yürüyor.",
-    "Bir başka ipte, atıyla birlikte kırmızı bir araba ilerliyor; kayıklardaki kalabalık nefesini tutuyor.",
-    "Kılıçlarını havaya kaldıran cambaz, dengesini bir an bile bozmuyor.",
-    "Aşağıda balıklar bile bu şenliği seyre çıkmış gibi."
+    "Yedinci gün sabahı Haliç’te herkes nefesini tutup suya gerili halatlara bakar.",
+    "Mimar İbrahim’in kırmızı talikası, içindeki kuklayla iplerde süzülüp geri döner.",
+    "Üstteki halatlarda iki rakkas dans ederken Haliç, denizi ve gökyüzünü birleştirir."
    ],
    "noktalar": [
     {
@@ -129,7 +127,8 @@
      "Bu sahnenin ortasında “talika” denilen kırmızı çuha kaplı, yeşil tekerlekli bir araba yer almıştır. Bu araba eski mimar İbrahim'in bir buluşudur. İçinde feraceli, yaşmaklı, ayna yelpazeli bir kukla oturmakta; araba, üzerindeki koçaşın [sürücüsünün] kamçıyla dehlediği bir at tarafından çekilmektedir. Tekerlekleri paralel iki ip üzerinde dönen bu araba iskeleden hareket eder, şaykaya varır, oradan Delibalta kalyonuna ulaşır; sonra geri geri gelmek suretiyle yeniden iskeleye döner. Bunun için Aynalıkavak İskelesi kıyısındaki çınar ağacına, oradan iskeleye yakın şayka direğine, oradan Delibalta kalyonuna, oradan da Fener İskelesi'nde karada bir yere iki sıra halat çekilmiş ve sıkıca bağlanmıştır.",
      "Arabanın üst kısmında iki rakkas görülmektedir. Bunlar, karşı sayfadakilerle birlikte sahilden çekilip Delibalta kalyonunun serenine bağlanmış halatlar üzerinde oynamaktadır. Bunun nasıl olduğunu Vehbî bütün ayrıntılarıyla anlatmıştır."
     ]
-   }
+   },
+   "hikaye_tam": "Yedinci günün sabahında güneş Haliç’in durgun sularına vurur; Tersane gözlerinden ve Aynalıkavak kıyılarından yükselen kürek sesleri şenliğin en şaşırtıcı gününü haber verir. Sultan kıyıda, Harem kadınları kafesli pencerelerin ardında, Sadrazam ve vezirler ise Kapudane kalyonunda yerlerini aldığında tüm bakışlar suyun üstünde gerili ince halatlara çevrilir. Aynalıkavak İskelesi’ndeki ulu çınardan şayka direğine, oradan Delibalta kalyonuna ve Fener kıyısına uzanan iki paralel ipin üzerinde mucizevi bir görüntü belirir: eski mimar İbrahim’in kırmızı çuha kaplı, yeşil tekerlekli talika arabası boşlukta süzülmeye başlar. Koçaş kamçısını şaklatır, at havada adımlarını atar; arabanın içindeki yaşmaklı, feraceli kukla elindeki ayna yelpazeyle Haliç’in ortasından geçip şaykaya, oradan kalyona ulaşır ve izleyenlerin şaşkın bakışları altında geri geri yeniden iskeleye döner. Tam o sırada başların üstünden geçen başka bir halatta iki rakkas belirir; kalyonun serenine bağlı iplerin üzerinde rüzgârla dans edercesine süzülürken, Haliç’in suları o gün hem denizi hem gökyüzünü tek bir sahneye dönüştürür."
   },
   {
    "id": "kale",
@@ -138,11 +137,9 @@
    "sayfa": 130,
    "muzik": "gece",
    "hikaye": [
-    "Gece iniyor; gök laciverdî bir perde gibi gerili.",
-    "İki ateşçi uzun sırıklarıyla fişek iskelesini tutuşturuyor.",
-    "Toplarla donanmış ak kale maketi sırasını bekliyor; tepesinde bir leylek nöbette.",
-    "Yerde yedi başlı bir ejderha, karanlığın içinden kıpırdanıyor.",
-    "Tepedeki seyirciler parmaklarıyla gösteriyor: işte şimdi başlıyor!"
+    "Okmeydanı gecesinde türbe maketi parlar; tepedeki leylek “lak, lak” sesleriyle tutuşur.",
+    "Yanı başındaki Ukbe çadırı alev alıp göğe yıldız yağmuru gibi fişekler savurur.",
+    "Ön planda yedi başlı ejderha uyanır; yedi ağzından alev saçarak geceyi aydınlatır."
    ],
    "noktalar": [
     {
@@ -167,13 +164,13 @@
      "x": 0.12,
      "y": 0.55,
      "etiket": "Fitili tutuşturan ateşçi",
-     "kart": 12
+     "kart": 16
     },
     {
      "x": 0.36,
      "y": 0.85,
      "etiket": "Yedi başlı ejder fişeği",
-     "kart": 10
+     "kart": 17
     },
     {
      "x": 0.3,
@@ -186,7 +183,9 @@
     6,
     10,
     11,
-    12
+    12,
+    16,
+    17
    ],
    "kitap": {
     "baslik": "Düğünün ikinci gününün gecesinde Okmeydanı'nda yapılan fişek gösterileri",
@@ -195,7 +194,8 @@
      "Bunun yanında görülen çadır biçimindeki fişek “ukbe” adlı ateş ocağıdır. Vehbî'nin tasvirine göre, sekiz yüz kadar rengârenk fişekle süslenip donatılmıştır. Eteğinden tutuşturulduğunda bir ışık çadırına dönmüş, içinden fırlayan havâî fişekler göğe yükselmiştir.",
      "Nihayet sahnenin önünde yedi başlı ejder görünümündeki fişeğe yer verilmiştir. Ateşlenen bu fişek havanın sağladığı hareketlenmeyle bir o yana, bir bu yana yönelmiş, bu arada atılıp hızlanarak ağızlarını açıp alevden oluşan dillerini uzatmış ve seyircilere korkulu anlar yaşatmıştır."
     ]
-   }
+   },
+   "hikaye_tam": "Okmeydanı’na koyu bir İstanbul gecesi çöker; rüzgâr dinmiş, kalabalığın uğultusu seyir köşküne doğru alçalmıştır. Sultan köşkünde yerini alır, Sadrazam ve devlet erkânı sessizce karanlık meydana dönerken, ilk kıvılcım karanlığı bıçak gibi yarar. Meydanın ortasında yükselen “Efrâsiyâb’ın Türbesi” birden yüzlerce renkli ışıkla canlanır; pencerelerinden alevler sızarken çatının tepesindeki kanat açmış leyleğin gagası barutla tutuşur. Leylek karanlığın içinde “lak, lak” diye sesler çıkararak yanmaya başlayınca, saray protokolünün ciddiyeti bir anda kırılır ve meydandan kahkahalar yükselir. Tam o sırada yanı başındaki Ukbe çadırının eteğine ateş değdirilir; çadır saniyeler içinde dev bir ışık kubbesine dönüşür ve içinden kopan yüzlerce havai fişek yıldız yağmuru gibi göğe savrulur. Herkes başını gökyüzüne kaldırmışken, meydanın hemen önünden hırıltılı bir parıltı kopar: yedi başlı ejderha ateşlenmiştir. Rüzgârın ve barutun itişiyle kıvrılarak bir sağa bir sola atılan ejderha, yedi ağzını birden açıp alevden dillerini seyircilere doğru uzatır; ön sıradakiler bir adım geri çekilirken gece, korkuyla karışık bir hayranlık içinde aydınlanır."
   },
   {
    "id": "fil",
@@ -204,11 +204,9 @@
    "sayfa": 256,
    "muzik": "fasil",
    "hikaye": [
-    "Gecenin ortasında hilal, yıldızlar ve fişekler aynı göğü paylaşıyor.",
-    "Sırtında kırmızı bir köşk taşıyan fil ağır ağır yürüyor.",
-    "Altı köşeli yıldızlarla süslü köşk maketi bir kandil gibi parlıyor.",
-    "Fişeklerle donanmış bir adam, omzundaki tahtayla alayın ortasında duruyor.",
-    "Her yandan yükselen ışıklar karanlığı bir anlığına gündüze çeviriyor."
+    "Yedinci gece, fişek kaftanlı adam canlı bir meşaleye dönüp sıçrayarak alkış toplar.",
+    "Tersanelilerin dev fil maketi alana girer; hortumundan kıvılcım şelaleleri yağdırır.",
+    "Arkasındaki bostan dolabı su yerine ateş dökerken Okmeydanı bir ateş bahçesine döner."
    ],
    "noktalar": [
     {
@@ -227,7 +225,7 @@
      "x": 0.69,
      "y": 0.5,
      "etiket": "Kaftanı tutuşmuş adam",
-     "kart": 12
+     "kart": 16
     },
     {
      "x": 0.24,
@@ -253,7 +251,8 @@
     6,
     10,
     11,
-    12
+    12,
+    16
    ],
    "kitap": {
     "giris": [
@@ -264,7 +263,8 @@
      "Altta sağda görülen fil ise Tersaneliler tarafından yapılmıştır. Üzerine yerleştirilmiş köşk içinde fil sürücüsü kılığında üç kişi oturmaktadır. Hortumunda maytap, çiçekli ve daha başka çeşit çeşit fişekler bulunmaktadır. Meydanda bir süre gezinir ve sonra hortumundan kıvılcımlar saçarak ortalığı şenlendirir.",
      "Filin ardında görülen bostan kuyusu dolabı biçiminde düzenlenmiş bir fişektir. Hızla dönmekte ve kovaları su yerine kıvılcım saçmaktadır."
     ]
-   }
+   },
+   "hikaye_tam": "Yedinci günün gündüzündeki su cambazlıkları yerini karanlığa bıraktığında, şenlik alanı bu kez ateşten heykellerin sahnesine dönüşür. Yeşil kubbeli köşkün gölgesinde püskürme ve kestane fişekleri gecenin sessizliğini çatırdatırken, Cebeciler Ocağı’nın hazırladığı garip bir figür Sultan’ın önünden geçmeye başlar. Üzerinde fişeklerle örülü aba kaftanı, başında tahta külahı ve boynunda yanan tablasıyla yürüyen adamın eteğine ateş değdiği an, karanlığın içinde canlı bir meşaleye dönüşür; kıvılcımlar saçarak oradan oraya sıçradıkça meydandan alkış tufanı kopar. Tam o hengâmede meydanın köşesinden ağır ama görkemli bir siluet belirir: Tersanelilerin dev fil maketi alana girer. Sırtındaki süslü köşkte üç sürücü vakur bir edayla otururken fil meydanda bir süre salınarak dolaşır; sonra birden hortumundaki maytaplar ve çiçekli fişekler patlayınca karanlığın ortasına kıvılcım şelaleleri yağdırır. Hemen arkasındaki bostan kuyusu dolabı ise hızla dönmeye başlar; kovalarından su yerine parlak ateş damlaları dökülürken, Okmeydanı gecenin içinde masalsı bir ateş bahçesine döner."
   },
   {
    "id": "mehter",
@@ -273,11 +273,9 @@
    "sayfa": null,
    "muzik": "mehter",
    "hikaye": [
-    "Köşkün gölgesinde padişah ve erkânı sessizce bekliyor.",
-    "Aşağıda mehter başlıyor: davullar gümlüyor, zurnalar göğe yükseliyor.",
-    "Kandillerle süslü kemerlerin altında ritim bir dalga gibi yayılıyor.",
-    "Bir ateşçi uzun sırığıyla kalenin fişeklerini tutuşturuyor.",
-    "Ses ile ışık aynı anda patlıyor; şenlik suyun kıyısında çoğalıyor."
+    "Sekizinci gece Haliç’te, Sultan ve şehzadeleri yaklaşan dev döner kaleyi izler.",
+    "Mehter marşlarıyla sular inlerken kaleden çarkıfelek ve havai fişekler yükselir.",
+    "Son fitille baruthane tutuşur; yanan kalenin turuncu yansıması kara suları sarar."
    ],
    "noktalar": [
     {
@@ -337,7 +335,8 @@
      "Sultan iki şehzadesiyle sallardaki gösterileri seyretmektedir. Önde görülen sal önceki gecelerde geçen sallardan farklı bir saldır. Üzerinde, giriş ve çıkışları hendekli ve çarkıfelek fişekleriyle düşmana karşı emniyete alınmış bir döner kale vardır.",
      "Vehbî'nin anlattığına göre, önce havâî ve diğer fişekleri ateşlenir, ardından baruthanesine ateş verilir, burçları ve duvarları tutuşturulur. Salın içinde bir mehter takımı görülmektedir."
     ]
-   }
+   },
+   "hikaye_tam": "Sekizinci günün gecesinde Haliç’in suları siyah bir ayna gibi gerilir. Karşı salda yıldız avizelerin altında oyunlar oynanıp ezgiler yükselirken, Sultan iki şehzadesiyle birlikte köşkünden suya eğilir; çünkü karanlığın içinden önceki gecelerde görülmemiş ağırlıkta bir sal yaklaşmaktadır. Salın üzerinde hendeklerle çevrili, burçları karanlıkta beyaz bir hayalet gibi parlayan dev bir döner kale yükselir. Önce salın içindeki mehter takımı köslere ve davullara vurur; Haliç’in iki yakası savaş marşlarıyla inlerken kalenin çevresindeki çarkıfelek fişekleri dönmeye ve göğe havai fişekler fırlatmaya başlar. Kısa bir an nefesler tutulur, ardından son fitil kalenin baruthanesine uzanır. Bir gürültüyle burçlar ve duvarlar alevlere teslim olur; ateşin turuncu yansıması Haliç’in kara sularında dalga dalga yayılırken, şehzadelerin gözlerinde hem şenliğin coşkusu hem de görkemli bir fetih masalının ışıltısı parlar."
   },
   {
    "id": "merdiven",
@@ -346,18 +345,16 @@
    "sayfa": 423,
    "muzik": "saray",
    "hikaye": [
-    "Kubbeli köşkün beyaz zemininde altınlar parlıyor.",
-    "Sultan'ın saçtığı sikkeler, yere yağmur taneleri gibi dökülüyor.",
-    "Sivri başlıklı gençler diz çöküp avuç avuç topluyor.",
-    "Ayakta bekleyenler ellerindeki taslarla sessizce sıralarını gözlüyor.",
-    "Şenlikte cömertlik de bir gösteridir: sevinç, altınla paylaşılır."
+    "Onuncu gün şenlik meydanında saray erkânı ve İstanbul halkı heyecanla bekler.",
+    "Sultan’ın işaretiyle keseler açılır; altınlar gün ışığında yağmur gibi savrulur.",
+    "Toplayanların coşkusu arasında, şehrin paylaştığı bolluk ve bayram sevinci kalır."
    ],
    "noktalar": [
     {
      "x": 0.14,
      "y": 0.72,
      "etiket": "Sultan'ın saçtığı altınları kapışanlar",
-     "kart": null
+     "kart": 15
     },
     {
      "x": 0.71,
@@ -392,21 +389,22 @@
    ],
    "kartlar": [
     3,
-    13
+    13,
+    15
    ],
    "kitap": {
     "metin": [
      "Dört şehzade özel olarak hazırlanmış odada görülür. Burası taşlığın bir yanında, sünnet odasının tam karşısında bulunan Bağdat Köşkü'dür. Her biri sorguçlu sayvanlar içindeki döşeklerde yatmaktadır.",
      "Sadrazam kapı önünde Cerrahbaşı ile konuşur durumda resmedilmiştir. Oda önünde bir grup enderunlu ile Silâhdar Ağa saf tutmuştur. Birkaç enderunlu Sultan'ın saçtığı altınları kapışmaktadır."
     ]
-   }
+   },
+   "hikaye_tam": "Onuncu günün ışığı şenlik meydanını sararken, günlerdir süren oyunların ve gösterilerin ardından kalabalığın heyecanı bir başka doruğa ulaşır. Meydanın bir yanında saray erkânı düzenli safını korur, diğer yanda İstanbul halkı meraklı gözlerle bekler. Sultan’ın işaretiyle keseler açılır ve avuç avuç altınlar gün ışığının içine savrulur. Havada bir anlığına altın bir yağmur asılı kalır; güneş ışığı her bir sikkenin üzerinde küçük kıvılcımlar yakarken meydan birden dalgalanır. Kimisi kollarını göğe uzatıp havada yakalamaya çalışır, kimisi diz çöküp toprağa düşen parıltının peşine düşer; kahkahalar, bağrışmalar ve şıngırtılar birbirine karışır. Levnî’nin fırçası o anı dondurduğunda, geriye yalnızca saçılan altınlar değil, bir şehrin el birliğiyle yaşadığı bolluk ve bayram sevinci kalır."
   }
  ],
- "anlatim_halic": "Efendim, Haliç'te öyle bir şenlik ki gemi direklerine gerilen iplerde cambazlar yürür, at arabası bile yol alır; seyreden hayran kalır!",
  "hakkimizda": {
   "amac": "Divan edebiyatı çoğu zaman şiirden ibaret görülür; soyut ve hayattan uzak sanılır. Biz onu nesir yönüyle tanıtmak ve somutlaştırmak istedik. Bunun için Sûrnâme-i Vehbî'yi ve Levnî'nin minyatürlerini göze, kulağa ve ele hitap eden bir e-öğrenme ortamına dönüştürdük.",
   "yontem": "Sahneleri çözümledik, kavramları kartlara aktardık. Minyatürleri hareket ve sesle canlandırdık, içinde gezilebilen bir oyuna dönüştürdük.",
-  "yapay_zeka": "Yapay zekâ kullandık ve bunu açıkça belirtiyoruz. Haliç videosunu ekibimiz yapay zekâ destekli bir araçla hareketlendirdi; anlatımı ElevenLabs ile seslendirildi. Videonun ikinci yarısında görülen bugünkü biçimli ay-yıldızlı bayrak minyatürün aslında yoktur; onu yapay zekâ eklemiştir. Diğer sahneler kodla, hareket ve ışık efektleriyle canlandırıldı. Sitenin ve oyunun kodunun büyük bölümünü, 3B Oyun’un Blender modellerini, oyundaki görev ve konuşmaların taslağını, Nakkaş Sensin’deki yeni figürlerin kesimini ve tanıtım videosunu Claude (Anthropic) ile hazırladık. Müziklerin çoğu dönemin besteleridir; açık lisanslı notalardan, tarayıcıda kodla seslendiriliyor. Üç parça ise gerçek kayıttır. Anket ifadelerinin düzenlenmesinde de Claude’dan yararlandık; ifadeleri ekip ve danışman kontrol etti. Nakış Rehberi’ndeki sahne açıklamaları Tulum’un (2021) kitabından aynen alınmıştır. Kaynak taramasında yapay zekâdan yardım aldık, doğrulayamadıklarımızı 'yorum' diye işaretledik."
+  "yapay_zeka": "Yapay zekâ kullandık ve bunu açıkça belirtiyoruz. Canlı Nakış’taki beş videoyu Claude (Anthropic) ile kodla hazırladık: yalnızca minyatürün kendi çizgileri oynatıldı, resme yeni bir figür ya da nesne eklenmedi. Sitenin ve oyunun kodunun büyük bölümünü, 3B Oyun’un Blender modellerini, oyundaki görev ve konuşmaların taslağını, Nakkaş Sensin’deki yeni figürlerin kesimini ve tanıtım videosunu Claude (Anthropic) ile hazırladık. Müziklerin çoğu dönemin besteleridir; açık lisanslı notalardan, tarayıcıda kodla seslendiriliyor. Üç parça ise gerçek kayıttır. Anket ifadelerinin düzenlenmesinde de Claude’dan yararlandık; ifadeleri ekip ve danışman kontrol etti. Nakış Rehberi’ndeki sahne açıklamaları Tulum’un (2021) kitabından aynen alınmıştır. Kaynak taramasında yapay zekâdan yardım aldık, doğrulayamadıklarımızı 'yorum' diye işaretledik."
  },
  "kaynakca": [
   {

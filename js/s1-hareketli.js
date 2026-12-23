@@ -4,7 +4,7 @@ import audio from './audio.js';
 import { inkCancel } from './fx.js';
 
 const SIRA = ['kale', 'halic', 'fil', 'mehter', 'merdiven']; // şenliğin gün sırası
-const MUZIK = { halic: 'halic', kale: 'gece', fil: 'gece', mehter: 'mehter', merdiven: 'saray' };
+const MUZIK = { kale: 'gece', halic: 'halic', fil: 'plak', mehter: 'mesk', merdiven: 'ney' };
 const BOLUM = 5; // her altyazı kaç saniye
 
 let kok, liste = [], secili = 0, gorunur = false, video, ekranEl, tamBtn, yaziEl, hikayeEl, adEl, kunyeEl, tamHikaye, seritBtn = [], cumle = -1, enCok = 0, izlendi = false;

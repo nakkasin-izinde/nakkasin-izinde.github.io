@@ -18,7 +18,7 @@ export function ac() {
   onceki = document.activeElement;
   kat = document.createElement('div'); kat.className = 'tanitim'; kat.setAttribute('role', 'dialog'); kat.setAttribute('aria-modal', 'true'); kat.setAttribute('aria-label', 'Tanıtım videosu');
   kat.innerHTML = `<div class="tn-ic">
-      <video src="assets/video/tanitim.mp4" poster="assets/video/tanitim-poster.jpg" playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="auto" aria-label="Projenin amacını ve sitedeki altı kapıyı anlatan, yazılı ve müzikli tanıtım videosu"></video>
+      <video src="assets/video/tanitim.mp4?m=2" poster="assets/video/tanitim-poster.jpg" playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="auto" aria-label="Projenin amacını ve sitedeki altı kapıyı anlatan, yazılı ve müzikli tanıtım videosu"></video>
       <div class="tn-alt"><p>Nakkaşın İzinde nedir, sitede neler var?</p><button type="button" class="dugme altin tn-gec">Tanıtımı geç</button></div>
     </div>`;
   document.body.append(kat); document.documentElement.classList.add('tanitim-acik');

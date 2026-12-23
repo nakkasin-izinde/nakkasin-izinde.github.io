@@ -40,9 +40,10 @@ const LEVNI = [
 // Seçilen ezginin sahnedeki etkisi (yorum)
 const SES = {
   mehter: 'Mehter sahneye törenin sesini getirir; göz, alayın önüne ve büyük figürlere gider.',
-  fasil: 'Fasıl bir meclis havası kurar; sahne seyirden çok sohbet ve sofra gibi okunur.',
+  plak: 'Eski plağın cızırtısı araya zaman koyar; sahne uzak bir hatıra gibi okunur.',
+  girizgah: 'Yavaş çalan ney sahneyi ağırlaştırır; göz tek tek figürlerde durur.',
   ney: 'Ney, kalabalığın ortasında içe dönük bir ses açar; şenlik biraz uzaktan izlenir.',
-  gece: 'Uzak davul ve cırcır, gecenin genişliğini duyurur; fişek beklenir.',
+  gece: 'Tek bir tanbur sahneyi sakinleştirir; şenlik geceye yaklaşır gibi okunur.',
   halic: 'Su sesi, sahneyi Haliç kıyısına bağlar; kayık ve gemi daha canlı okunur.',
   kanun: 'Tek bir kanun, sahneye sakin bir saray havası verir; göz figürlerde yavaş gezinir.',
   mesk: 'Kanun, tanbur, rebap ve bendir birlikte çalar; sahne bir meclis gibi okunur.',
@@ -148,7 +149,7 @@ export async function yorumKur(kap, ctx) {
   else duzen.push('Figürler sayfanın üst yarısında; alt taraf zemin olarak açık kalmış.');
   const gokte = K.filter(k => ['ay', 'fisek', 'leylek', 'bayrak'].includes(k.f.t)).length;
   if (gokte) duzen.push(`Gökte ${gokte} öge var; sahnenin yukarısı da boş değil.`);
-  const renkSes = [RENK[S.vakit || 'gunduz'], SES[S.muzik || 'fasil'] || ''].filter(Boolean);
+  const renkSes = [RENK[S.vakit || 'gunduz'], SES[S.muzik || 'mesk'] || ''].filter(Boolean);
   const duzenPano = el('div', { class: 'yr-pano', 'data-pano': 'duzen', hidden: '' },
     baslikli('Düzen', ...duzen.map(c => el('p', { text: c }))),
     baslikli('Renk', el('p', { text: renkSes[0] })),

@@ -52,13 +52,12 @@ const VAKIT_K = {
 };
 const MUZIK_K = {
   mehter: ['mehter', 'davul', 'zurna', 'kos ', 'nakkare'],
-  ney: ['=ney', '=neyi', 'ney tak', 'ney sesi', 'taksim', 'ussak'],
-  fasil: ['fasil', '=ud', '=udu', 'kanun', '=def', 'saz', 'beyati'],
-  saray: ['saray muzig', 'neva'],
-  kartlar: ['itri', 'segah'],
-  plak: ['plak', 'huseyni'],
+  ney: ['=ney', '=neyi', 'ney tak', 'ney sesi', 'taksim'],
+  mesk: ['mesk', 'fasil', '=def', 'bendir', 'rebap', 'saz'],
+  kanun: ['kanun'],
+  plak: ['plak', 'huseyni', '=ud', '=udu', 'kemence'],
   halic: ['su sesi', 'kurek sesi', 'dalga sesi'],
-  gece: ['circi', 'gece muzig', 'uzak davul'],
+  gece: ['tanbur', 'gece muzig'],
   sessiz: ['sessiz', 'sukut', 'muziksiz', 'sus'],
 };
 const SAYI = { bir: 1, iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9, on: 10, birkac: 3, cok: 4, coklu: 4, suru: 4, bircok: 4, kalabalik: 4, cift: 2, tek: 1 };
@@ -144,7 +143,7 @@ export function cozumle(metin, FIG) {
   // Vakit: söylenmediyse ay veya fişek geceyi çağırır
   if (!sonuc.vakit && sonuc.fig.some(f => f.t === 'ay' || f.t === 'fisek' || f.t === 'atesci')) sonuc.vakit = 'gece';
   // Müzik: söylenmediyse sahneye göre
-  if (!sonuc.muzik) sonuc.muzik = sonuc.fig.some(f => f.t === 'mehter') ? 'mehter' : sonuc.plan === 'deniz' ? 'halic' : sonuc.vakit === 'gece' ? 'gece' : 'fasil';
+  if (!sonuc.muzik) sonuc.muzik = sonuc.fig.some(f => f.t === 'mehter') ? 'mehter' : sonuc.plan === 'deniz' ? 'halic' : sonuc.vakit === 'gece' ? 'gece' : 'mesk';
   // Toplam figür sınırı: sahne boğulmasın
   let toplam = 0; for (const f of sonuc.fig) { f.n = Math.min(f.n, Math.max(0, 16 - toplam)); toplam += f.n; }
   sonuc.fig = sonuc.fig.filter(f => f.n > 0);

@@ -23,7 +23,7 @@ const INSAN = 3.3, GOZ = 2.4;
 const SAYFA = {
   halic: { W: 1413, H: 2217, ins: 420, muzik: 'halic', cx: -540, tip: 0 },
   fil: { W: 1413, H: 2216, ins: 370, cx: -180, tip: 1 },
-  merdiven: { W: 1411, H: 2217, ins: 720, muzik: 'saray', cx: 180, tip: 2 },
+  merdiven: { W: 1411, H: 2217, ins: 720, muzik: 'ney', cx: 180, tip: 2 },
   kale: { W: 1411, H: 2215, ins: 460, cx: 540, tip: 3 },
 };
 // OL: harita tasarım koordinatlarından OL kat yayılır; öğeler büyümez, araları açılır
@@ -2378,7 +2378,7 @@ function orayaGit(x, z) {
 }
 
 // ---------- bölge müziği ----------
-function muzikAdi(b) { const s = SAYFA[b]; if (s && s.muzik) return s.muzik; return gece > 0.5 ? 'gece' : 'fasil'; }
+function muzikAdi(b) { const s = SAYFA[b]; if (s && s.muzik) return s.muzik; return gece > 0.5 ? 'gece' : 'plak'; }
 function bolgeKontrol(dt) {
   const ad = Math.hypot(kam.x - MEYDAN_K.x, kam.z - MEYDAN_K.z) < 11 ? 'meydan' : lvAdi(kam.x);
   const yeni = muzikAdi(ad || 'kale') + (gece > 0.5 ? '' : '_g');
@@ -3028,7 +3028,7 @@ function kacisBitir() {
   setTimeout(() => {
     if (isikKapi) isikKapi.userData.hedef = 0; // geçilen kapı söner; dünyaya dönülürse orada durmaz
     try { cik(); } catch (e) {}
-    try { audio.music('ney'); } catch (e) {} // eve dönüş: girişteki ney
+    try { audio.music('mesk'); } catch (e) {} // eve dönüş: girişteki meşk
     el.perde.classList.remove('acik', 'kacis', 'beyaz');
     // sitedeki son anahtar: dönüşün sonu orada anlatılır
     try { window.dispatchEvent(new CustomEvent('ni:ilerleme', { detail: { ad: 'gezinti', n: 1, top: 1 } })); } catch (e) {}

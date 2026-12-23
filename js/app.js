@@ -38,7 +38,7 @@ async function yukle(asil, ornek) {
 const SAYFALAR = ['girizgah', 'hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti', 'hakkimizda'];
 const SIRA = ['girizgah', 'hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti'];
 const AD = { girizgah: 'Girizgâh: Nesir ve Sûrnâme', hareketli: 'Canlı Nakış', sahneler: 'Nakış Rehberi', kartlar: 'Kavram Sandığı', atolye: 'Nakkaş Sensin', gezinti: '3B Oyun', hakkimizda: 'Hakkımızda' };
-const MUZIK = { giris: 'ney', girizgah: 'girizgah', sahneler: 'saray', kartlar: 'kartlar', hakkimizda: 'ney' };
+const MUZIK = { giris: 'mesk', girizgah: 'girizgah', sahneler: 'ney', kartlar: 'kanun', hakkimizda: 'mesk' };
 const MODUL = { girizgah: s0, hareketli: s1, sahneler: s2, kartlar: s3 };
 const sonEfekt = {};
 
@@ -91,7 +91,7 @@ function kapiyiAc(sesli) {
   audio.unlock();
   audio.setMuted(!sesli);
   sesDugmesi();
-  if (sesli) { audio.music('ney'); audio.sfx('gecis'); }
+  if (sesli) { audio.music('mesk'); audio.sfx('gecis'); }
   const hizli = store.get('ni-gordu') === '1' || reduced();
   store.set('ni-gordu', '1');
   if (hizli) kapi.classList.add('hizli');
@@ -266,7 +266,7 @@ function kaynakEkle(liste) {
    Seçilen kapının kemeri büyüyerek ekranı kaplar: önce kapıya özgü hareket
    (perde açılır, kartlar savrulur, büyüteç yaklaşır…), eşikte kapının kendi
    sesi, ardından bölümün müziği. Yalnızca transform ve opacity kullanılır. */
-const KAPI_MUZIK = { girizgah: 'girizgah', hareketli: 'halic', sahneler: 'saray', kartlar: 'kartlar', atolye: 'fasil', gezinti: 'gece' };
+const KAPI_MUZIK = { girizgah: 'girizgah', hareketli: 'halic', sahneler: 'ney', kartlar: 'kanun', atolye: 'plak', gezinti: 'gece' };
 let iceriT = 0;
 function kapidanGir(e) {
   const a = e.target.closest && e.target.closest('.kapi-kart');
@@ -292,7 +292,7 @@ function kapidanGir(e) {
   a.classList.add('secildi');
   audio.unlock();
   audio.sfx('esik', { kapi: ad });
-  audio.music(KAPI_MUZIK[ad] || 'ney');
+  audio.music(KAPI_MUZIK[ad] || 'mesk');
   void kat.offsetWidth; kat.classList.add('ac');
   setTimeout(() => kat.classList.add('cek'), 260);
   setTimeout(() => {
@@ -387,7 +387,7 @@ async function hazirla() {
 }
 
 function basla() {
-  tanitim.kur(() => audio.music(MUZIK[aktif] || 'ney'));
+  tanitim.kur(() => audio.music(MUZIK[aktif] || 'mesk'));
   addEventListener('scroll', ustDolu, { passive: true });
   addEventListener('hashchange', hashIsle);
   // görünen ekran boyu her cihazda ölçülür (tabletin alt hareket çubuğu, adres çubuğu, eski tarayıcı); klavye açıkken ve yakınlaştırınca dokunulmaz

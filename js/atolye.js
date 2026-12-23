@@ -30,16 +30,14 @@ const VAKIT = {
   gece: { ad: 'Gece', ifade: 'gece vakti', kelime: [['şeb', 'gece'], ['mâh', 'ay'], ['kevkeb', 'yıldız']] },
 };
 const MUZIK = {
-  fasil: { ad: 'Fasıl', not: 'Beyâtî saz semâîsi, Nâyî Osman Dede.', kulak: 'beyâtî bir saz semâîsi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
-  ney: { ad: 'Ney', not: 'Uşşâk saz semâîsi, Kantemiroğlu.', kulak: 'uşşâk bir saz semâîsi', kelime: [['nây', 'ney'], ['nâle', 'inilti']] },
-  mehter: { ad: 'Mehter', not: 'Mahur peşrev, Gazi Giray Han.', kulak: 'mehterin kösü', kelime: [['nağme', 'ezgi']] },
-  saray: { ad: 'Saray', not: 'Nevâ saz semâîsi, Kantemiroğlu.', kulak: 'nevâ bir saz semâîsi', kelime: [['bezm', 'meclis']] },
-  kartlar: { ad: 'Itrî', not: 'Segâh yürük semâî, güftesi Nef’î.', kulak: 'Itrî’nin segâh yürük semâîsi', kelime: [['tûtî', 'papağan']] },
-  halic: { ad: 'Haliç', not: 'Rast saz semâîsi ve su sesi.', kulak: 'Haliç’in su sesi', kelime: [['mevc', 'dalga']] },
-  gece: { ad: 'Gece', not: 'Muhayyer peşrev, Kantemiroğlu.', kulak: 'gecenin muhayyer peşrevi', kelime: [['şeb', 'gece']] },
-  kanun: { ad: 'Kanun', not: 'Ruhi Ayangil, gerçek kayıt.', kulak: 'kanunun sesi' },
-  mesk: { ad: 'Meşk', not: 'Kanun, tanbur, rebap ve bendir; gerçek kayıt.', kulak: 'bir meşk' },
-  plak: { ad: 'Eski plak', not: 'Hüseynî saz semâîsi, gerçek kayıt.', kulak: 'hüseynî bir saz semâîsi', kelime: [['nağme', 'ezgi']] },
+  mesk: { ad: 'Meşk', not: 'Kanun, tanbur, rebap ve bendir.', kulak: 'bir meşk', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
+  plak: { ad: 'Eski plak', not: 'Hüseynî saz semâîsi, kemençe ve ud.', kulak: 'hüseynî bir saz semâîsi', kelime: [['nağme', 'ezgi']] },
+  kanun: { ad: 'Kanun', not: 'Ruhi Ayangil çalıyor.', kulak: 'kanunun sesi', kelime: [['bezm', 'meclis']] },
+  ney: { ad: 'Ney', not: 'Hüseynî saz semâîsi, Lavtacı Andon.', kulak: 'neyin sesi', kelime: [['nây', 'ney'], ['nâle', 'inilti']] },
+  girizgah: { ad: 'Ney, yavaş', not: 'Neyzen Yavuz Akalın çalıyor.', kulak: 'yavaş bir ney', kelime: [['nây', 'ney'], ['nâle', 'inilti']] },
+  gece: { ad: 'Tanbur', not: 'Tek başına tanbur.', kulak: 'tanburun sesi', kelime: [['şeb', 'gece']] },
+  halic: { ad: 'Haliç', not: 'Kanun ve su sesi.', kulak: 'Haliç’in su sesi', kelime: [['mevc', 'dalga']] },
+  mehter: { ad: 'Mehter', not: 'Mahur peşrev, Gazi Giray Han. Notadan, bilgisayarla.', kulak: 'mehterin kösü', kelime: [['nağme', 'ezgi']] },
   sessiz: { ad: 'Sessiz', not: 'Yalnız sahne.', kulak: '', kelime: [['sükût', 'sessizlik']] },
 };
 // Türler: yorum ve siparişler türe bakar; düğmeler ise tek tek figürlerdir (js/atolye-figur.js).
@@ -88,7 +86,7 @@ const SIPARIS = [
 ];
 // ---------------------------------------------------------------- durum
 let S = { plan: null, vakit: null, muzik: null, fig: [], adim: 0 };
-try { const k = JSON.parse(localStorage.getItem(KAYIT) || 'null'); if (k && typeof k === 'object') S = Object.assign(S, k); } catch (e) {}
+try { const k = JSON.parse(localStorage.getItem(KAYIT) || 'null'); if (k && typeof k === 'object') S = Object.assign(S, k); S.muzik = { fasil: 'plak', saray: 'ney', kartlar: 'kanun' }[S.muzik] || S.muzik; } catch (e) {}
 if (!Array.isArray(S.fig)) S.fig = [];
 // eski kayıtlar: değişen görseller yenisine geçer, ipteki figürün altına ayrı bir ip konur
 S.fig = S.fig.filter(f => { if (!f) return false; if (S.k !== 2 && ESKI[f.v]) f.v = ESKI[f.v]; if (!VAR[f.v]) return false; f.t = VAR[f.v].t; return true; });
@@ -644,7 +642,7 @@ function vakitSec(k) { S.vakit = k; sonrakiFisek = 0; audio.sfx('tik'); if (k ==
 function ileri() {
   if (S.adim === 0 && !S.plan) { ipucu('Önce bir zemin seç.'); return; }
   if (S.adim === 3 && !S.vakit) S.vakit = 'gunduz';
-  if (S.adim === 2 && !S.muzik) { S.muzik = 'fasil'; }
+  if (S.adim === 2 && !S.muzik) { S.muzik = 'mesk'; }
   if (S.adim < SON) { audio.sfx(S.adim >= 3 ? 'ding' : 'zil'); adimaGit(S.adim + 1, true); }
 }
 function adimaGit(i, sessiz) {
@@ -738,7 +736,7 @@ export function mount(hedef) {
   } catch (e) { console.warn('atolye mount', e); }
 }
 export function enter() {
-  try { aktif = true; zaman0 = performance.now() / 1000 - sonT; audio.music(S.muzik || 'fasil'); baslat(); } catch (e) { console.warn('atolye enter', e); }
+  try { aktif = true; zaman0 = performance.now() / 1000 - sonT; audio.music(S.muzik || 'plak'); baslat(); } catch (e) { console.warn('atolye enter', e); }
 }
 export function leave() {
   try { aktif = false; durdur(); roket = []; parcacik = []; isik = []; } catch (e) {}

@@ -390,8 +390,11 @@ function basla() {
   tanitim.kur(() => audio.music(MUZIK[aktif] || 'ney'));
   addEventListener('scroll', ustDolu, { passive: true });
   addEventListener('hashchange', hashIsle);
-  // dvh bilmeyen eski tarayıcı (ör. akıllı tahta): görünen boyu ölçüp --gv'ye yaz
-  if (!(window.CSS && CSS.supports && CSS.supports('height', '1dvh'))) { const olc = () => document.documentElement.style.setProperty('--gv', innerHeight + 'px'); olc(); addEventListener('resize', olc); addEventListener('orientationchange', () => setTimeout(olc, 300)); }
+  // görünen ekran boyu her cihazda ölçülür (tabletin alt hareket çubuğu, adres çubuğu, eski tarayıcı); klavye açıkken ve yakınlaştırınca dokunulmaz
+  const vv = window.visualViewport, olc = () => {
+    if (vv && vv.scale > 1.01) return; const a = document.activeElement; if (a && /INPUT|TEXTAREA/.test(a.tagName) && !/range|checkbox|radio|button/.test(a.type)) return;
+    document.documentElement.style.setProperty('--gv', Math.floor(Math.min(innerHeight, vv ? vv.height : innerHeight)) + 'px'); };
+  olc(); addEventListener('resize', olc); if (vv) vv.addEventListener('resize', olc); document.addEventListener('fullscreenchange', () => { olc(); setTimeout(olc, 300); }); addEventListener('orientationchange', () => setTimeout(olc, 300)); addEventListener('focusout', () => setTimeout(olc, 300));
   // tek ekranlık sayfalarda gizli kaydırma birikip alt düğmeleri ekran dışına itmesin
   addEventListener('scroll', e => {
     const k = e.target; if (!document.documentElement.classList.contains('tek-ekran')) return;

@@ -25,10 +25,7 @@ export function mount(el, v) {
       <div class="s2-sayfa sag"></div>
       <div class="s2-yaprak" aria-hidden="true"><div class="yuz"></div><div class="yuz arka"></div></div>
     </div>
-    <div class="s2-gezgin">
-      <button type="button" class="dugme" data-yon="-1">Önceki sayfa</button>
-      <button type="button" class="dugme" data-yon="1">Sonraki sayfa</button>
-    </div>`;
+    <nav class="alt-gez s2-gez" aria-label="Gezinme"><button type="button" data-yon="-1" aria-label="Önceki minyatürün sayfası"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Önceki</span></button><span class="alt-say" aria-live="polite"></span><button type="button" class="ileri" data-yon="1" aria-label="Sonraki minyatürün sayfası"><span>Sonraki</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></nav>`;
   kitap = el.querySelector('.s2-kitap'); solSayfa = el.querySelector('.s2-sayfa.sol'); sagSayfa = el.querySelector('.s2-sayfa.sag');
   const sk = el.querySelector('.s2-sekme');
   liste.forEach((m, i) => {
@@ -43,7 +40,7 @@ export function mount(el, v) {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault(); const n = (secili + (e.key === 'ArrowRight' ? 1 : -1) + liste.length) % liste.length; git(n); sekmeler[n].focus();
   });
-  el.querySelectorAll('.s2-gezgin .dugme').forEach(b => b.addEventListener('click', () => git((secili + +b.dataset.yon + liste.length) % liste.length)));
+  el.querySelectorAll('.s2-gez button').forEach(b => b.addEventListener('click', () => git((secili + +b.dataset.yon + liste.length) % liste.length)));
   document.addEventListener('click', e => { if (acikBalon && !e.target.closest('.s2-balon, .s2-nokta')) balonKapat(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && acikBalon) { const b = acikBalon.nokta; balonKapat(); b.focus(); } });
   addEventListener('ni:minyatur', e => { const i = liste.findIndex(m => m.id === e.detail.id); if (i >= 0) git(i); });
@@ -69,6 +66,7 @@ function goster(i) {
   secili = i; balonKapat();
   gorulenS.add(i); ilerle('sahneler', gorulenS.size, liste.length);
   const m = liste[i];
+  kok.querySelector('.s2-gez .alt-say').textContent = `${i + 1} / ${liste.length}`;
   sekmeler.forEach((b, k) => { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
   { const b = sekmeler[i], s = b.parentElement; s.scrollLeft = b.offsetLeft - s.offsetLeft - (s.clientWidth - b.offsetWidth) / 2; } // telefonda seçili sekme görünür kalsın
   kitap.setAttribute('aria-label', m.ad);

@@ -25,7 +25,8 @@ export function mount(el, v) {
       <p class="s3-ipucu" aria-hidden="true"><svg viewBox="0 0 58 40"><path d="M4 14C16 2 38 2 52 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 3"/><path d="M48 7l5 5-7 2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M26 38v-9c-3-2-6-5-5-7 1-1 3 0 5 2v-11c0-2 3-2 3 0v8c0-2 3-2 3 0v1c0-2 3-2 3 0v1c0-2 3-2 3 0v7c0 4-2 6-3 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Dokunulduğunda kart çevrilir</p>
     </div>
     <div class="s3-izgara"></div>
-    <div class="s3-av" hidden></div>`;
+    <div class="s3-av" hidden></div>
+    <nav class="alt-gez s3-gez" aria-label="Gezinme"><button type="button" data-yon="-1" aria-label="Önceki kartlar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Önceki</span></button><span class="alt-say" aria-live="polite"></span><button type="button" class="ileri" data-yon="1" aria-label="Sonraki kartlar"><span>Sonraki</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></nav>`;
   const ab = document.createElement('button'); ab.type = 'button'; ab.className = 's3-av-ac'; ab.textContent = 'Kavram avı';
   ab.addEventListener('click', () => (avAcik() ? avKapat() : avBasla())); el.querySelector('.s3-ust').append(ab);
   const sz = el.querySelector('.s3-suzgec');
@@ -38,6 +39,16 @@ export function mount(el, v) {
   });
   const iz = el.querySelector('.s3-izgara');
   kartlar.forEach(k => iz.append(kartYap(k)));
+  // alttaki düğmeler: bir karta kadar kaydırır; sayaç en soldaki (telefonda ortadaki) kartı söyler
+  const gez = el.querySelector('.s3-gez'), say = gez.querySelector('.alt-say'), [gb, ib] = gez.querySelectorAll('button');
+  const gorunen = () => [...iz.querySelectorAll('.kart')].filter(k => !k.hidden);
+  const guncel = () => { const L = gorunen(); if (!L.length || !iz.clientWidth) return; const r = iz.getBoundingClientRect(), T = L.map(k => k.getBoundingClientRect());
+    const a = T.findIndex(q => (q.left + q.right) / 2 > r.left), b = T.length - 1 - [...T].reverse().findIndex(q => (q.left + q.right) / 2 < r.right);
+    say.textContent = a === b ? `${a + 1} / ${L.length}` : `${a + 1}-${b + 1} / ${L.length}`; gb.disabled = iz.scrollLeft < 4; ib.disabled = iz.scrollLeft > iz.scrollWidth - iz.clientWidth - 4; };
+  gez.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const L = gorunen(); if (!L.length) return; const adim = L.length > 1 ? L[1].offsetLeft - L[0].offsetLeft : iz.clientWidth;
+    audio.sfx('tik', { gain: .1 }); iz.scrollBy({ left: +b.dataset.yon * adim * Math.max(1, Math.floor(iz.clientWidth / adim)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
+  iz.addEventListener('scroll', guncel, { passive: true }); new ResizeObserver(guncel).observe(iz); new MutationObserver(guncel).observe(iz, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
   // kartlar yan yana tek sırada: fare tekerleği sırayı yana kaydırır
   iz.addEventListener('wheel', e => {
     if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || iz.scrollWidth <= iz.clientWidth || e.target.closest('.kart-arka .icerik')) return;

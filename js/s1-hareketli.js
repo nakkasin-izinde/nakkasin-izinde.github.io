@@ -53,16 +53,15 @@ export function mount(el, v) {
       <p class="s1-etiket"></p>
       <h3 class="s1-ad"></h3>
       <p class="s1-kunye"></p>
-      <div class="s1-hikaye" aria-live="polite"></div>
-      <details class="s1-anlatim" hidden><summary>Videonun anlatım metni</summary><p></p></details>
       <div class="s1-kontrol">
-        <button type="button" class="dugme s1-ok" data-yon="-1" aria-label="Önceki minyatür"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
-        <button type="button" class="dugme s1-ok" data-yon="1" aria-label="Sonraki minyatür"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
         <button type="button" class="anahtar" aria-pressed="false" hidden><span class="yuva" aria-hidden="true"></span>Videonun kendi sesi</button>
       </div>
+      <div class="s1-hikaye" aria-live="polite"></div>
+      <details class="s1-anlatim" hidden><summary>Videonun anlatım metni</summary><p></p></details>
     </div>
     <div class="s1-serit" role="tablist" aria-label="Minyatür seç"></div>
-  </div>`;
+  </div>
+  <nav class="alt-gez s1-gez" aria-label="Gezinme"><button type="button" data-yon="-1" aria-label="Önceki minyatür"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2L4 8l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Önceki</span></button><span class="alt-say" aria-live="polite"></span><button type="button" class="ileri" data-yon="1" aria-label="Sonraki minyatür"><span>Sonraki</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></nav>`;
   cnv = el.querySelector('canvas'); g = cnv.getContext('2d');
   video = el.querySelector('video'); video.src = 'assets/video/halic.mp4';
   hikayeEl = el.querySelector('.s1-hikaye'); adEl = el.querySelector('.s1-ad'); kunyeEl = el.querySelector('.s1-kunye'); etiketEl = el.querySelector('.s1-etiket');
@@ -80,7 +79,7 @@ export function mount(el, v) {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault(); const n = (secili + (e.key === 'ArrowRight' ? 1 : -1) + liste.length) % liste.length; sec(n, true); seritBtn[n].focus();
   });
-  el.querySelectorAll('.s1-ok').forEach(b => b.addEventListener('click', () => sec((secili + +b.dataset.yon + liste.length) % liste.length, true)));
+  el.querySelectorAll('.s1-gez button').forEach(b => b.addEventListener('click', () => sec((secili + +b.dataset.yon + liste.length) % liste.length, true)));
   // bölüm görünürken sol/sağ ok tuşları (bir alan yazılmıyorsa)
   addEventListener('keydown', e => {
     if (!gorunur || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -142,6 +141,7 @@ function sec(i, kullanici) {
   const degisti = i !== secili || !adEl.textContent;
   secili = i;
   const m = liste[i];
+  kok.querySelector('.s1-gez .alt-say').textContent = `${i + 1} / ${liste.length}`;
   seritBtn.forEach((b, k) => { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
   adEl.textContent = m.ad;
   const kunye = [m.yaprak && `Sûrnâme-i Vehbî, yaprak ${m.yaprak}`, m.sayfa && `tıpkıbasım sayfa ${m.sayfa}`].filter(Boolean).join(', ');
@@ -149,7 +149,7 @@ function sec(i, kullanici) {
   const vid = m.id === 'halic';
   etiketEl.textContent = vid ? 'Ekibimizin yapay zekâ ile hareketlendirdiği video' : 'Kodla hareketlendirilmiş video';
   etiketEl.classList.toggle('yz', vid);
-  sesAnahtar.hidden = !vid;
+  sesAnahtar.hidden = !vid; sesAnahtar.parentElement.hidden = !vid;
   const anl = veri.sahneler && veri.sahneler.anlatim_halic;
   anlatimEl.hidden = !(vid && anl);
   if (vid && anl) anlatimEl.querySelector('p').textContent = anl;

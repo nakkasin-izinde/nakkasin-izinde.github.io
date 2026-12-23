@@ -7,7 +7,7 @@
 addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s(t){if(l)f.push(t-l);l=t;if(f.length<90&&!document.hidden)requestAnimationFrame(s);else if(f.length>=60){f.sort(function(a,b){return a-b});if(f[f.length>>1]>25)h.classList.add('yavas');}}requestAnimationFrame(s);},2500);});})();</script>
 <title>Nakkaşın İzinde</title>
 <meta name="claude:search" content="Nakkaşın İzinde, Sûrnâme-i Vehbî ve Levnî'nin minyatürleri üzerinden Divan edebiyatını anlatan altı bölümlü etkileşimli bir lise projesi sitesidir. Ziyaretçi nesri ve sûrnâmeyi tanır, hareketlendirilmiş minyatürleri izler, sahneleri büyüteçle okur, dönen kavram kartlarını çevirir, kendi sahnesini kurar ve minyatürün içinde üç boyutlu gezinir. Tezhipli bir kitap kapağıyla açılır; gece laciverdi, âhar kâğıt ve varak altın renklerinde, tarayıcıda sentezlenen dönem müziği ve ses efektleriyle.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nakkaşın İzinde">
@@ -36,6 +36,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
 <link rel="stylesheet" href="css/anket.css">
 <link rel="stylesheet" href="css/cila.css">
 <link rel="stylesheet" href="css/tanitim.css">
+<link rel="stylesheet" href="css/sigdir.css">
 </head>
 <body class="kapali forty">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -89,6 +90,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
     <p class="menu-bas">Nakkaşın İzinde</p>
     <nav aria-label="Bölümler"><ul class="ust-nav menu-linkler">
       <li><a href="#giris">Ana sayfa</a></li>
+      <li><a href="#giris" data-anket="giris">Giriş anketi</a></li>
       <li><a href="#girizgah">Girizgâh: Nesir ve Sûrnâme</a></li>
       <li><a href="#hareketli">Canlı Nakış</a></li>
       <li><a href="#sahneler">Nakış Rehberi</a></li>
@@ -119,6 +121,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
       <h2 id="giris-baslik" class="giris-ad">Nakkaşın İzinde</h2>
       <svg class="giris-ayrac" viewBox="0 0 240 20" aria-hidden="true"><path d="M4 10h86M150 10h86" stroke="currentColor" stroke-width="1"/><path d="M120 1c8 5 16 7 20 9-4 2-12 4-20 9-8-5-16-7-20-9 4-2 12-4 20-9z" fill="currentColor"/><circle cx="94" cy="10" r="2.4" fill="currentColor"/><circle cx="146" cy="10" r="2.4" fill="currentColor"/></svg>
       <p class="giris-sunus">1720'de İstanbul'da on beş gün süren bir şenlik yapıldı. Vehbî bu şenliği nesirle yazdı, Levnî resmetti. Sen o sayfaya fazla yakından baktın ve sayfa seni içine aldı. Eve dönmenin tek yolu sayfaları tanımak.</p>
+      <p class="giris-anket"><button type="button" class="dugme altin" data-anket="giris">Giriş anketi</button><span>Siteyi gezmeden önce doldur. Yaklaşık 5 dakika sürer, adın sorulmaz.</span></p>
       <div class="giris-dugmeler">
         <a class="dugme altin" href="#kapilar">Çıkış yolunu ara</a>
         <a class="dugme" href="#girizgah">Birinci kapıdan başla</a>
@@ -157,7 +160,7 @@ addEventListener('load',function(){setTimeout(function(){var f=[],l=0;function s
     </ul>
     <aside class="anket-serit" aria-labelledby="as-baslik">
       <div><h3 id="as-baslik">Gezini bitirdin mi?</h3><p>Uygulamaya karekodla katıldıysan siteyi gezdikten sonra çıkış anketini doldur. Yaklaşık 5 dakika sürer, adın sorulmaz.</p></div>
-      <div class="anket-serit-dugme"><button type="button" class="dugme altin" data-anket="cikis">Çıkış anketi</button><button type="button" class="dugme" data-anket="giris">Giriş anketi</button></div>
+      <div class="anket-serit-dugme"><button type="button" class="dugme altin" data-anket="cikis">Çıkış anketi</button></div>
     </aside>
     <p class="kapi-hakkimizda"><a href="#hakkimizda">Hakkımızda, kaynakça ve karekod</a></p>
   </div>

@@ -85,13 +85,16 @@ function kapiyiKur() {
 }
 
 let acildi = false;
-function kapiyiAc(sesli) {
+function kapiyiAc(sesli, mod) {
   if (acildi) return; acildi = true;
   const kapi = $('#kapi');
   audio.unlock();
   audio.setMuted(!sesli);
   sesDugmesi();
   if (sesli) { audio.music('mesk'); audio.sfx('gecis'); }
+  // giriş anketi düğmeye basılır basılmaz açılır, kapı arkada açılır; tanıtım videosu anketten sonra (cevapları etkilemesin)
+  let kapiBitti; const kapiAcik = new Promise(r => { kapiBitti = r; });
+  guvenli(() => anket.acilista(() => kapiAcik.then(() => tanitim.acilista()), mod === 'kilit'));
   const hizli = store.get('ni-gordu') === '1' || reduced();
   store.set('ni-gordu', '1');
   if (hizli) kapi.classList.add('hizli');
@@ -103,7 +106,7 @@ function kapiyiAc(sesli) {
     setTimeout(() => {
       kapi.hidden = true;
       basla();
-      guvenli(() => anket.acilista(() => tanitim.acilista())); // tanıtım videosu anketten sonra: giriş cevaplarını etkilemesin; giriş anketi: siteye girmeden önce bir kez sorulur
+      kapiBitti();
     }, reduced() ? 10 : 450);
   }, sure);
 }
@@ -338,7 +341,7 @@ async function hazirla() {
   { const gs = $('.giris-semse'); if (gs) gs.innerHTML = semseSVG({ w: 760, h: 520 }); }
   $$('.giris-kose').forEach(k => { k.innerHTML = kosebentSVG(); });
   try { kapakKur(); } catch (e) { /* kapak süsü olmadan da çalışır */ }
-  $$('[data-gir]').forEach(b => b.addEventListener('click', () => kapiyiAc(b.dataset.gir === 'ses')));
+  $$('[data-gir]').forEach(b => b.addEventListener('click', () => kapiyiAc(b.dataset.gir === 'ses', b.dataset.mod)));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !acildi && !$('#kapi').hidden) kapiyiAc(true); });
   setTimeout(() => { const b = $('[data-gir="ses"]'); b && b.focus({ preventScroll: true }); }, 50);
 
@@ -357,6 +360,7 @@ async function hazirla() {
 
   guvenli(() => anahtar.kur());
   guvenli(() => anket.kur());
+  anahtar.oyunSonuBagla(devam => anket.sonda(devam));
   { const h = hashAd(); gorunurluk(SAYFALAR.includes(h) && anahtar.acikMi(h) ? h : 'giris'); }
   addEventListener('ni:kart', e => { if (aktif !== 'kartlar') guvenli(() => yanKartAc(+(e.detail && e.detail.no))); });
   addEventListener('ni:minyatur', () => sayfayaGec('sahneler'));
@@ -413,7 +417,7 @@ function basla() {
   }
   gozle();
   hashIsle();
-  if (!hashAd() || hashAd() === 'giris') { const b = $('.giris .dugme'); b && b.focus({ preventScroll: true }); }
+  if ((!hashAd() || hashAd() === 'giris') && !$('.anket')) { const b = $('.giris .dugme'); b && b.focus({ preventScroll: true }); }
 }
 
 hazirla();

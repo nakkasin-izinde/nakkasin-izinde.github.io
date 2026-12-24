@@ -16,6 +16,8 @@
 
 /* ---- tek ekran düzeni ---- */
 html.tek-ekran,html.tek-ekran body{height:100%;overflow:hidden;overscroll-behavior:none}
+/* tablette adres çubuğu gizlenince %100 kısa kalır ve gövde alttaki düğmeleri keser: gövde görünen ekrandan kısa olmasın */
+html.tek-ekran body{height:max(100vh,var(--gv))}
 html.tek-ekran .alt{display:none}
 html.tek-ekran .ust{background:none!important;box-shadow:none!important;pointer-events:none;height:60px;padding-top:0}
 html.tek-ekran .ust-ad,html.tek-ekran .ust-nav{display:none}

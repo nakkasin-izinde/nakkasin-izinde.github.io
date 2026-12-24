@@ -119,9 +119,15 @@ export function mount(el, v) {
   sec($('.gr-surname', el), NELER); sec($('.gr-sayilar', el), SAYI);
   // 5. yaprak: yazının altından resim
   const karsi = $('.gr-karsi', el), r = $('input', karsi);
-  r.addEventListener('input', () => { karsi.style.setProperty('--k', r.value + '%'); if (+r.value <= 35 && !acildi) { acildi = true; gorulen.add(4); ilerle(); ses('ding', { gain: 0.16 }); } });
+  r.addEventListener('input', () => { karsi.style.setProperty('--k', r.value + '%'); if (+r.value <= 35 && !acildi) { acildi = true; gorulen.add(4); ilerle(); ileriYaz(); ses('ding', { gain: 0.16 }); } });
+  // sürüklemeden de açılır: düğme çizgiyi kendisi çeker
+  resmiAc = () => {
+    const bas = performance.now(), ilk = +r.value, sure = reduced() ? 1 : 1100;
+    const adim = t => { const k = Math.min(1, Math.max(0, (t - bas) / sure)); r.value = Math.round(ilk * (1 - k)); r.dispatchEvent(new Event('input')); if (k < 1) requestAnimationFrame(adim); };
+    requestAnimationFrame(adim);
+  };
 
-  $('.ileri', el).addEventListener('click', () => git(no + 1)); $('.geri', el).addEventListener('click', () => git(no - 1));
+  $('.ileri', el).addEventListener('click', () => { if (no < 4) git(no + 1); else if (!acildi) resmiAc(); else location.hash = 'kapilar'; }); $('.geri', el).addEventListener('click', () => git(no - 1));
   $$('[data-git]', el).forEach(b => b.addEventListener('click', () => git(+b.dataset.git)));
   document.addEventListener('keydown', e => {
     if (document.body.dataset.sayfa !== 'girizgah' || e.target.matches('input') || document.querySelector('.anket,.anahtar-perde')) return;
@@ -138,9 +144,11 @@ function git(i) {
 function ciz(yon = 0) {
   $$('.gr-yaprak', kok).forEach((y, i) => { y.hidden = i !== no; y.classList.remove('ileri-gel', 'geri-gel'); if (i === no && yon && !reduced()) y.classList.add(yon > 0 ? 'ileri-gel' : 'geri-gel'); });
   $$('[data-git]', kok).forEach((b, i) => { if (i === no) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-  $('.geri', kok).disabled = no === 0; $('.ileri', kok).disabled = no === 4;
+  $('.geri', kok).disabled = no === 0; ileriYaz();
   if (document.body.dataset.sayfa === 'girizgah') { if (no < 4) gorulen.add(no); ilerle(); }
 }
+let resmiAc = () => {};
+function ileriYaz() { const b = $('.ileri', kok); b.classList.toggle('son', no === 4); b.textContent = no < 4 ? 'Sonraki yaprak' : acildi ? 'Kapılara dön' : 'Resmi aç'; }
 function ilerle() {
   $$('[data-git]', kok).forEach((b, i) => b.classList.toggle('okundu', gorulen.has(i)));
   window.dispatchEvent(new CustomEvent('ni:ilerleme', { detail: { ad: 'girizgah', n: gorulen.size, top: 5 } }));

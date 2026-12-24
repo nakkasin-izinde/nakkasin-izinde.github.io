@@ -131,3 +131,4 @@
 /* bölüm içinde anahtar sayacı görev şeridinin üstüne binmesin: şerit zaten aynı bilgiyi verir */
 html.tek-ekran .ust-anahtar{display:none}
 body.forty .kapi-listesi .kapi-hikaye,body.forty .kapi-listesi .kapi-baslik{text-align:left}
+@media (max-width:420px){.gr-gez .ileri.son{font-size:16px}.gr-gez .ileri.son::after{content:none}}

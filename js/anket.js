@@ -6,7 +6,7 @@ import { kosebentSVG, ayracSVG } from './fx.js';
 
 // Google E-Tablo'ya yazan Apps Script adresi (https://script.google.com/macros/s/…/exec).
 // Cevaplar yalnızca katılımcı karekoduyla (?uygulama=KOD) girenlerden kaydedilir; kodu tablo doğrular, burada yazmaz.
-// Karekodsuz ziyaretçiye anket kendiliğinden açılmaz; menüden açarsa deneme kipindedir, cevapları hiçbir yere gitmez.
+// Giriş anketi "Hikâyeyle gez"e basılınca, çıkış anketi 3B oyun bitince açılır. Karekodsuz ziyaretçide deneme kipindedir, cevapları hiçbir yere gitmez.
 const KAYIT_URL = '';
 
 const SECENEK = ['Katılmıyorum', 'Pek katılmıyorum', 'Kısmen katılıyorum', 'Katılıyorum'];
@@ -202,15 +202,23 @@ export function kur() {
   kontrol = koduDogrula();
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-anket]'); if (!b) return; e.preventDefault(); goster(b.dataset.anket); });
   addEventListener('hashchange', () => { const t = OZEL(); if (t && !document.body.classList.contains('kapali')) goster(t); });
-  // altı anahtar tamamlanıp kitap kapanınca çıkış anketi sorulur
-  addEventListener('ni:bitti', () => { if (kodOku() && !store.get('ni-anket-cikis')) setTimeout(() => goster('cikis'), 900); });
+  addEventListener('ni:kacis', () => { if (!kat) sonda(); }); // oyun yeniden bitirilirse (anahtar zaten alınmışsa) yine sorulur
   addEventListener('online', gonder); gonder();
 }
-export function acilista(bitince) { // bitince: anket kapanınca ya da hiç açılmazsa çağrılır
+// 3B oyun bitince: çıkış anketi doğrudan açılır, kapanınca bitince çağrılır; daha önce doldurulduysa hemen geçilir
+let sondaBekle = false; // tam ekrandan çıkılırken ikinci kez açılmasın
+export function sonda(bitince) {
+  if (sondaBekle) return;
+  if (store.get('ni-anket-cikis')) { bitince && bitince(); return; }
+  const ac = () => { sondaBekle = false; goster('cikis', bitince); }, fs = document.fullscreenElement && document.exitFullscreen ? document.exitFullscreen() : null;
+  sondaBekle = true; if (fs && fs.then) fs.then(ac, ac); else ac();
+}
+export function acilista(bitince, hikaye) { // bitince: anket kapanınca ya da hiç açılmazsa çağrılır
   const t = OZEL();
-  kontrol.then(() => {
+  // bağlantı yavaşsa öğrenci bekletilmez
+  Promise.race([kontrol, new Promise(r => setTimeout(r, 2500))]).then(() => {
     if (kat) return;
     if (t) goster(t, t === 'giris' ? bitince : null);
-    else if (kodOku() && !store.get('ni-anket-giris')) goster('giris', bitince); else bitince && bitince();
+    else if ((hikaye || kodOku()) && !store.get('ni-anket-giris')) goster('giris', bitince); else bitince && bitince();
   });
 }

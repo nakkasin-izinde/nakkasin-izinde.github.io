@@ -1,6 +1,6 @@
 /* Öğrenci anketi: sitenin âhar kâğıdı, altın cetveli ve yazı tipleriyle tek pencere */
 html.anket-acik,html.anket-acik body{overflow:hidden}
-.anket{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:rgba(22,26,46,.88);opacity:0;transition:opacity .3s}
+.anket{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:rgba(22,26,46,.88);opacity:0;transition:opacity .3s}
 .anket.acik{opacity:1}
 .ak-kagit{display:flex;flex-direction:column;width:min(860px,100%);max-height:100%;margin:0;color:var(--murekkep);background:var(--kagit-doku),linear-gradient(180deg,#f8efd8,#f0e0b8);
   border:1px solid #c39a52;box-shadow:inset 0 0 0 5px #f6ebcf,inset 0 0 0 7px var(--lacivert),inset 0 0 0 8px #c39a52,0 30px 70px -20px rgba(0,0,0,.7);padding:9px;transform:translateY(14px);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
@@ -45,6 +45,7 @@ html.anket-acik,html.anket-acik body{overflow:hidden}
 .ak-geri{border:1px solid transparent;background:none;color:#5a3c22;text-decoration:underline;text-underline-offset:4px;padding-inline:4px!important}
 .ak-geri:hover{color:#8d2016}
 .ak-birak{border:1px solid rgba(141,32,22,.55);background:none;color:#8d2016}
+.ak-kagit footer .ak-birak{align-self:center;min-height:34px;padding:4px 12px;font-size:14px}
 .ak-birak:hover{background:#f3d9c6}
 .ak-onay{flex:none;margin:0;padding:12px clamp(18px,8vw,84px) 18px;background:#f3d9c6}
 .ak-onay[hidden],.ak-kagit footer[hidden]{display:none}

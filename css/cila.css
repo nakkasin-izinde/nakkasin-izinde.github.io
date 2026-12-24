@@ -35,8 +35,6 @@ button,a,[role="tab"]{touch-action:manipulation}
   .gr-sayfa.sol p:not(.gr-no){font-size:clamp(18px,1.55vw,23px)}
   .gr-sayfa h3{font-size:clamp(32px,3.5vw,52px)}
   .gr-no{font-size:15px}
-  .gr-kagit{height:clamp(220px,40vh,420px)}
-  .gr-kagit i{height:7px}
   .gr-aciklama{font-size:18.5px}
   .gr-karsi{height:min(100%,70vh)}
 }

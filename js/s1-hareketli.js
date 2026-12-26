@@ -4,7 +4,7 @@ import audio from './audio.js';
 import { inkCancel } from './fx.js';
 
 const SIRA = ['kale', 'halic', 'fil', 'mehter', 'merdiven']; // şenliğin gün sırası
-const MUZIK = { kale: 'gece', halic: 'halic', fil: 'plak', mehter: 'mesk', merdiven: 'ney' };
+const MUZIK = { halic: 'o-halic' }; // öbürleri 'o-minyatur'
 const BOLUM = 5; // her altyazı kaç saniye
 
 let kok, liste = [], secili = 0, gorunur = false, video, ekranEl, tamBtn, yaziEl, hikayeEl, adEl, kunyeEl, tamHikaye, seritBtn = [], cumle = -1, enCok = 0, izlendi = false;
@@ -116,8 +116,8 @@ function sec(i, kullanici) {
   video.poster = `assets/video/${m.id}-poster.jpg`; video.src = `assets/video/${m.id}.mp4`; video.setAttribute('aria-label', `${m.ad} minyatürünün canlandırılmış videosu`);
   cumle = -1; enCok = 0; yaz();
   if (kullanici) audio.sfx('tik');
-  if (gorunur) { audio.music(MUZIK[m.id] || 'gece'); oyna(); }
+  if (gorunur) { audio.music(MUZIK[m.id] || 'o-minyatur'); oyna(); }
 }
 
-export function enter() { gorunur = true; if (!liste.length) return; audio.music(MUZIK[liste[secili].id] || 'gece'); oyna(); }
+export function enter() { gorunur = true; if (!liste.length) return; audio.music(MUZIK[liste[secili].id] || 'o-minyatur'); oyna(); }
 export function leave() { gorunur = false; if (video) video.pause(); }

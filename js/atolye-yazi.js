@@ -51,9 +51,10 @@ const VAKIT_K = {
   gece: ['gece', 'karanlik', 'yildiz', 'mehtap', 'gece yarisi', '=seb'],
 };
 const MUZIK_K = {
+  'o-nakkas': ['orkestra', 'senlik ezgi', 'oynak', '=saz', '=sazi', 'saz sesi', 'baglama'],
   mehter: ['mehter', 'davul', 'zurna', 'kos ', 'nakkare'],
   ney: ['=ney', '=neyi', 'ney tak', 'ney sesi', 'taksim'],
-  mesk: ['mesk', 'fasil', '=def', 'bendir', 'rebap', 'saz'],
+  mesk: ['mesk', 'fasil', '=def', 'bendir', 'rebap'],
   kanun: ['kanun'],
   plak: ['plak', 'huseyni', '=ud', '=udu', 'kemence'],
   halic: ['su sesi', 'kurek sesi', 'dalga sesi'],

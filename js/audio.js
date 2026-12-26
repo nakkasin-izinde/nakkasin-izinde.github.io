@@ -1,9 +1,10 @@
 // Nakkaşın İzinde — ses motoru. Müzikler gerçek kayıttır (KAYIT tablosu, assets/*.m4a); efektler Web Audio ile burada üretilir.
+// Bölümlerin ana müziği orkestradır (ORKESTRA tablosu, assets/orkestra-*.m4a): öğretmenimizin saz kayıtları + kodla üretilen eşlik; dikişsiz döner.
 // Yalnız mehter parçası notadan çalınır (js/eserler.js; SymbTr, CC BY-NC-SA 4.0).
 // Kullanım:
 //   import audio from './audio.js'  (ya da window.NI.audio)
 //   audio.unlock()            -> ilk tıklamada çağır (tarayıcı kuralı)
-//   audio.music('mehter')     -> 'mesk' 'ney' 'girizgah' 'gece' 'kanun' 'halic' 'plak' 'mehter' 'sessiz'
+//   audio.music('mehter')     -> 'o-giris' 'o-rehber' 'o-minyatur' 'o-halic' 'o-kart' 'o-nakkas' 'mesk' 'ney' 'girizgah' 'gece' 'kanun' 'halic' 'plak' 'mehter' 'sessiz'
 //   audio.sfx('cevir')        -> 'tik' 'zil' 'cevir' 'sayfa' 'kalem' 'fisek' 'patlama' 'kos' 'gecis' 'su' 'ding' 'esik'(kapi)
 //                                'davul' 'zurna' 'alkis' 'fil' 'savrul' 'ates' 'selam' 'nakkare' 'cingene'
 //   audio.sfx('fisek',{pan:-.4,gain:.6})
@@ -265,12 +266,49 @@ function kayitKur(ad, ek) {
     setTimeout(() => { if (c.no === no) { c.e.pause(); try { c.src.disconnect(); } catch (e) {} } }, 1600);
   } };
 }
+// Orkestra: [döngü süresi (sn), güç]. Dosyanın başında ve sonunda döngünün yarım saniyelik devamı var; başa dönüş örneği örneğine, boşluksuz.
+// Parça bırakıldığı yerden sürer, her girişte aynı ölçüden başlamaz.
+const ORKESTRA = { giris: [92.66971, 0.42], rehber: [104.30254, 0.3], minyatur: [87.17694, 0.38], kart: [73.94000, 0.38], nakkas: [47.33438, 0.42] };
+const PAY = .5, kaldigi = {};
+let tampon = { ad: '', soz: null };
+function orkestraYukle(ad) {
+  if (tampon.ad === ad && tampon.soz) return tampon.soz;
+  const soz = fetch('assets/orkestra-' + ad + '.m4a').then(r => { if (!r.ok) throw new Error(ad + ' ' + r.status); return r.arrayBuffer(); }).then(v => new Promise((ok, hata) => {
+    let c = ctx; try { c = new OfflineAudioContext(2, 1, 32000); } catch (e) {} // 32 kHz: bellek üçte bir azalır
+    const p = c.decodeAudioData(v, ok, hata); p && p.catch && p.catch(hata);
+  }));
+  tampon = { ad, soz }; soz.catch(() => { if (tampon.soz === soz) tampon = { ad: '', soz: null }; });
+  return soz;
+}
+function orkestraKur(ad, ek) {
+  const [sure, guc] = ORKESTRA[ad]; let s = null, g = null, bitti = false, t0 = 0, bas = 0, ekDur = null;
+  return { bpm: 60, step() {}, start() {
+    const yol = musicBus; ekDur = ek && ek();
+    orkestraYukle(ad).then(b => {
+      if (bitti) return;
+      g = ctx.createGain(); g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.setTargetAtTime(guc, ctx.currentTime, 0.35); g.connect(yol);
+      s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = PAY; s.loopEnd = PAY + sure; s.connect(g);
+      bas = kaldigi[ad] || 0; t0 = ctx.currentTime; s.start(0, PAY + bas); A.calan = () => s && { ad, konum: (bas + ctx.currentTime - t0) % sure };
+    }).catch(e => { A.hata = 'orkestra: ' + e.message; });
+  }, stop() {
+    bitti = true; ekDur && ekDur(); if (!s) return;
+    kaldigi[ad] = (bas + ctx.currentTime - t0) % sure; s.stop(ctx.currentTime + 1.8);
+  } };
+}
+// giriş müziği ilk dokunuşta hazır olsun diye önceden iner (veri tasarrufunda inmez)
+addEventListener('load', () => { if (!(navigator.connection && navigator.connection.saveData) && !/nakis-rehberi/.test(location.pathname)) setTimeout(() => fetch('assets/orkestra-giris.m4a').then(r => r.arrayBuffer()).catch(() => {}), 1500); });
 // sekme arkaya alınınca müzik susar, dönünce kaldığı yerden sürer; bir engel çıkarsa ilk dokunuşta yeniden dener
-document.addEventListener('visibilitychange', () => { if (document.hidden) calar.forEach(c => c.e.pause()); else calarOynat(); });
-document.addEventListener('pointerup', () => { if (calan && calan.e.paused) calarOynat(); }, { passive: true });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { calar.forEach(c => c.e.pause()); ctx && ctx.suspend(); } else { ctx && ctx.resume(); calarOynat(); } });
+document.addEventListener('pointerup', () => { if (ctx && ctx.state !== 'running') ctx.resume(); if (calan && calan.e.paused) calarOynat(); }, { passive: true });
 const ESAS = { saray: 'ney', kartlar: 'kanun', fasil: 'plak' }; // eski adlar aynı kayda gider
 const PIECES = {
   sessiz: null,
+  'o-giris': () => orkestraKur('giris'),
+  'o-rehber': () => orkestraKur('rehber'),
+  'o-minyatur': () => orkestraKur('minyatur'),
+  'o-halic': () => orkestraKur('minyatur', waterLoop),
+  'o-kart': () => orkestraKur('kart'),
+  'o-nakkas': () => orkestraKur('nakkas'),
   mesk: () => kayitKur('mesk'),
   ney: () => kayitKur('ney'),
   girizgah: () => kayitKur('girizgah'),
@@ -304,9 +342,9 @@ A.music = name => {
   if (yeni === curName && cur) return; // aynı parça baştan başlamasın
   curName = yeni;
   const old = cur, oldBus = musicBus;
-  if (old) { oldBus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.4); old.stop && old.stop(); setTimeout(() => oldBus.disconnect(), 2500); }
+  if (old) { oldBus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.24); old.stop && old.stop(); setTimeout(() => oldBus.disconnect(), 2500); }
   musicBus = ctx.createGain(); musicBus.gain.value = 0.0001; musicBus.connect(master);
-  musicBus.gain.setTargetAtTime(0.5, ctx.currentTime + 0.3, 0.6);
+  musicBus.gain.setTargetAtTime(0.5, ctx.currentTime + 0.6, 0.5);
   cur = PIECES[curName] ? PIECES[curName]() : null;
   if (cur) { cur.start && cur.start(); nextT = ctx.currentTime + 0.2; stepN = 0; }
   if (!timer) timer = setInterval(tick, 50);
@@ -436,6 +474,7 @@ A.sfx = (name, o = {}) => {
 };
 A.unlock = () => {
   init(); if (!ctx) return;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} // iPhone sessiz tuşundayken de çalsın
   if (ctx.state === 'suspended') ctx.resume();
   calarKur();
   if (!cur && curName !== 'sessiz') { const n = curName; curName = 'sessiz'; A.music(n); }

@@ -21,7 +21,7 @@ const sesYaz = () => { b.setAttribute('aria-pressed', audio.muted ? 'true' : 'fa
 sesYaz();
 b.addEventListener('click', () => { audio.unlock(); audio.setMuted(!audio.muted); sesYaz(); if (!audio.muted) audio.sfx('tik'); });
 // tarayıcılar sesi ancak ilk dokunuştan sonra açar
-addEventListener('click', () => { audio.unlock(); audio.music('ney'); }, { once: true });
+addEventListener('click', () => { audio.unlock(); audio.music('o-rehber'); }, { once: true });
 
 const al = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 const yer = document.querySelector('[data-mount="sahneler"]');

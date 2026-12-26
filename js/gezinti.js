@@ -21,9 +21,9 @@ const KW = 1411, KH = 2215;
 // Her level kendi merkezinde (cx) durur; oyuncu +z'den girer, -z'ye bakar. Yerleşim eksene göre simetrik.
 const INSAN = 3.3, GOZ = 2.4;
 const SAYFA = {
-  halic: { W: 1413, H: 2217, ins: 420, muzik: 'halic', cx: -540, tip: 0 },
+  halic: { W: 1413, H: 2217, ins: 420, muzik: 'o-halic', cx: -540, tip: 0 },
   fil: { W: 1413, H: 2216, ins: 370, cx: -180, tip: 1 },
-  merdiven: { W: 1411, H: 2217, ins: 720, muzik: 'ney', cx: 180, tip: 2 },
+  merdiven: { W: 1411, H: 2217, ins: 720, muzik: 'o-minyatur', cx: 180, tip: 2 },
   kale: { W: 1411, H: 2215, ins: 460, cx: 540, tip: 3 },
 };
 // OL: harita tasarım koordinatlarından OL kat yayılır; öğeler büyümez, araları açılır
@@ -301,7 +301,7 @@ export function mount(hedefEl) {
 export function enter() {
   try {
     gorunur = true;
-    audio.music(durum === 'dunya' ? muzikAdi(bolge) : 'gece');
+    audio.music(durum === 'dunya' ? muzikAdi(bolge) : 'o-rehber');
     // bilgisayarda dokular önceden, boşta yüklenir; telefonda sayfa kasmasın diye yalnızca "içine gir"e basınca
     if (!kaba.matches) setTimeout(() => { const y = () => { if (gorunur && !yukleme && webgl2Var()) hazirla().catch(() => {}); }; if (window.requestIdleCallback) requestIdleCallback(y, { timeout: 2500 }); else y(); }, 900);
     basla();
@@ -482,7 +482,7 @@ function cik() {
   durumYap('duz');
   el.tablo.classList.remove('gizli'); el.img.style.visibility = '';
   el.pencere.classList.remove('acik', 'genis');
-  if (gorunur) audio.music('gece');
+  if (gorunur) audio.music('o-rehber');
   bolge = ''; girdi.yuk = 0; girdi.tuslar.clear(); resimGuncelle();
   dur();
   setTimeout(() => { try { el.gir.focus({ preventScroll: true }); } catch (e) {} }, 50);
@@ -2378,7 +2378,7 @@ function orayaGit(x, z) {
 }
 
 // ---------- bölge müziği ----------
-function muzikAdi(b) { const s = SAYFA[b]; if (s && s.muzik) return s.muzik; return gece > 0.5 ? 'gece' : 'plak'; }
+function muzikAdi(b) { const s = SAYFA[b]; if (s && s.muzik) return s.muzik; return gece > 0.5 ? 'o-rehber' : 'o-kart'; }
 function bolgeKontrol(dt) {
   const ad = Math.hypot(kam.x - MEYDAN_K.x, kam.z - MEYDAN_K.z) < 11 ? 'meydan' : lvAdi(kam.x);
   const yeni = muzikAdi(ad || 'kale') + (gece > 0.5 ? '' : '_g');
@@ -3028,7 +3028,7 @@ function kacisBitir() {
   setTimeout(() => {
     if (isikKapi) isikKapi.userData.hedef = 0; // geçilen kapı söner; dünyaya dönülürse orada durmaz
     try { cik(); } catch (e) {}
-    try { audio.music('mesk'); } catch (e) {} // eve dönüş: girişteki meşk
+    try { audio.music('o-giris'); } catch (e) {} // eve dönüş: girişteki müzik
     el.perde.classList.remove('acik', 'kacis', 'beyaz');
     // sitedeki son anahtar: dönüşün sonu orada anlatılır
     try { window.dispatchEvent(new CustomEvent('ni:ilerleme', { detail: { ad: 'gezinti', n: 1, top: 1 } })); } catch (e) {}

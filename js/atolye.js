@@ -30,6 +30,11 @@ const VAKIT = {
   gece: { ad: 'Gece', ifade: 'gece vakti', kelime: [['şeb', 'gece'], ['mâh', 'ay'], ['kevkeb', 'yıldız']] },
 };
 const MUZIK = {
+  'o-nakkas': { ad: 'Şenlik, oynak', not: 'Saz ve orkestra, düyek.', kulak: 'sazın başını çektiği oynak bir ezgi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
+  'o-kart': { ad: 'Şenlik, semâî', not: 'Saz ve orkestra, yürük semâî.', kulak: 'semâî usulünde bir şenlik ezgisi', kelime: [['sûr', 'şenlik'], ['nağme', 'ezgi']] },
+  'o-giris': { ad: 'Şenlik, aksak', not: 'Saz ve orkestra, on zamanlı.', kulak: 'aksak bir şenlik ezgisi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
+  'o-minyatur': { ad: 'Alay geçiyor', not: 'Saz ve orkestra, dokuz zamanlı.', kulak: 'alayla yürüyen bir ezgi', kelime: [['sûr', 'şenlik'], ['nağme', 'ezgi']] },
+  'o-rehber': { ad: 'Meydan', not: 'Saz ve orkestra, iki dörtlük.', kulak: 'meydandan gelen saz sesi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
   mesk: { ad: 'Meşk', not: 'Kanun, tanbur, rebap ve bendir.', kulak: 'bir meşk', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
   plak: { ad: 'Eski plak', not: 'Hüseynî saz semâîsi, kemençe ve ud.', kulak: 'hüseynî bir saz semâîsi', kelime: [['nağme', 'ezgi']] },
   kanun: { ad: 'Kanun', not: 'Ruhi Ayangil çalıyor.', kulak: 'kanunun sesi', kelime: [['bezm', 'meclis']] },
@@ -642,7 +647,7 @@ function vakitSec(k) { S.vakit = k; sonrakiFisek = 0; audio.sfx('tik'); if (k ==
 function ileri() {
   if (S.adim === 0 && !S.plan) { ipucu('Önce bir zemin seç.'); return; }
   if (S.adim === 3 && !S.vakit) S.vakit = 'gunduz';
-  if (S.adim === 2 && !S.muzik) { S.muzik = 'mesk'; }
+  if (S.adim === 2 && !S.muzik) { S.muzik = 'o-nakkas'; }
   if (S.adim < SON) { audio.sfx(S.adim >= 3 ? 'ding' : 'zil'); adimaGit(S.adim + 1, true); }
 }
 function adimaGit(i, sessiz) {
@@ -736,7 +741,7 @@ export function mount(hedef) {
   } catch (e) { console.warn('atolye mount', e); }
 }
 export function enter() {
-  try { aktif = true; zaman0 = performance.now() / 1000 - sonT; audio.music(S.muzik || 'plak'); baslat(); } catch (e) { console.warn('atolye enter', e); }
+  try { aktif = true; zaman0 = performance.now() / 1000 - sonT; audio.music(S.muzik || 'o-nakkas'); baslat(); } catch (e) { console.warn('atolye enter', e); }
 }
 export function leave() {
   try { aktif = false; durdur(); roket = []; parcacik = []; isik = []; } catch (e) {}

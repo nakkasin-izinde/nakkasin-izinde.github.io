@@ -38,7 +38,7 @@ async function yukle(asil, ornek) {
 const SAYFALAR = ['girizgah', 'hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti', 'hakkimizda'];
 const SIRA = ['girizgah', 'hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti'];
 const AD = { girizgah: 'Girizgâh: Nesir ve Sûrnâme', hareketli: 'Canlı Nakış', sahneler: 'Nakış Rehberi', kartlar: 'Kavram Sandığı', atolye: 'Nakkaş Sensin', gezinti: '3B Oyun', hakkimizda: 'Hakkımızda' };
-const MUZIK = { giris: 'mesk', girizgah: 'girizgah', sahneler: 'ney', kartlar: 'kanun', hakkimizda: 'mesk' };
+const MUZIK = { giris: 'o-giris', girizgah: 'o-giris', sahneler: 'o-rehber', kartlar: 'o-kart', hakkimizda: 'o-giris' };
 const MODUL = { girizgah: s0, hareketli: s1, sahneler: s2, kartlar: s3 };
 const sonEfekt = {};
 
@@ -91,7 +91,7 @@ function kapiyiAc(sesli, mod) {
   audio.unlock();
   audio.setMuted(!sesli);
   sesDugmesi();
-  if (sesli) { audio.music('mesk'); audio.sfx('gecis'); }
+  if (sesli) { audio.music('o-giris'); audio.sfx('gecis'); }
   // giriş anketi düğmeye basılır basılmaz açılır, kapı arkada açılır; tanıtım videosu anketten sonra (cevapları etkilemesin)
   let kapiBitti; const kapiAcik = new Promise(r => { kapiBitti = r; });
   guvenli(() => anket.acilista(() => kapiAcik.then(() => tanitim.acilista()), mod === 'kilit'));
@@ -269,7 +269,7 @@ function kaynakEkle(liste) {
    Seçilen kapının kemeri büyüyerek ekranı kaplar: önce kapıya özgü hareket
    (perde açılır, kartlar savrulur, büyüteç yaklaşır…), eşikte kapının kendi
    sesi, ardından bölümün müziği. Yalnızca transform ve opacity kullanılır. */
-const KAPI_MUZIK = { girizgah: 'girizgah', hareketli: 'halic', sahneler: 'ney', kartlar: 'kanun', atolye: 'plak', gezinti: 'gece' };
+const KAPI_MUZIK = { girizgah: 'o-giris', hareketli: 'o-minyatur', sahneler: 'o-rehber', kartlar: 'o-kart', atolye: 'o-nakkas', gezinti: 'o-rehber' };
 let iceriT = 0;
 function kapidanGir(e) {
   const a = e.target.closest && e.target.closest('.kapi-kart');
@@ -295,7 +295,7 @@ function kapidanGir(e) {
   a.classList.add('secildi');
   audio.unlock();
   audio.sfx('esik', { kapi: ad });
-  audio.music(KAPI_MUZIK[ad] || 'mesk');
+  audio.music(KAPI_MUZIK[ad] || 'o-giris');
   void kat.offsetWidth; kat.classList.add('ac');
   setTimeout(() => kat.classList.add('cek'), 260);
   setTimeout(() => {
@@ -391,7 +391,7 @@ async function hazirla() {
 }
 
 function basla() {
-  tanitim.kur(() => audio.music(MUZIK[aktif] || 'mesk'));
+  tanitim.kur(() => audio.music(MUZIK[aktif] || 'o-giris'));
   addEventListener('scroll', ustDolu, { passive: true });
   addEventListener('hashchange', hashIsle);
   // görünen ekran boyu her cihazda ölçülür (tabletin alt hareket çubuğu, adres çubuğu, eski tarayıcı); klavye açıkken ve yakınlaştırınca dokunulmaz

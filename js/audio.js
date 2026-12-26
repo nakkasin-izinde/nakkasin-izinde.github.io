@@ -268,12 +268,12 @@ function kayitKur(ad, ek) {
 }
 // Orkestra: [döngü süresi (sn), güç]. Dosyanın başında ve sonunda döngünün yarım saniyelik devamı var; başa dönüş örneği örneğine, boşluksuz.
 // Parça bırakıldığı yerden sürer, her girişte aynı ölçüden başlamaz.
-const ORKESTRA = { giris: [92.66971, 0.42], rehber: [104.30254, 0.3], minyatur: [87.17694, 0.38], kart: [73.94000, 0.38], nakkas: [47.33438, 0.42] };
+const ORKESTRA = { giris: [92.48000, 0.42], rehber: [103.04000, 0.3], minyatur: [87.36000, 0.38], kart: [73.72800, 0.38], nakkas: [46.93333, 0.42] };
 const PAY = .5, kaldigi = {};
 let tampon = { ad: '', soz: null };
 function orkestraYukle(ad) {
   if (tampon.ad === ad && tampon.soz) return tampon.soz;
-  const soz = fetch('assets/orkestra-' + ad + '.m4a').then(r => { if (!r.ok) throw new Error(ad + ' ' + r.status); return r.arrayBuffer(); }).then(v => new Promise((ok, hata) => {
+  const soz = fetch('assets/orkestra-' + ad + '.m4a?k=2').then(r => { if (!r.ok) throw new Error(ad + ' ' + r.status); return r.arrayBuffer(); }).then(v => new Promise((ok, hata) => {
     let c = ctx; try { c = new OfflineAudioContext(2, 1, 32000); } catch (e) {} // 32 kHz: bellek üçte bir azalır
     const p = c.decodeAudioData(v, ok, hata); p && p.catch && p.catch(hata);
   }));
@@ -296,7 +296,7 @@ function orkestraKur(ad, ek) {
   } };
 }
 // giriş müziği ilk dokunuşta hazır olsun diye önceden iner (veri tasarrufunda inmez)
-addEventListener('load', () => { if (!(navigator.connection && navigator.connection.saveData) && !/nakis-rehberi/.test(location.pathname)) setTimeout(() => fetch('assets/orkestra-giris.m4a').then(r => r.arrayBuffer()).catch(() => {}), 1500); });
+addEventListener('load', () => { if (!(navigator.connection && navigator.connection.saveData) && !/nakis-rehberi/.test(location.pathname)) setTimeout(() => fetch('assets/orkestra-giris.m4a?k=2').then(r => r.arrayBuffer()).catch(() => {}), 1500); });
 // sekme arkaya alınınca müzik susar, dönünce kaldığı yerden sürer; bir engel çıkarsa ilk dokunuşta yeniden dener
 document.addEventListener('visibilitychange', () => { if (document.hidden) { calar.forEach(c => c.e.pause()); ctx && ctx.suspend(); } else { ctx && ctx.resume(); calarOynat(); } });
 document.addEventListener('pointerup', () => { if (ctx && ctx.state !== 'running') ctx.resume(); if (calan && calan.e.paused) calarOynat(); }, { passive: true });

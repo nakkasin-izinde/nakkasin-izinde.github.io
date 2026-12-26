@@ -273,7 +273,7 @@ const PAY = .5, kaldigi = {};
 let tampon = { ad: '', soz: null };
 function orkestraYukle(ad) {
   if (tampon.ad === ad && tampon.soz) return tampon.soz;
-  const soz = fetch('assets/orkestra-' + ad + '.m4a?k=2').then(r => { if (!r.ok) throw new Error(ad + ' ' + r.status); return r.arrayBuffer(); }).then(v => new Promise((ok, hata) => {
+  const soz = fetch('assets/orkestra-' + ad + '.m4a?k=3').then(r => { if (!r.ok) throw new Error(ad + ' ' + r.status); return r.arrayBuffer(); }).then(v => new Promise((ok, hata) => {
     let c = ctx; try { c = new OfflineAudioContext(2, 1, 32000); } catch (e) {} // 32 kHz: bellek üçte bir azalır
     const p = c.decodeAudioData(v, ok, hata); p && p.catch && p.catch(hata);
   }));
@@ -296,7 +296,7 @@ function orkestraKur(ad, ek) {
   } };
 }
 // giriş müziği ilk dokunuşta hazır olsun diye önceden iner (veri tasarrufunda inmez)
-addEventListener('load', () => { if (!(navigator.connection && navigator.connection.saveData) && !/nakis-rehberi/.test(location.pathname)) setTimeout(() => fetch('assets/orkestra-giris.m4a?k=2').then(r => r.arrayBuffer()).catch(() => {}), 1500); });
+addEventListener('load', () => { if (!(navigator.connection && navigator.connection.saveData) && !/nakis-rehberi/.test(location.pathname)) setTimeout(() => fetch('assets/orkestra-giris.m4a?k=3').then(r => r.arrayBuffer()).catch(() => {}), 1500); });
 // sekme arkaya alınınca müzik susar, dönünce kaldığı yerden sürer; bir engel çıkarsa ilk dokunuşta yeniden dener
 document.addEventListener('visibilitychange', () => { if (document.hidden) { calar.forEach(c => c.e.pause()); ctx && ctx.suspend(); } else { ctx && ctx.resume(); calarOynat(); } });
 document.addEventListener('pointerup', () => { if (ctx && ctx.state !== 'running') ctx.resume(); if (calan && calan.e.paused) calarOynat(); }, { passive: true });

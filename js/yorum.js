@@ -39,11 +39,11 @@ const LEVNI = [
 
 // Seçilen ezginin sahnedeki etkisi (yorum)
 const SES = {
-  'o-kart': 'Semâî usulü sahneye dönen bir hareket verir; göz figürden figüre dolaşır.',
-  'o-giris': 'Aksak usul adımları düzensizleştirir; sahne kalabalık ve canlı okunur.',
-  'o-minyatur': 'Dokuz zamanlı ezgi yürüyüş gibi ilerler; göz alayın gittiği yöne kayar.',
-  'o-rehber': 'Sazın yürüyüşü meydanı doldurur; sahne şenliğin tam içinden izlenir.',
-  mehter: 'Mehter sahneye törenin sesini getirir; göz, alayın önüne ve büyük figürlere gider.',
+  'o-kart': 'Canlı saz sahneye hareket verir; göz figürden figüre dolaşır.',
+  'o-giris': 'Tek bir saz sahneyi açar; sayfa bir hikâyenin başı gibi okunur.',
+  'o-minyatur': 'Akıp giden saz gözü de yürütür; bakış alayın gittiği yöne kayar.',
+  'o-rehber': 'Ağır saz bakışı yavaşlatır; göz figürlerde daha uzun durur.',
+  mehter: 'Oynak saz sahneye şenlik neşesi katar; göz hareketli figürlere gider.',
   plak: 'Eski plağın cızırtısı araya zaman koyar; sahne uzak bir hatıra gibi okunur.',
   girizgah: 'Yavaş çalan ney sahneyi ağırlaştırır; göz tek tek figürlerde durur.',
   ney: 'Ney, kalabalığın ortasında içe dönük bir ses açar; şenlik biraz uzaktan izlenir.',

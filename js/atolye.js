@@ -30,17 +30,17 @@ const VAKIT = {
   gece: { ad: 'Gece', ifade: 'gece vakti', kelime: [['şeb', 'gece'], ['mâh', 'ay'], ['kevkeb', 'yıldız']] },
 };
 const MUZIK = {
-  'o-kart': { ad: 'Şenlik, semâî', not: 'Saz ve orkestra, yürük semâî.', kulak: 'semâî usulünde bir şenlik ezgisi', kelime: [['sûr', 'şenlik'], ['nağme', 'ezgi']] },
-  'o-giris': { ad: 'Şenlik, aksak', not: 'Saz ve orkestra, on zamanlı.', kulak: 'aksak bir şenlik ezgisi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
-  'o-minyatur': { ad: 'Alay geçiyor', not: 'Saz ve orkestra, dokuz zamanlı.', kulak: 'alayla yürüyen bir ezgi', kelime: [['sûr', 'şenlik'], ['nağme', 'ezgi']] },
-  'o-rehber': { ad: 'Meydan', not: 'Saz ve orkestra, iki dörtlük.', kulak: 'meydandan gelen saz sesi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
+  'o-kart': { ad: 'Canlı saz', not: 'Öğretmenimizin saz kaydı.', kulak: 'canlı bir saz ezgisi', kelime: [['sûr', 'şenlik'], ['nağme', 'ezgi']] },
+  'o-giris': { ad: 'Giriş sazı', not: 'Sitenin açılışında çalan saz.', kulak: 'tek bir sazın sesi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
+  'o-minyatur': { ad: 'Akıcı saz', not: 'Öğretmenimizin saz kaydı.', kulak: 'akıp giden bir saz ezgisi', kelime: [['sûr', 'şenlik'], ['nağme', 'ezgi']] },
+  'o-rehber': { ad: 'Ağır saz', not: 'Öğretmenimizin saz kaydı.', kulak: 'ağır bir saz ezgisi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
   mesk: { ad: 'Meşk', not: 'Kanun, tanbur, rebap ve bendir.', kulak: 'bir meşk', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
   plak: { ad: 'Eski plak', not: 'Hüseynî saz semâîsi, kemençe ve ud.', kulak: 'hüseynî bir saz semâîsi', kelime: [['nağme', 'ezgi']] },
   kanun: { ad: 'Kanun', not: 'Ruhi Ayangil çalıyor.', kulak: 'kanunun sesi', kelime: [['bezm', 'meclis']] },
   girizgah: { ad: 'Ney', not: 'Neyzen Yavuz Akalın çalıyor.', kulak: 'yavaş bir ney', kelime: [['nây', 'ney'], ['nâle', 'inilti']] },
   gece: { ad: 'Tanbur', not: 'Tek başına tanbur.', kulak: 'tanburun sesi', kelime: [['şeb', 'gece']] },
   halic: { ad: 'Haliç', not: 'Kanun ve su sesi.', kulak: 'Haliç’in su sesi', kelime: [['mevc', 'dalga']] },
-  mehter: { ad: 'Mehter', not: 'Saz, davul, zurna ve nakkare.', kulak: 'mehterin davulu', kelime: [['nağme', 'ezgi']] },
+  mehter: { ad: 'Oynak saz', not: 'Öğretmenimizin saz kaydı.', kulak: 'oynak bir saz ezgisi', kelime: [['nağme', 'ezgi']] },
   sessiz: { ad: 'Sessiz', not: 'Yalnız sahne.', kulak: '', kelime: [['sükût', 'sessizlik']] },
 };
 // Türler: yorum ve siparişler türe bakar; düğmeler ise tek tek figürlerdir (js/atolye-figur.js).

@@ -39,7 +39,6 @@ const LEVNI = [
 
 // Seçilen ezginin sahnedeki etkisi (yorum)
 const SES = {
-  'o-nakkas': 'Oynak ezgi sahneyi şenliğin ortasına taşır; hüner gösteren figürler öne çıkar.',
   'o-kart': 'Semâî usulü sahneye dönen bir hareket verir; göz figürden figüre dolaşır.',
   'o-giris': 'Aksak usul adımları düzensizleştirir; sahne kalabalık ve canlı okunur.',
   'o-minyatur': 'Dokuz zamanlı ezgi yürüyüş gibi ilerler; göz alayın gittiği yöne kayar.',

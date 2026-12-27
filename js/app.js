@@ -26,19 +26,17 @@ async function getJSON(url) {
   if (!r.ok) throw new Error(url + ' ' + r.status);
   return r.json();
 }
-async function yukle(asil, ornek) {
-  try { return { veri: await getJSON(asil), ornek: false }; }
-  catch (e) {
-    try { return { veri: await getJSON(ornek), ornek: true }; }
-    catch (e2) { return { veri: null, ornek: true }; }
-  }
+// bağlantı anlık koparsa üç kez denenir
+async function yukle(yol, bos) {
+  for (let i = 0; i < 3; i++) { try { return await getJSON(yol); } catch (e) { await new Promise(r => setTimeout(r, 700 * (i + 1))); } }
+  return bos;
 }
 
 /* ---------------- Bölümler ve modüller ---------------- */
 const SAYFALAR = ['girizgah', 'hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti', 'hakkimizda'];
 const SIRA = ['girizgah', 'hareketli', 'sahneler', 'kartlar', 'atolye', 'gezinti'];
 const AD = { girizgah: 'Girizgâh: Nesir ve Sûrnâme', hareketli: 'Canlı Nakış', sahneler: 'Nakış Rehberi', kartlar: 'Kavram Sandığı', atolye: 'Nakkaş Sensin', gezinti: '3B Oyun', hakkimizda: 'Hakkımızda' };
-const MUZIK = { giris: 'o-giris', girizgah: 'o-giris', sahneler: 'o-rehber', kartlar: 'o-kart', hakkimizda: 'o-giris' };
+const MUZIK = { giris: 'o-giris', girizgah: 'o-girizgah', sahneler: 'o-rehber', kartlar: 'o-kart', hakkimizda: 'o-giris' };
 const MODUL = { girizgah: s0, hareketli: s1, sahneler: s2, kartlar: s3 };
 const sonEfekt = {};
 
@@ -227,6 +225,12 @@ function hakkimizda(sahneler, mazmun) {
     const dd = el('dd', {}, b.deger);
     dl.append(dd);
   });
+  // kullanılan eserler: ad, sahibi, lisansı, bağlantısı
+  const es = $('#eserler');
+  if (es) { es.innerHTML = ''; ((sahneler && sahneler.eserler) || []).forEach(g => {
+    const ul = el('ul', {}); g.satir.forEach(([ad, sahip, lisans, url]) => { const li = el('li', {}); li.append(el('b', {}, ad), el('span', {}, sahip)); const l = el('i', {}, lisans); li.append(l); if (url) li.append(el('a', { href: url, rel: 'noopener', target: '_blank', 'aria-label': `${ad}: kaynağı aç` }, 'Kaynak')); ul.append(li); });
+    const k = el('section', {}); k.append(el('h4', {}, g.baslik), ul); es.append(k);
+  }); }
   // birleşik kaynakça
   $('#kaynakca').innerHTML = '';
   kaynakEkle([...((sahneler && sahneler.kaynakca) || []), ...((mazmun && mazmun.kaynaklar) || []), ...((veriler.surname && veriler.surname.kaynaklar) || [])]);
@@ -269,7 +273,7 @@ function kaynakEkle(liste) {
    Seçilen kapının kemeri büyüyerek ekranı kaplar: önce kapıya özgü hareket
    (perde açılır, kartlar savrulur, büyüteç yaklaşır…), eşikte kapının kendi
    sesi, ardından bölümün müziği. Yalnızca transform ve opacity kullanılır. */
-const KAPI_MUZIK = { girizgah: 'o-giris', hareketli: 'o-minyatur', sahneler: 'o-rehber', kartlar: 'o-kart', atolye: 'o-nakkas', gezinti: 'o-rehber' };
+const KAPI_MUZIK = { girizgah: 'o-girizgah', hareketli: 's-kale', sahneler: 'o-rehber', kartlar: 'o-kart', atolye: 'o-minyatur', gezinti: 'd-halic' };
 let iceriT = 0;
 function kapidanGir(e) {
   const a = e.target.closest && e.target.closest('.kapi-kart');
@@ -368,17 +372,16 @@ async function hazirla() {
   guvenli(ayraclar);
   guvenli(sesleriBagla);
   const [sh, mz, kr, sn] = await Promise.all([
-    yukle('data/sahneler.json', 'data/ornek-sahneler.json'),
-    yukle('data/mazmun.json', 'data/ornek-mazmun.json'),
-    getJSON('data/kartlar.json').catch(() => []),
-    getJSON('data/surname-alinti.json').catch(() => null),
+    yukle('data/sahneler.json', { minyaturler: [] }),
+    yukle('data/mazmun.json', { mazmunlar: [] }),
+    yukle('data/kartlar.json', []),
+    yukle('data/surname-alinti.json', null),
   ]);
   // sitede dört asıl minyatür var; mehter baskısı çıkarıldı
-  const kale113 = ((sh.veri && sh.veri.minyaturler) || []).find(m => m.id === 'mehter'); // 113a: Canlı Nakış ve Nakış Rehberi'nde
-  if (sh.veri && sh.veri.minyaturler) sh.veri.minyaturler = sh.veri.minyaturler.filter(m => m.id !== 'mehter');
-  veriler = { ek: kale113 ? [kale113] : [], sahneler: sh.veri || { minyaturler: [] }, mazmun: mz.veri || { mazmunlar: [] }, kartlar: kr || [], surname: sn, ornek: { sahneler: sh.ornek, mazmun: mz.ornek } };
+  const kale113 = (sh.minyaturler || []).find(m => m.id === 'mehter'); // 113a: Canlı Nakış ve Nakış Rehberi'nde
+  if (sh.minyaturler) sh.minyaturler = sh.minyaturler.filter(m => m.id !== 'mehter');
+  veriler = { ek: kale113 ? [kale113] : [], sahneler: sh, mazmun: mz, kartlar: kr || [], surname: sn };
   window.NI = window.NI || {}; window.NI.veri = veriler;
-  if (sh.ornek || mz.ornek) console.info('Nakkaşın İzinde: örnek veri kullanılıyor', veriler.ornek);
 
   guvenli(() => s0.mount($('[data-mount="girizgah"]'), veriler));
   guvenli(() => s1.mount($('[data-mount="hareketli"]'), veriler));

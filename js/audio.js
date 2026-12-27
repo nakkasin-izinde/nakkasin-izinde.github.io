@@ -1,15 +1,16 @@
-// Nakkaşın İzinde — ses motoru. Müzikler gerçek kayıttır (KAYIT tablosu, assets/*.m4a); efektler Web Audio ile burada üretilir.
-// Bölümlerin ana müziği orkestradır (ORKESTRA tablosu, assets/orkestra-*.m4a): öğretmenimizin saz kayıtları + kodla üretilen eşlik; dikişsiz döner.
-// Yalnız mehter parçası notadan çalınır (js/eserler.js; SymbTr, CC BY-NC-SA 4.0).
+// Nakkaşın İzinde — ses motoru. Bütün müzikler kayıttır; efektler ve ortam sesleri Web Audio ile burada üretilir.
+// Bölümlerin müziği orkestradır (DONGU tablosu, assets/orkestra-*.m4a): öğretmenimizin saz kayıtları + kodla üretilen eşlik; dikişsiz döner.
+// Canlı Nakış videolarında aynı kayıtların yalın hâli çalar (assets/saz-*.m4a), üstüne anlatıcı konuşur (assets/ses/*.m4a).
+// Her bölümün müziğinin altında kendi ortam sesi vardır (ORTAM tablosu). Kaynak ve lisanslar: index.html, Hakkımızda.
 // Kullanım:
 //   import audio from './audio.js'  (ya da window.NI.audio)
 //   audio.unlock()            -> ilk tıklamada çağır (tarayıcı kuralı)
-//   audio.music('mehter')     -> 'o-giris' 'o-rehber' 'o-minyatur' 'o-halic' 'o-kart' 'o-nakkas' 'mesk' 'ney' 'girizgah' 'gece' 'kanun' 'halic' 'plak' 'mehter' 'sessiz'
+//   audio.music('mehter')     -> PIECES tablosundaki adlar
+//   audio.anlat('halic',[bas,bit]) / audio.sus()  -> anlatıcı; konuşurken müzik kısılır
 //   audio.sfx('cevir')        -> 'tik' 'zil' 'cevir' 'sayfa' 'kalem' 'fisek' 'patlama' 'kos' 'gecis' 'su' 'ding' 'esik'(kapi)
 //                                'davul' 'zurna' 'alkis' 'fil' 'savrul' 'ates' 'selam' 'nakkare' 'cingene'
 //   audio.sfx('fisek',{pan:-.4,gain:.6})
 //   audio.setMuted(true|false), audio.muted, audio.onchange = fn
-import ESERLER from './eserler.js';
 const A = {};
 let ctx = null, master, musicBus, sfxBus, verb, comp;
 let muted = false;
@@ -192,60 +193,8 @@ const SEGAH = [0, 158, 362, 498, 702, 862, 1018, 1200].map(c => cents(164.8, c))
 const oct = (sc, i) => sc[((i % 7) + 7) % 7] * Math.pow(2, Math.floor(i / 7));
 
 // ---------- Parçalar ----------
-// Çalınanlar 1720'den önce yaşamış bestecilerin adına kayıtlı eserlerdir (js/eserler.js); sesleri site kendi sazlarıyla çalar.
-// Usul vuruşları: ölçünün oranı, vuruş (d düm, t tek, k ke), kuvvet. Uzun usullerde vurma saz susar, yalnızca dem tutulur.
-const USUL = {
-  '10/8': [[0, 'd', 1], [.2, 't', .5], [.3, 'k', .45], [.5, 'd', .85], [.7, 't', .8]],
-  '6/4': [[0, 'd', 1], [1 / 6, 't', .5], [2 / 6, 't', .6], [.5, 'd', .8], [4 / 6, 't', .75]],
-  '8/8': [[0, 'd', 1], [.125, 't', .55], [.375, 't', .8], [.5, 'd', .85], [.75, 't', .8], [.875, 'k', .4]],
-};
-// ezgiyi çalan sesler; v kuvvet, ilk cümle başı
-const SES = {
-  ney: (t, f, s, v, ilk) => ney(t, f, s * 1.03, { gain: 0.125 * v, kayma: ilk, pan: -0.08 }),
-  ud: (t, f, s, v) => pluck(t, f, { gain: 0.34 * v, bright: 0.42, pan: -0.2, sure: s * 1.25 }),
-  // tanbur: uzun saplı, tınısı madenî ve uzayan telli çalgı
-  tanbur: (t, f, s, v) => pluck(t, f, { gain: 0.3 * v, bright: 0.66, pan: -0.22, govde: 'tanbur', sure: s * 1.5, wet: 0.42 }),
-  // kanunda uzun ses titretilerek tutulur
-  kanun: (t, f, s, v) => { const n = s > 0.75 ? Math.round(s / 0.14) : 1; for (let k = 0; k < n; k++) kanun(t + k * s / n, f, { gain: (k ? 0.075 : 0.17) * v, pan: 0.28, sure: n > 1 ? 0.3 : s * 1.3 }); },
-  zurna: (t, f, s, v) => { zurna(t, f, s * 0.93, { gain: 0.06 * v, pan: 0.18 }); zurna(t + 0.012, f * 1.004, s * 0.9, { gain: 0.034 * v, pan: -0.32 }); },
-};
-const VUR = {
-  // kudüm: iki küçük bakır davul; düm pes, tek tiz, ikisi de yumuşak tokmakla
-  kudum: (t, h, g) => { if (h === 'd') drum(t, { f0: 138, f1: 92, dec: 0.34, gain: 0.3 * g, nz: 0.12, nf: 700, wet: 0.4, pan: -0.06 }); else drum(t, { f0: 214, f1: 168, dec: h === 'k' ? 0.12 : 0.2, gain: (h === 'k' ? 0.06 : 0.13) * g, nz: 0.16, nf: 1100, wet: 0.4, pan: 0.12 }); },
-  mehter: (t, h, g, m) => {
-    if (h === 'd') { davul(t, { gain: 0.5 * g }); if (g > 0.95) { kos(t, { gain: 0.55 * g }); if (m % 2 === 0) zil(t, { gain: 0.05, dec: 1.5 }); } }
-    else { tek(t, { gain: (h === 'k' ? 0.1 : 0.2) * g }); nakkare(t, { gain: 0.13 * g, pan: -0.35 }); nakkare(t + 0.09, { gain: 0.07 * g, pan: -0.25 }); }
-  },
-};
-// saz: her hane için sırayla çalan sazlar [ad, sekizli]; dem: durak perdesi (Holder koması)
-function eserKur(ad, { saz, dem, guc = .6, kat = 1, hiz = 1, vur = 'kudum', basla, dur, ek }) {
-  const E = ESERLER[ad], G = 20, olay = []; // G: 0,2 sn'lik gözler
-  const koy = (z, f) => { const n = Math.floor(z / G); (olay[n] = olay[n] || []).push([(z - n * G) / 100, f]); };
-  const fr = k => 220 * Math.pow(2, (k - 305) / 53);
-  let z = 0, hane = -1, i = 0;
-  E.n.split(' ').forEach(x => {
-    if (x === '|') { hane++; return; }
-    const [k, u] = x.split(':'), sure = +u / hiz, bas = z; z += sure; i++;
-    if (k === 'r') return;
-    const cal = saz[Math.max(0, hane) % saz.length], no = i, s = sure / 100;
-    // cümle içinde hafif kuvvet dalgası; ikinci saz kısa sesleri atlayıp ezgiyi kendi ağzıyla izler
-    const v = 1.55 * kat * (.86 + .14 * Math.sin(bas / 190) + (no % 7 === 0 ? .05 : 0));
-    cal.forEach(([a, okt], q) => { if (q && a !== 'zurna' && s < .26 && no % 2) return; koy(bas + (q ? 1.2 + no % 3 * .5 : 0), t => SES[a](t, fr(+k) * Math.pow(2, okt), s, v * (q ? .55 : 1), s > .4)); });
-  });
-  const son = z;
-  E.u.forEach(([b0, adi, olcu], n) => {
-    const bit = n + 1 < E.u.length ? E.u[n + 1][0] / hiz : son, o = olcu / hiz; let m = 0;
-    for (let y = b0 / hiz; y < bit - o * .3; y += o, m++) {
-      const adim = o > 900 ? Math.round(o / 450) : 1, no = m;
-      if (vur !== 'mehter') for (let q = 0; q < adim; q++) koy(y + o * q / adim, t => pluck(t, fr(dem + (q % 2 ? 0 : -53)), { gain: (q ? .1 : .16) * kat, bright: .36, pan: .14, govde: 'tanbur', sure: Math.min(5, o / adim / 100 * .9), wet: .45 }));
-      if (guc && USUL[adi] && (vur === 'mehter' || y > o * 1.5)) USUL[adi].forEach(([p, h, g]) => koy(y + o * p, t => VUR[vur](t, h, g * guc * 1.3, no)));
-    }
-  });
-  const top = Math.ceil(son / G) + 12; // sonda kısa bir soluk, sonra baştan
-  return { bpm: 75, start: basla, stop: dur, uzun: top, olcu: 1, step(t, n) { const k = n % top; ek && ek(t, k); const o = olay[k]; if (o) for (const [g, f] of o) f(t + g); } };
-}
 // Müzik: gerçek kayıtlar (kaynak ve lisanslar index.html'deki müzik notunda). Dosya yalnızca o parça çalınacağı zaman iner.
-const KAYIT = { mesk: ['mesk-ayangil', .56], ney: ['ney-semai', .72], girizgah: ['ney-taksim', .7], gece: ['tanbur-sufi', .72], kanun: ['kanun-ayangil', .68], halic: ['kanun-kisa', .66], plak: ['plak-huseyni', .62] };
+const KAYIT = { mesk: ['mesk-ayangil', .56], girizgah: ['ney-taksim', .7], gece: ['tanbur-sufi', .72], kanun: ['kanun-ayangil', .68], halic: ['kanun-kisa', .66], plak: ['plak-huseyni', .62] };
 // iki çalar dönüşümlü kullanılır: biri kısılırken öteki açılır. İkisi de ilk dokunuşta açılır (iPhone sonradan açılanı çaldırmaz).
 const calar = [];
 let sira = 0, calan = null;
@@ -266,30 +215,33 @@ function kayitKur(ad, ek) {
     setTimeout(() => { if (c.no === no) { c.e.pause(); try { c.src.disconnect(); } catch (e) {} } }, 1600);
   } };
 }
-// Orkestra: [döngü süresi (sn), güç]. Dosyanın başında ve sonunda döngünün yarım saniyelik devamı var; başa dönüş örneği örneğine, boşluksuz.
+// Dikişsiz dönen kayıtlar: [dosya, döngü süresi (sn), güç]. Dosyanın başında ve sonunda döngünün yarım saniyelik devamı var; başa dönüş boşluksuz.
 // Parça bırakıldığı yerden sürer, her girişte aynı ölçüden başlamaz.
-const ORKESTRA = { giris: [92.48000, 0.42], rehber: [103.04000, 0.3], minyatur: [87.36000, 0.38], kart: [73.72800, 0.38], nakkas: [46.93333, 0.42] };
+const DONGU = {
+  giris: ['orkestra-giris', 92.48, .42], rehber: ['orkestra-rehber', 103.04, .3], minyatur: ['orkestra-minyatur', 87.36, .38], kart: ['orkestra-kart', 73.728, .38], mehter: ['orkestra-nakkas', 46.93333, .42],
+  's-kale': ['saz-agir', 117.1, .62], 's-halic': ['saz-akici', 97.67, .62], 's-fil': ['saz-canli', 81.01, .62], 's-mehter': ['saz-oynak', 51.63, .66], 's-merdiven': ['saz-giris', 100.14, .62],
+};
 const PAY = .5, kaldigi = {};
 let tampon = { ad: '', soz: null };
-function orkestraYukle(ad) {
+function donguYukle(ad) {
   if (tampon.ad === ad && tampon.soz) return tampon.soz;
-  const soz = fetch('assets/orkestra-' + ad + '.m4a?k=3').then(r => { if (!r.ok) throw new Error(ad + ' ' + r.status); return r.arrayBuffer(); }).then(v => new Promise((ok, hata) => {
+  const soz = fetch('assets/' + DONGU[ad][0] + '.m4a?k=3').then(r => { if (!r.ok) throw new Error(ad + ' ' + r.status); return r.arrayBuffer(); }).then(v => new Promise((ok, hata) => {
     let c = ctx; try { c = new OfflineAudioContext(2, 1, 32000); } catch (e) {} // 32 kHz: bellek üçte bir azalır
     const p = c.decodeAudioData(v, ok, hata); p && p.catch && p.catch(hata);
   }));
   tampon = { ad, soz }; soz.catch(() => { if (tampon.soz === soz) tampon = { ad: '', soz: null }; });
   return soz;
 }
-function orkestraKur(ad, ek) {
-  const [sure, guc] = ORKESTRA[ad]; let s = null, g = null, bitti = false, t0 = 0, bas = 0, ekDur = null;
+function donguKur(ad, ek) {
+  const [, sure, guc] = DONGU[ad]; let s = null, g = null, bitti = false, t0 = 0, bas = 0, ekDur = null;
   return { bpm: 60, step() {}, start() {
     const yol = musicBus; ekDur = ek && ek();
-    orkestraYukle(ad).then(b => {
+    donguYukle(ad).then(b => {
       if (bitti) return;
       g = ctx.createGain(); g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.setTargetAtTime(guc, ctx.currentTime, 0.35); g.connect(yol);
       s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = PAY; s.loopEnd = PAY + sure; s.connect(g);
       bas = kaldigi[ad] || 0; t0 = ctx.currentTime; s.start(0, PAY + bas); A.calan = () => s && { ad, konum: (bas + ctx.currentTime - t0) % sure };
-    }).catch(e => { A.hata = 'orkestra: ' + e.message; });
+    }).catch(e => { A.hata = 'müzik: ' + e.message; });
   }, stop() {
     bitti = true; ekDur && ekDur(); if (!s) return;
     kaldigi[ad] = (bas + ctx.currentTime - t0) % sure; s.stop(ctx.currentTime + 1.8);
@@ -300,32 +252,81 @@ addEventListener('load', () => { if (!(navigator.connection && navigator.connect
 // sekme arkaya alınınca müzik susar, dönünce kaldığı yerden sürer; bir engel çıkarsa ilk dokunuşta yeniden dener
 document.addEventListener('visibilitychange', () => { if (document.hidden) { calar.forEach(c => c.e.pause()); ctx && ctx.suspend(); } else { ctx && ctx.resume(); calarOynat(); } });
 document.addEventListener('pointerup', () => { if (ctx && ctx.state !== 'running') ctx.resume(); if (calan && calan.e.paused) calarOynat(); }, { passive: true });
-const ESAS = { saray: 'ney', kartlar: 'kanun', fasil: 'plak' }; // eski adlar aynı kayda gider
+const ESAS = { saray: 'girizgah', ney: 'girizgah', kartlar: 'kanun', fasil: 'plak', 'o-nakkas': 'mehter' }; // eski adlar
 const PIECES = {
   sessiz: null,
-  'o-giris': () => orkestraKur('giris'),
-  'o-rehber': () => orkestraKur('rehber'),
-  'o-minyatur': () => orkestraKur('minyatur'),
-  'o-halic': () => orkestraKur('minyatur', waterLoop),
-  'o-kart': () => orkestraKur('kart'),
-  'o-nakkas': () => orkestraKur('nakkas'),
+  'o-giris': () => donguKur('giris', () => ortam('avlu')),
+  'o-girizgah': () => donguKur('giris', () => ortam('kitaplik')),
+  'o-rehber': () => donguKur('rehber', () => ortam('bahce')),
+  'o-kart': () => donguKur('kart', () => ortam('sandik')),
+  'o-minyatur': () => donguKur('minyatur', () => ortam('atolye')),
+  // 3B oyunun dünyaları: her sayfa ayrı bir yer
+  'd-halic': () => donguKur('minyatur', () => ortam('deniz')),
+  'd-fil': () => donguKur('kart', () => ortam('alay')),
+  'd-merdiven': () => donguKur('giris', () => ortam('saray')),
+  'd-kale': () => donguKur('rehber', () => ortam('ates')),
+  // Canlı Nakış: yalın saz
+  's-halic': () => donguKur('s-halic', () => ortam('deniz')),
+  's-kale': () => donguKur('s-kale', () => ortam('ates')),
+  's-fil': () => donguKur('s-fil', () => ortam('ates')),
+  's-mehter': () => donguKur('s-mehter', () => ortam('deniz')),
+  's-merdiven': () => donguKur('s-merdiven', () => ortam('saray')),
+  mehter: () => donguKur('mehter'),
   mesk: () => kayitKur('mesk'),
-  ney: () => kayitKur('ney'),
   girizgah: () => kayitKur('girizgah'),
   gece: () => kayitKur('gece'),
   kanun: () => kayitKur('kanun'),
-  halic: () => kayitKur('halic', waterLoop),
+  halic: () => kayitKur('halic', () => ortam('deniz')),
   plak: () => kayitKur('plak'),
-  // telifsiz gerçek mehter kaydı bulunamadı: bu parça notadan çalınır
-  mehter: () => eserKur('mehter', { dem: 296, guc: .9, vur: 'mehter', hiz: 1.05, saz: [[['zurna', 0]]] }),
 };
-function waterLoop() {
-  const n = noise(), lp = ctx.createBiquadFilter(), g = out(musicBus, 0, 0.2), lfo = ctx.createOscillator(), lg = ctx.createGain();
-  lp.type = 'lowpass'; lp.frequency.value = 520; lfo.frequency.value = 0.16; lg.gain.value = 260; lfo.connect(lg).connect(lp.frequency);
-  g.gain.value = 0.0001; g.gain.exponentialRampToValueAtTime(0.07, ctx.currentTime + 2);
-  n.connect(lp).connect(g); n.start(); lfo.start();
-  return () => { g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.5); n.stop(ctx.currentTime + 1.6); lfo.stop(ctx.currentTime + 1.6); };
+// ---------- Ortam sesleri: müziğin altında, bulunulan yeri duyuran çok kısık katman ----------
+// kat: sürekli akan süzülmüş gürültü [süzgeç, frekans, salınım, güç, salınım hızı]; an: ara sıra duyulan küçük ses, [en az, en çok] saniyede bir
+const ORTAM = {
+  avlu: { kat: [['lowpass', 340, 160, .03, .07]], an: [[7, 16, (t, p) => kus(t, p, .02)]] },
+  kitaplik: { kat: [['lowpass', 210, 60, .022, .05]], an: [[6, 13, (t, p) => hisirti(t, { f0: 900, f1: 3000, dur: .32, gain: .03, pan: p, q: .8, wet: .35 })], [3, 8, (t, p) => cizik(t, p)]] },
+  bahce: { kat: [['bandpass', 620, 260, .026, .09]], an: [[4, 10, (t, p) => kus(t, p, .026)]] },
+  sandik: { kat: [['lowpass', 180, 50, .024, .05]], an: [[5, 12, (t, p) => zil(t, { gain: .012, dec: 2.6, small: true, bus: sfxBus, pan: p })]] },
+  atolye: { kat: [['lowpass', 260, 90, .02, .06]], an: [[2, 5, (t, p) => cizik(t, p)], [9, 18, (t, p) => kus(t, p, .016)]] },
+  deniz: { kat: [['lowpass', 520, 260, .075, .16], ['bandpass', 900, 300, .018, .11]], an: [[6, 14, (t, p) => SFX.su(t, { pan: p, gain: .05 })], [9, 20, (t, p) => marti(t, p)]] },
+  alay: { kat: [['bandpass', 420, 120, .05, .5], ['bandpass', 760, 160, .02, .8]], an: [[8, 17, (t, p) => def(t, { bus: sfxBus, pan: p, gain: .05 })]] },
+  saray: { kat: [['bandpass', 480, 120, .036, .42]], an: [[5, 12, (t, p) => { for (let k = 0; k < 4; k++) zil(t + k * rnd(.05, .12), { gain: .012, dec: .5, small: true, bus: sfxBus, pan: p }); }]] },
+  ates: { kat: [['lowpass', 420, 180, .05, .9]], an: [[.25, .9, (t, p) => citir(t, p)], [1.2, 2.6, (t, p) => cirpi(t, p)]] },
+};
+function kus(t, pan, gain) { const n = 2 + Math.floor(Math.random() * 3), f = rnd(2100, 2900); for (let k = 0; k < n; k++) { const o = ctx.createOscillator(), g = out(sfxBus, pan, .5), tt = t + k * rnd(.12, .2); o.frequency.setValueAtTime(f * rnd(.95, 1.05), tt); o.frequency.exponentialRampToValueAtTime(f * rnd(1.12, 1.3), tt + .07); env(g, tt, .012, gain, .06); o.connect(g); o.start(tt); o.stop(tt + .12); } }
+function marti(t, pan) { for (let k = 0; k < 2; k++) { const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = out(sfxBus, pan, .7), tt = t + k * .42; o.type = 'triangle'; lp.type = 'lowpass'; lp.frequency.value = 2400; o.frequency.setValueAtTime(900, tt); o.frequency.exponentialRampToValueAtTime(1350, tt + .1); o.frequency.exponentialRampToValueAtTime(780, tt + .34); env(g, tt, .04, .012, .28); o.connect(lp).connect(g); o.start(tt); o.stop(tt + .4); } }
+function cizik(t, pan) { for (let k = 0; k < 5; k++) hisirti(t + k * rnd(.07, .12), { f0: 2400, f1: 4200, dur: .07, gain: .014, pan, q: 1.6, wet: .1 }); }
+function citir(t, pan) { const n = noise(), hp = ctx.createBiquadFilter(), g = out(sfxBus, pan, .1); hp.type = 'highpass'; hp.frequency.value = 1900; env(g, t, .001, rnd(.012, .04), .014); n.connect(hp).connect(g); n.start(t); n.stop(t + .03); }
+function cirpi(t, pan) { for (let k = 0; k < 3; k++) { const o = ctx.createOscillator(), g = out(sfxBus, pan, .2), tt = t + k * .055; o.frequency.value = 4300; env(g, tt, .006, .006, .03); o.connect(g); o.start(tt); o.stop(tt + .05); } } // cırcır böceği
+function ortam(ad) {
+  const O = ORTAM[ad], yol = ctx.createGain(), dur = [], saatler = []; let bitti = false;
+  yol.gain.setValueAtTime(.0001, ctx.currentTime); yol.gain.setTargetAtTime(1, ctx.currentTime + .4, 1.2); yol.connect(master);
+  O.kat.forEach(([tip, f, sal, guc, hiz]) => {
+    const n = noise(), b = ctx.createBiquadFilter(), g = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain(), ag = ctx.createGain();
+    b.type = tip; b.frequency.value = f; b.Q.value = tip === 'bandpass' ? .7 : .3; l.frequency.value = hiz; lg.gain.value = sal * .6; ag.gain.value = guc * .35; g.gain.value = guc;
+    l.connect(lg).connect(b.frequency); l.connect(ag).connect(g.gain); n.connect(b).connect(g).connect(yol); n.start(); l.start(); dur.push(n, l);
+  });
+  O.an.forEach(([a, b, f], i) => { const kur = () => { saatler[i] = setTimeout(() => { if (bitti) return; if (!muted && ctx.state === 'running' && !document.hidden) try { f(ctx.currentTime + .02, rnd(-.7, .7)); } catch (e) {} kur(); }, rnd(a, b) * 1000); }; kur(); });
+  return () => { bitti = true; saatler.forEach(clearTimeout); yol.gain.cancelScheduledValues(ctx.currentTime); yol.gain.setTargetAtTime(.0001, ctx.currentTime, .4); dur.forEach(n => { try { n.stop(ctx.currentTime + 2.4); } catch (e) {} }); setTimeout(() => yol.disconnect(), 2600); };
 }
+
+// ---------- Anlatıcı: kayıt cümle cümle çalınır, konuşurken müzik kısılır ----------
+const anlatim = {}; let konusma = null;
+function anlatimYukle(ad) {
+  return anlatim[ad] || (anlatim[ad] = fetch('assets/ses/' + ad + '.m4a').then(r => { if (!r.ok) throw new Error(ad + ' ' + r.status); return r.arrayBuffer(); }).then(v => new Promise((ok, hata) => { const p = ctx.decodeAudioData(v, ok, hata); p && p.catch && p.catch(hata); })).catch(e => { delete anlatim[ad]; throw e; }));
+}
+const kis = v => { if (musicBus && ctx) { musicBus.gain.cancelScheduledValues(ctx.currentTime); musicBus.gain.setTargetAtTime(v, ctx.currentTime, v < .4 ? .12 : .5); } };
+A.anlatHazirla = ad => { if (ctx) anlatimYukle(ad).catch(() => {}); };
+A.anlat = (ad, [bas, bit]) => {
+  if (!ctx || muted) return; A.sus(true);
+  const is = konusma = { ad, bas, s: null };
+  anlatimYukle(ad).then(b => {
+    if (konusma !== is) return;
+    const s = is.s = ctx.createBufferSource(), g = is.g = ctx.createGain(); s.buffer = b; g.gain.value = 1.15; s.connect(g).connect(master); s.start(ctx.currentTime + .05, bas, bit - bas);
+    kis(.2); s.onended = () => { if (konusma === is) { konusma = null; kis(.5); } };
+  }).catch(() => { if (konusma === is) konusma = null; });
+};
+A.sus = surer => { const k = konusma; konusma = null; if (!k) return; if (k.s) { k.g.gain.setTargetAtTime(.0001, ctx.currentTime, .04); try { k.s.stop(ctx.currentTime + .2); } catch (e) {} } if (!surer) kis(.5); };
+A.konusuyor = () => !!konusma;
 
 // ---------- Sıralayıcı ----------
 let cur = null, curName = 'sessiz', timer = null, nextT = 0, stepN = 0;
@@ -344,7 +345,7 @@ A.music = name => {
   const old = cur, oldBus = musicBus;
   if (old) { oldBus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.24); old.stop && old.stop(); setTimeout(() => oldBus.disconnect(), 2500); }
   musicBus = ctx.createGain(); musicBus.gain.value = 0.0001; musicBus.connect(master);
-  musicBus.gain.setTargetAtTime(0.5, ctx.currentTime + 0.6, 0.5);
+  musicBus.gain.setTargetAtTime(konusma ? 0.2 : 0.5, ctx.currentTime + 0.6, 0.5);
   cur = PIECES[curName] ? PIECES[curName]() : null;
   if (cur) { cur.start && cur.start(); nextT = ctx.currentTime + 0.2; stepN = 0; }
   if (!timer) timer = setInterval(tick, 50);
@@ -483,17 +484,10 @@ Object.defineProperty(A, 'muted', { get: () => muted });
 A.setMuted = m => {
   muted = !!m; try { localStorage.setItem('ni-sessiz', muted ? '1' : '0'); } catch (e) {}
   if (ctx) master.gain.setTargetAtTime(muted ? 0 : 0.85, ctx.currentTime, 0.15);
+  if (muted) A.sus();
   if (muted) setTimeout(() => { if (muted) calar.forEach(c => c.e.pause()); }, 700); else calarOynat();
   A.onchange && A.onchange(muted);
 };
 A.ctx = () => ctx;
-// yalnızca denemede: parçayı hoparlörsüz işleyip ses örneklerini verir (canlı çalma bozulmaz)
-A._ciz = async (ad, sn = 30, sr = 44100) => {
-  const eski = [ctx, master, musicBus, sfxBus, verb, comp, noiseBuf, muted], c = new OfflineAudioContext(2, sr * sn, sr);
-  muted = false; hatKur(c); const p = PIECES[ad](), adim = 60 / p.bpm / 4;
-  for (let n = 0, t = 0.05; t < sn - 0.1; n++, t += adim) p.step(t, n);
-  [ctx, master, musicBus, sfxBus, verb, comp, noiseBuf, muted] = eski; for (const k in waves) delete waves[k];
-  return { ses: await c.startRendering(), bpm: p.bpm, olcu: p.olcu, uzun: p.uzun };
-};
 window.NI = window.NI || {}; window.NI.audio = A;
 export default A;

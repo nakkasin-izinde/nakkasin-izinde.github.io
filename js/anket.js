@@ -7,7 +7,7 @@ import { kosebentSVG, ayracSVG } from './fx.js';
 // Google E-Tablo'ya yazan Apps Script adresi (https://script.google.com/macros/s/…/exec).
 // Cevaplar yalnızca katılımcı karekoduyla (?uygulama=KOD) girenlerden kaydedilir; kodu tablo doğrular, burada yazmaz.
 // Giriş anketi "Hikâyeyle gez"e basılınca, çıkış anketi 3B oyun bitince açılır. Karekodsuz ziyaretçide deneme kipindedir, cevapları hiçbir yere gitmez.
-const KAYIT_URL = '';
+const KAYIT_URL = 'https://script.google.com/macros/s/AKfycbwzW0F4gtxM2i1jDc0c43c4M3zJVIWXSW4GGQQbHdl-TOuMgO3hFWMDFjgqkpoiF7Ae/exec';
 
 const SECENEK = ['Katılmıyorum', 'Pek katılmıyorum', 'Kısmen katılıyorum', 'Katılıyorum'];
 const DIVAN = [

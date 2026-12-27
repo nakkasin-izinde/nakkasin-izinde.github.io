@@ -21,10 +21,10 @@ const KW = 1411, KH = 2215;
 // Her level kendi merkezinde (cx) durur; oyuncu +z'den girer, -z'ye bakar. Yerleşim eksene göre simetrik.
 const INSAN = 3.3, GOZ = 2.4;
 const SAYFA = {
-  halic: { W: 1413, H: 2217, ins: 420, muzik: 'o-halic', cx: -540, tip: 0 },
-  fil: { W: 1413, H: 2216, ins: 370, cx: -180, tip: 1 },
-  merdiven: { W: 1411, H: 2217, ins: 720, muzik: 'o-minyatur', cx: 180, tip: 2 },
-  kale: { W: 1411, H: 2215, ins: 460, cx: 540, tip: 3 },
+  halic: { W: 1413, H: 2217, ins: 420, muzik: 'd-halic', cx: -540, tip: 0 },
+  fil: { W: 1413, H: 2216, ins: 370, muzik: 'd-fil', cx: -180, tip: 1 },
+  merdiven: { W: 1411, H: 2217, ins: 720, muzik: 'd-merdiven', cx: 180, tip: 2 },
+  kale: { W: 1411, H: 2215, ins: 460, muzik: 'd-kale', cx: 540, tip: 3 },
 };
 // OL: harita tasarım koordinatlarından OL kat yayılır; öğeler büyümez, araları açılır
 const OL = 2.2;
@@ -229,6 +229,7 @@ export function mount(hedefEl) {
         <div class="gz-ney" hidden role="group" aria-label="Ney çal"><p class="gz-n-durum" aria-live="polite"></p><div class="gz-n-bas" aria-hidden="true">${'<i></i>'.repeat(7)}</div>
           <div class="gz-n-perde">${['Rast', 'Dügâh', 'Segâh', 'Nevâ'].map((a, i) => `<button type="button" data-p="${i}"><kbd>${i + 1}</kbd>${a}</button>`).join('')}</div><button class="gz-n-birak" type="button">Bırak</button></div>
         <i class="gz-nisan" aria-hidden="true"></i>
+        <p class="gz-gecis-yazi" aria-live="polite"></p>
         <div class="gz-perde" aria-hidden="true"><p class="gz-perde-soz"></p></div>
         <div class="gz-bolum" hidden aria-live="polite"><p class="gz-b-no"></p><h3></h3><p class="gz-b-metin"></p></div>
         <div class="gz-liste" hidden role="dialog" aria-label="Görev listesi">
@@ -251,6 +252,7 @@ export function mount(hedefEl) {
       }
     } catch (e) {}
     el = {
+      gecYazi: q('.gz-gecis-yazi'),
       sahne: q('.gz-sahne'), tuval: q('.gz-tuval'), pencere: q('.gz-pencere'), giris: q('.gz-giris'), tablo: q('.gz-tablo'),
       cerceve: q('.gz-cerceve'), img: q('.gz-cerceve img'), gir: q('.gz-gir'), ilerleme: q('.gz-ilerleme'), ilerlemeYazi: q('.gz-ilerleme span'),
       yedek: q('.gz-yedek'), yedekNot: q('.gz-yedek-not'), yedekCik: q('.gz-yedek-cik'),
@@ -301,7 +303,7 @@ export function mount(hedefEl) {
 export function enter() {
   try {
     gorunur = true;
-    audio.music(durum === 'dunya' ? muzikAdi(bolge) : 'o-rehber');
+    audio.music(durum === 'dunya' ? muzikAdi(lvSayfa[0]) : 'd-halic');
     // bilgisayarda dokular önceden, boşta yüklenir; telefonda sayfa kasmasın diye yalnızca "içine gir"e basınca
     if (!kaba.matches) setTimeout(() => { const y = () => { if (gorunur && !yukleme && webgl2Var()) hazirla().catch(() => {}); }; if (window.requestIdleCallback) requestIdleCallback(y, { timeout: 2500 }); else y(); }, 900);
     basla();
@@ -409,14 +411,29 @@ function baslangic() { const ad = BOLUM[lvNo()].sayfa[0], s = SAYFA[ad]; return 
 const lvResim = () => BOLUM[lvNo()].sayfa[0];
 function resimGuncelle() {
   if (!el.img) return;
+  if (el.gecYazi.parentNode !== kok) kok.append(el.gecYazi); // ekran düğmeleri gizliyken de görünsün
   const ad = lvResim(), r = LV_RESIM[ad];
   if (el.img.dataset.ad === ad) return;
   el.img.dataset.ad = ad; el.img.src = varlik('p_' + ad + '.webp'); el.img.alt = r.alt;
+  if (el.gecYazi) el.gecYazi.textContent = r.cap;
   const cap = kok.querySelector('.gz-tablo figcaption'); if (cap) cap.textContent = r.cap;
   const ilk = kok.querySelector('.gz-yazi p'); if (ilk) ilk.textContent = r.p;
   const alt = kok.querySelector('.gz-baslik-alt'); if (alt) alt.textContent = r.h;
 }
 
+// bölüm değişince: ilk girişteki gibi önce o dünyanın minyatürü görünür, sonra içine inilir
+let lvAfis = -1;
+function lvResminiGoster(b) {
+  boyutla(); seviyeUygula(b);
+  const s = SAYFA[lvResim()], y0 = zeminY(s.hx, s.hz), tn = Math.tan(FOV_UST / 2 * Math.PI / 180);
+  ustH = Math.min(120, Math.max(s.hh, s.hw / kamera.aspect) / (2 * tn * 0.7));
+  mercek = { zoom: 1, sx: 0, sy: 0 }; mercek0 = { ...mercek };
+  Object.assign(kam, { x: s.hx, y: y0 + ustH, z: s.hz, yaw: 0, pitch: -Math.PI / 2 + 1e-4, fov: FOV_UST, vx: 0, vz: 0, vy: 0 });
+  ucus = false; anim = null; hedef = null; kivilcimSacildi = false; girdi.yuk = 0; girdi.tuslar.clear();
+  gecisT = 0; gecisIyi = 0; gecisBek = 0; gecisHiz = ind.matches ? 3 : 1; pencereGenis = true; muzikBasladi = false; lvAfis = b;
+  haliGoster(true); durumYap('gecis'); popGuncelle(); kamerayiUygula(); R.render(sahne, kamera);
+  sonZaman = performance.now(); basla();
+}
 function gecisiBaslat() {
   boyutla(); seviyeUygula(seviye());
   const k = ustKamera(), s = SAYFA[lvResim()], y0 = zeminY(s.hx, s.hz);
@@ -469,8 +486,9 @@ function gecisiBitir() {
   havadaDog(q); kam.fov = yuruFov();
   ucus = false;
   el.pencere.classList.remove('acik', 'genis');
-  durumYap('dunya'); haliGoster(false); seviyeUygula(seviye());
-  ipucuGoster(); listeYaz();
+  durumYap('dunya'); haliGoster(false); seviyeUygula(lvAfis >= 0 ? lvAfis : seviye());
+  if (lvAfis >= 0) { const b = lvAfis; lvAfis = -1; bolge = muzikAdi(lvSayfa[0]); bolumAfis(b); } else ipucuGoster();
+  listeYaz();
   try { el.sahne.focus({ preventScroll: true }); } catch (e) {}
 }
 
@@ -482,7 +500,7 @@ function cik() {
   durumYap('duz');
   el.tablo.classList.remove('gizli'); el.img.style.visibility = '';
   el.pencere.classList.remove('acik', 'genis');
-  if (gorunur) audio.music('o-rehber');
+  if (gorunur) audio.music('d-halic');
   bolge = ''; girdi.yuk = 0; girdi.tuslar.clear(); resimGuncelle();
   dur();
   setTimeout(() => { try { el.gir.focus({ preventScroll: true }); } catch (e) {} }, 50);
@@ -1868,6 +1886,8 @@ function kareIc(now) {
 function popGuncelle() {
   pop = durum === 'gecis' && gecisT < 1.4 + RESIM_SN ? 0 : durum === 'gecis' && !tumGorunsun ? 1 - yumusak((kamH() - 7) / 6) : 1;
   ortak.uPop.value = yumusak(pop);
+  // resim yerdeyken ağaç ve çalılar minyatürün üstüne binmesin
+  { const ust = durum === 'gecis' && pop < 0.02; haliObje.forEach((m, i) => { m.material.depthTest = !ust; m.renderOrder = ust ? 60 + (i & 1) : 0; }); }
   const a = (1 - yumusak(pop)) * Math.PI / 2;
   for (const n of kesmeler) { n.mesh.visible = pop > 0.015 && !n.gizli && !n.d3; n.mesh.rotation.x = -a; n.mesh.position.y = 0.02 + (1 - pop) * 0.03; }
   if (fig) fig.donustur(pop);
@@ -1920,7 +1940,7 @@ function boyutla() {
   kamera.aspect = w / h;
   ortak.uDpr.value = R.getPixelRatio();
   if (durum === 'dunya' && !anim) kam.fov = yuruFov();
-  if (durum === 'gecis' && gecisT < 0.25) { ustKamera(); const s = SAYFA[lvResim()]; kam.y = zeminY(s.hx, s.hz) + ustH; }
+  if (durum === 'gecis' && gecisT < 0.25 && lvAfis < 0) { ustKamera(); const s = SAYFA[lvResim()]; kam.y = zeminY(s.hx, s.hz) + ustH; }
   if (durum === 'gecis' || durum === 'dunya') { kamerayiUygula(); if (!raf) R.render(sahne, kamera); }
 }
 
@@ -2378,13 +2398,14 @@ function orayaGit(x, z) {
 }
 
 // ---------- bölge müziği ----------
-function muzikAdi(b) { const s = SAYFA[b]; if (s && s.muzik) return s.muzik; return gece > 0.5 ? 'o-rehber' : 'o-kart'; }
+// her dünyanın kendi müziği var; ejderha sakinleşince eve dönüş yolunda mehter çalar
+function muzikAdi(b) { if (lvSayfa[0] === 'kale' && gorevDurum.ejder === 'bitti' && gorevDurum.kacis !== 'bitti') return 'mehter'; const s = SAYFA[b] || SAYFA[lvSayfa[0]]; return s && s.muzik || 'd-halic'; }
 function bolgeKontrol(dt) {
   const ad = Math.hypot(kam.x - MEYDAN_K.x, kam.z - MEYDAN_K.z) < 11 ? 'meydan' : lvAdi(kam.x);
-  const yeni = muzikAdi(ad || 'kale') + (gece > 0.5 ? '' : '_g');
+  const yeni = muzikAdi(ad || 'kale');
   if (yeni !== bolge) {
     if (yeni === bolgeAday) bolgeSure += dt; else { bolgeAday = yeni; bolgeSure = 0; }
-    if (bolgeSure > 1.0 || !bolge) { bolge = yeni; bolgeSure = 0; if (gorunur) audio.music(yeni.replace('_g', '')); }
+    if (bolgeSure > 1.0 || !bolge) { bolge = yeni; bolgeSure = 0; if (gorunur) audio.music(yeni); }
   } else { bolgeAday = bolge; bolgeSure = 0; }
 }
 
@@ -2648,7 +2669,7 @@ function gorevNot(key) {
 function finalFisek() {
   const p = hedefYeri('kale');
   for (let i = 0; i < 14; i++) setTimeout(() => { try { havaiFisek.fisekAt(p.x + rnd(-6, 6), zeminY(p.x, p.z) + 1, p.z + rnd(-3, 1)); } catch (e) {} }, i * 260);
-  try { if (gorunur) audio.music('mehter'); } catch (e) {}
+  bolge = ''; // bir sonraki adımda mehter başlar
 }
 function gorevBitir(id) {
   if (gorevDurum[id] === 'bitti') return;
@@ -2919,10 +2940,10 @@ function seviyeGec(b) {
   el.perde.classList.add('acik'); hedef = null; anim = null; ucus = false; lvGecis = true;
   setTimeout(() => {
     lvGecis = false;
-    seviyeUygula(Math.min(b, BOLUM.length - 1));
-    havadaDog(baslangic());
-    bolge = ''; notKapat(); el.perde.classList.remove('acik');
-    if (b < BOLUM.length) { bolumAfis(b); listeYaz(); }
+    notKapat();
+    if (b < BOLUM.length) lvResminiGoster(b);
+    else { seviyeUygula(BOLUM.length - 1); havadaDog(baslangic()); bolge = ''; }
+    el.perde.classList.remove('acik');
   }, ind.matches ? 50 : 650);
 }
 

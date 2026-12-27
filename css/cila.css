@@ -190,3 +190,34 @@ html.tek-ekran .s3-suzgec{min-width:0;flex:1 1 auto}
   html.tek-ekran body .atolye .at-masa{grid-template-rows:auto minmax(0,1fr)!important}
   html.tek-ekran body .atolye .at-sayfa{flex:none;min-height:0;height:min(60vw,calc(var(--gv)*.31))}
 }
+
+/* Canlı Nakış: anlatıcıyı baştan dinle */
+.s1-dinle{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 18px;border:1px solid rgba(232,207,134,.7);border-radius:22px;background:rgba(16,22,40,.55);color:#fbeec4;font:inherit;font-size:16px;cursor:pointer;align-self:flex-start}
+.s1-dinle[hidden]{display:none}
+.s1-dinle svg{width:18px;height:18px}
+.s1-dinle:hover{background:rgba(195,154,82,.35)}
+.s1-dinle:focus-visible{outline:2px solid #f0d98f;outline-offset:2px}
+
+/* Hakkımızda: kullanılan eserler ve lisansları */
+.eserler{display:grid;gap:26px;margin:0 0 44px}
+.eserler h4{margin:0 0 8px;font-size:20px;color:#e8cf86}
+.eserler ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(201,162,74,.35)}
+.eserler li{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,190px) 70px;gap:4px 18px;padding:11px 0;border-bottom:1px solid rgba(201,162,74,.2);font-size:16px;line-height:1.45;align-items:baseline}
+.eserler b{font-weight:600;color:#fbeec4}
+.eserler i{font-style:normal;color:#e8cf86}
+.eserler a{grid-column:4;justify-self:end}
+@media (max-width:860px){.eserler li{grid-template-columns:minmax(0,1fr) auto}.eserler b,.eserler span{grid-column:1/-1}.eserler a{grid-column:2}}
+.s1-yz{margin:10px 0 0;font-size:14px;color:var(--yazi-2)}
+.s1-yz[hidden]{display:none}
+
+/* büyük ekran ve akıllı tahta: sayfa genişler, yazı uzaktan okunur */
+@media (min-width:1600px) and (min-height:860px){
+  :root{--icerik:1600px;--t-govde:20px;--t-kucuk:16px}
+  html.tek-ekran main>.bolum .bolum-bas p{font-size:17px}
+  html.tek-ekran .s1-kucuk{font-size:15px;max-width:190px}
+  html.tek-ekran .s1-yz,html.tek-ekran .s2-kunye{font-size:16px}
+  .s2-acik p{font-size:20px}
+}
+/* dar telefon: "Minyatürü oku" adımı kenardan kesilmesin */
+@media (max-width:400px){html.tek-ekran .atolye .at-duraklar li{min-width:0}html.tek-ekran .atolye .at-durak{padding:0}html.tek-ekran .atolye .at-durak-ad{font-size:11.5px;letter-spacing:-.01em}}
+html.tek-ekran .atolye .at-durak-ad{margin-top:4px}

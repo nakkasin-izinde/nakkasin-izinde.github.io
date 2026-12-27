@@ -149,7 +149,7 @@
   });
 
   /* ---------- eşik: bir kapıdan ilk girişte kısa bir sahne ---------- */
-  var esikEl = null, esikT = 0;
+  var esikEl = null, esikT = 0, esikKapat = null;
   function esikGoster(ad) {
     var k = KAPI[ad]; if (!k) return;
     // bu oturumda bu kapıdan zaten geçildiyse sahne yok; daha önce görülmüşse kısa sürüm
@@ -167,6 +167,7 @@
     try { var A = window.NI && window.NI.audio; if (A && !A.muted) A.sfx('sayfa', { gain: 0.22 }); } catch (er) {}
     var kapat = function () { clearTimeout(esikT); e.classList.add('git'); removeEventListener('keydown', tus, true); setTimeout(function () { e.remove(); if (esikEl === e) esikEl = null; }, 700); };
     var tus = function (ev) { if (ev.key === 'Escape' || ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopImmediatePropagation(); kapat(); } };
+    esikKapat = kapat;
     e.addEventListener('click', kapat); addEventListener('keydown', tus, true);
     requestAnimationFrame(function () { requestAnimationFrame(function () { e.classList.add('gor'); }); });
     esikT = setTimeout(kapat, kisa ? 1700 : 5200);
@@ -178,6 +179,7 @@
     var s = body.dataset.sayfa || 'ev';
     if (s !== oncekiSayfa) {
       oncekiSayfa = s;
+      if (esikEl && esikKapat) esikKapat(); // başka sayfaya geçildi: eski perde orada asılı kalmasın
       html.dataset.atmosfer = s;
       yenile(TUR[s] ? s : '');
     }

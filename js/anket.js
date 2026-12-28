@@ -122,7 +122,7 @@ export function goster(tur, bitince) {
           ${kayitli ? '' : `<p class="ak-deneme">${kodOku() ? 'Anket henüz uygulamaya açılmadı.' : 'Bu anket yalnızca uygulamaya katılan öğrenciler içindir.'} Burada deneyebilirsiniz; cevaplar kaydedilmez.</p>`}
           <fieldset class="ak-kisa"><legend>Sınıfınız</legend><div>${secim('sinif', ['9', '10', '11'], ['9', '10', '11'])}</div></fieldset>
           ${tur === 'cikis' ? `<fieldset class="ak-kisa"><legend>Sitede ne kadar zaman geçirdiniz?</legend><div>${secim('sure', SURE, SURE)}</div></fieldset>` : ''}
-          <p class="ak-not">15 ifade var, yaklaşık 5 dakika sürer. İstediğiniz an bırakabilirsiniz; bırakırsanız hiçbir cevabınız gönderilmez.${kayitli ? ' Adınız ve anketi doldurduğunuz saat kaydedilmez. Cevaplar yalnızca proje ekibinin gördüğü bir Google E-Tablo’da toplanır ve proje bitince silinir.' : ''}</p></div></section>
+          <p class="ak-not">15 ifade var, yaklaşık 5 dakika sürer. İstediğiniz an bırakabilirsiniz; bırakırsanız hiçbir cevabınız gönderilmez.${kayitli ? ' Adınız ve anketi doldurduğunuz saat kaydedilmez. Cevaplar yalnızca proje ekibinin gördüğü bir Google E-Tablo’da toplanır; bu tablo Google’ın yurt dışındaki sunucularında tutulabilir. Proje bitince hepsi silinir.' : ''}</p></div></section>
         ${sayfa}
         <section class="ak-sayfa ak-son" data-s="4" hidden><div class="ak-ayrac" aria-hidden="true">${ayracSVG()}</div><h3 tabindex="-1">Teşekkürler</h3><p>${A.son}</p><p class="ak-durum" role="status"></p></section>
       </div>

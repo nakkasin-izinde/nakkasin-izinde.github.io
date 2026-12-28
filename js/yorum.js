@@ -40,9 +40,9 @@ const LEVNI = [
 // Seçilen ezginin sahnedeki etkisi (yorum)
 const SES = {
   'o-kart': 'Canlı saz sahneye hareket verir; göz figürden figüre dolaşır.',
-  'o-giris': 'Tek bir saz sahneyi açar; sayfa bir hikâyenin başı gibi okunur.',
+  'o-giris': 'Saz ve orkestra sahneyi birlikte açar; sayfa bir hikâyenin başı gibi okunur.',
   'o-minyatur': 'Akıp giden saz gözü de yürütür; bakış alayın gittiği yöne kayar.',
-  'o-rehber': 'Ağır saz bakışı yavaşlatır; göz figürlerde daha uzun durur.',
+  'o-rehber': 'Ağır ezgi bakışı yavaşlatır; göz figürlerde daha uzun durur.',
   mehter: 'Oynak saz sahneye şenlik neşesi katar; göz hareketli figürlere gider.',
   plak: 'Eski plağın cızırtısı araya zaman koyar; sahne uzak bir hatıra gibi okunur.',
   girizgah: 'Yavaş çalan ney sahneyi ağırlaştırır; göz tek tek figürlerde durur.',

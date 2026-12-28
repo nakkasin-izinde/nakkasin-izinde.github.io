@@ -51,7 +51,8 @@ const VAKIT_K = {
   gece: ['gece', 'karanlik', 'yildiz', 'mehtap', 'gece yarisi', '=seb'],
 };
 const MUZIK_K = {
-  'o-minyatur': ['orkestra', 'senlik ezgi', '=saz', '=sazi', 'saz sesi', 'baglama'],
+  'o-giris': ['orkestra'],
+  'o-minyatur': ['senlik ezgi', '=saz', '=sazi', 'saz sesi', 'baglama'],
   mehter: ['oynak', 'mehter', 'davul', 'zurna', 'kos ', 'nakkare'],
   girizgah: ['=ney', '=neyi', 'ney tak', 'ney sesi', 'taksim'],
   mesk: ['mesk', 'fasil', '=def', 'bendir', 'rebap'],

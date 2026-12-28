@@ -1,6 +1,6 @@
 // Nakkaşın İzinde — ses motoru. Bütün müzikler kayıttır; efektler ve ortam sesleri Web Audio ile burada üretilir.
-// Bölümlerin müziği öğretmenimizin yalın saz kayıtlarıdır (DONGU tablosu, assets/saz-*.m4a); eşlik yoktur, dikişsiz döner.
-// Canlı Nakış videolarında da aynı kayıtlar çalar, üstüne anlatıcı konuşur (assets/ses/*.m4a).
+// Bölümlerin müziği öğretmenimizin saz kayıtlarıdır (DONGU tablosu): yavaş iki parça orkestra eşlikli (assets/orkestra-*.m4a), ötekiler yalın (assets/saz-*.m4a); dikişsiz döner.
+// Canlı Nakış videolarında hepsi yalın çalar, üstüne anlatıcı konuşur (assets/ses/*.m4a).
 // Her bölümün müziğinin altında kendi ortam sesi vardır (ORTAM tablosu). Kaynak ve lisanslar: index.html, Hakkımızda.
 // Kullanım:
 //   import audio from './audio.js'  (ya da window.NI.audio)
@@ -218,14 +218,14 @@ function kayitKur(ad, ek) {
 // Dikişsiz dönen kayıtlar: [dosya, döngü süresi (sn), güç]. Dosyanın başında ve sonunda döngünün yarım saniyelik devamı var; başa dönüş boşluksuz.
 // Parça bırakıldığı yerden sürer, her girişte aynı ölçüden başlamaz.
 const DONGU = {
-  giris: ['saz-giris', 100.14, .58], rehber: ['saz-agir', 117.1, .55], minyatur: ['saz-akici', 97.67, .58], kart: ['saz-canli', 81.01, .58], mehter: ['saz-oynak', 51.63, .6],
+  giris: ['orkestra-giris', 92.48, .55], rehber: ['orkestra-rehber', 103.04, .42], minyatur: ['saz-akici', 97.67, .58], kart: ['saz-canli', 81.01, .58], mehter: ['saz-oynak', 51.63, .6],
   's-kale': ['saz-agir', 117.1, .62], 's-halic': ['saz-akici', 97.67, .62], 's-fil': ['saz-canli', 81.01, .62], 's-mehter': ['saz-oynak', 51.63, .66], 's-merdiven': ['saz-giris', 100.14, .62],
 };
 const PAY = .5, kaldigi = {};
 let tampon = { ad: '', soz: null };
 function donguYukle(ad) {
   if (tampon.ad === ad && tampon.soz) return tampon.soz;
-  const soz = fetch('assets/' + DONGU[ad][0] + '.m4a?k=3').then(r => { if (!r.ok) throw new Error(ad + ' ' + r.status); return r.arrayBuffer(); }).then(v => new Promise((ok, hata) => {
+  const soz = fetch('assets/' + DONGU[ad][0] + '.m4a?k=4').then(r => { if (!r.ok) throw new Error(ad + ' ' + r.status); return r.arrayBuffer(); }).then(v => new Promise((ok, hata) => {
     let c = ctx; try { c = new OfflineAudioContext(2, 1, 32000); } catch (e) {} // 32 kHz: bellek üçte bir azalır
     const p = c.decodeAudioData(v, ok, hata); p && p.catch && p.catch(hata);
   }));
@@ -248,7 +248,7 @@ function donguKur(ad, ek) {
   } };
 }
 // giriş müziği ilk dokunuşta hazır olsun diye önceden iner (veri tasarrufunda inmez)
-addEventListener('load', () => { if (!(navigator.connection && navigator.connection.saveData) && !/nakis-rehberi/.test(location.pathname)) setTimeout(() => fetch('assets/saz-giris.m4a?k=3').then(r => r.arrayBuffer()).catch(() => {}), 1500); });
+addEventListener('load', () => { if (!(navigator.connection && navigator.connection.saveData) && !/nakis-rehberi/.test(location.pathname)) setTimeout(() => fetch('assets/orkestra-giris.m4a?k=4').then(r => r.arrayBuffer()).catch(() => {}), 1500); });
 // sekme arkaya alınınca müzik susar, dönünce kaldığı yerden sürer; bir engel çıkarsa ilk dokunuşta yeniden dener
 document.addEventListener('visibilitychange', () => { if (document.hidden) { calar.forEach(c => c.e.pause()); ctx && ctx.suspend(); } else { ctx && ctx.resume(); calarOynat(); } });
 document.addEventListener('pointerup', () => { if (ctx && ctx.state !== 'running') ctx.resume(); if (calan && calan.e.paused) calarOynat(); }, { passive: true });

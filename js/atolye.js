@@ -31,9 +31,9 @@ const VAKIT = {
 };
 const MUZIK = {
   'o-kart': { ad: 'Canlı saz', not: 'Öğretmenimizin saz kaydı.', kulak: 'canlı bir saz ezgisi', kelime: [['sûr', 'şenlik'], ['nağme', 'ezgi']] },
-  'o-giris': { ad: 'Giriş sazı', not: 'Sitenin açılışında çalan saz.', kulak: 'tek bir sazın sesi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
+  'o-giris': { ad: 'Giriş müziği', not: 'Saz ve orkestra, sitenin açılışında çalar.', kulak: 'saz ve orkestranın sesi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
   'o-minyatur': { ad: 'Akıcı saz', not: 'Öğretmenimizin saz kaydı.', kulak: 'akıp giden bir saz ezgisi', kelime: [['sûr', 'şenlik'], ['nağme', 'ezgi']] },
-  'o-rehber': { ad: 'Ağır saz', not: 'Öğretmenimizin saz kaydı.', kulak: 'ağır bir saz ezgisi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
+  'o-rehber': { ad: 'Ağır ezgi', not: 'Saz ve orkestra.', kulak: 'ağır bir orkestra ezgisi', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
   mesk: { ad: 'Meşk', not: 'Kanun, tanbur, rebap ve bendir.', kulak: 'bir meşk', kelime: [['sâz', 'çalgı'], ['mutrib', 'çalgıcı']] },
   plak: { ad: 'Eski plak', not: 'Hüseynî saz semâîsi, kemençe ve ud.', kulak: 'hüseynî bir saz semâîsi', kelime: [['nağme', 'ezgi']] },
   kanun: { ad: 'Kanun', not: 'Ruhi Ayangil çalıyor.', kulak: 'kanunun sesi', kelime: [['bezm', 'meclis']] },

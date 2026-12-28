@@ -1,6 +1,6 @@
 // Nakkaşın İzinde — ses motoru. Bütün müzikler kayıttır; efektler ve ortam sesleri Web Audio ile burada üretilir.
 // Bölümlerin müziği öğretmenimizin saz kayıtlarıdır (DONGU tablosu): yavaş iki parça orkestra eşlikli (assets/orkestra-*.m4a), ötekiler yalın (assets/saz-*.m4a); dikişsiz döner.
-// Canlı Nakış videolarında hepsi yalın çalar, üstüne anlatıcı konuşur (assets/ses/*.m4a).
+// Canlı Nakış videolarının beşinde de aynı yalın saz kaydı (saz-oynak) çalar, üstüne anlatıcı konuşur (assets/ses/*.m4a).
 // Her bölümün müziğinin altında kendi ortam sesi vardır (ORTAM tablosu). Kaynak ve lisanslar: index.html, Hakkımızda.
 // Kullanım:
 //   import audio from './audio.js'  (ya da window.NI.audio)
@@ -219,7 +219,7 @@ function kayitKur(ad, ek) {
 // Parça bırakıldığı yerden sürer, her girişte aynı ölçüden başlamaz.
 const DONGU = {
   giris: ['orkestra-giris', 92.48, .55], rehber: ['orkestra-rehber', 103.04, .42], minyatur: ['saz-akici', 97.67, .58], kart: ['saz-canli', 81.01, .58], mehter: ['saz-oynak', 51.63, .6],
-  's-kale': ['saz-agir', 117.1, .62], 's-halic': ['saz-akici', 97.67, .62], 's-fil': ['saz-canli', 81.01, .62], 's-mehter': ['saz-oynak', 51.63, .66], 's-merdiven': ['saz-giris', 100.14, .62],
+  nakis: ['saz-oynak', 51.63, .66], // Canlı Nakış: beş videonun hepsinde aynı kayıt; video değişince kaldığı yerden sürer
 };
 const PAY = .5, kaldigi = {};
 let tampon = { ad: '', soz: null };
@@ -266,11 +266,11 @@ const PIECES = {
   'd-merdiven': () => donguKur('giris', () => ortam('saray')),
   'd-kale': () => donguKur('rehber', () => ortam('ates')),
   // Canlı Nakış: yalın saz
-  's-halic': () => donguKur('s-halic', () => ortam('deniz')),
-  's-kale': () => donguKur('s-kale', () => ortam('ates')),
-  's-fil': () => donguKur('s-fil', () => ortam('ates')),
-  's-mehter': () => donguKur('s-mehter', () => ortam('deniz')),
-  's-merdiven': () => donguKur('s-merdiven', () => ortam('saray')),
+  's-halic': () => donguKur('nakis', () => ortam('deniz')),
+  's-kale': () => donguKur('nakis', () => ortam('ates')),
+  's-fil': () => donguKur('nakis', () => ortam('ates')),
+  's-mehter': () => donguKur('nakis', () => ortam('deniz')),
+  's-merdiven': () => donguKur('nakis', () => ortam('saray')),
   mehter: () => donguKur('mehter'),
   mesk: () => kayitKur('mesk'),
   girizgah: () => kayitKur('girizgah'),

@@ -130,7 +130,7 @@ export function mount(el, v) {
   $('.ileri', el).addEventListener('click', () => { if (no < 4) git(no + 1); else if (!acildi) resmiAc(); else location.hash = 'kapilar'; }); $('.geri', el).addEventListener('click', () => git(no - 1));
   $$('[data-git]', el).forEach(b => b.addEventListener('click', () => git(+b.dataset.git)));
   document.addEventListener('keydown', e => {
-    if (document.body.dataset.sayfa !== 'girizgah' || e.target.matches('input') || document.querySelector('.anket,.anahtar-perde')) return;
+    if (document.body.dataset.sayfa !== 'girizgah' || e.target.matches('input') || document.querySelector('.anahtar-perde')) return;
     if (e.key === 'ArrowRight') git(no + 1); else if (e.key === 'ArrowLeft') git(no - 1);
   });
   ciz();

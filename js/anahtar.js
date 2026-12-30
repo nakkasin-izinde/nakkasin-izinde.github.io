@@ -143,11 +143,13 @@ function kazan(ad) {
   const i = SIRA.indexOf(ad), sonraki = SIRA[i + 1];
   bekleyen = sonraki || (kazanilan.size === SIRA.length ? 'hepsi' : null);
   seritleriGuncelle(); kapilariCiz();
-  // son kapı: önce çıkış anketi, o kapanınca eve dönüş ekranı
+  // son kapı: önce tam ekrandan çıkılır ki eve dönüş ekranı görünsün
   if (ad === 'gezinti') oyunSonu(() => anahtarGoster(ad, sonraki)); else anahtarGoster(ad, sonraki);
 }
-let oyunSonu = devam => devam();
-export function oyunSonuBagla(fn) { oyunSonu = fn; }
+function oyunSonu(devam) {
+  const fs = document.fullscreenElement && document.exitFullscreen ? document.exitFullscreen() : null;
+  if (fs && fs.then) fs.then(devam, devam); else devam();
+}
 function anahtarGoster(ad, sonraki) {
   const eski = $('.anahtar-perde'); if (eski) eski.remove();
   const p = document.createElement('div');

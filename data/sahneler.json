@@ -416,9 +416,9 @@
       "yaprak": "174b",
       "sayfa": 423,
       "hikaye": [
-        "Onuncu gün şenlik meydanında saray erkânı ve İstanbul halkı heyecanla bekler.",
+        "Onuncu gün, Bağdat Köşkü’nün önünde enderunlular saf tutar.",
         "Sultan’ın işaretiyle keseler açılır; altınlar gün ışığında yağmur gibi savrulur.",
-        "Toplayanların coşkusu arasında, şehrin paylaştığı bolluk ve bayram sevinci kalır."
+        "Birkaç enderunlu eğilip altınları kapışır; geriye bayram sevinci kalır."
       ],
       "noktalar": [
         {
@@ -469,24 +469,24 @@
           "Sadrazam kapı önünde Cerrahbaşı ile konuşur durumda resmedilmiştir. Oda önünde bir grup enderunlu ile Silâhdar Ağa saf tutmuştur. Birkaç enderunlu Sultan'ın saçtığı altınları kapışmaktadır."
         ]
       },
-      "hikaye_tam": "Onuncu günün ışığı şenlik meydanını sararken, günlerdir süren oyunların ve gösterilerin ardından kalabalığın heyecanı bir başka doruğa ulaşır. Meydanın bir yanında saray erkânı düzenli safını korur, diğer yanda İstanbul halkı meraklı gözlerle bekler. Sultan’ın işaretiyle keseler açılır ve avuç avuç altınlar gün ışığının içine savrulur. Havada bir anlığına altın bir yağmur asılı kalır; güneş ışığı her bir sikkenin üzerinde küçük kıvılcımlar yakarken meydan birden dalgalanır. Kimisi kollarını göğe uzatıp havada yakalamaya çalışır, kimisi diz çöküp toprağa düşen parıltının peşine düşer; kahkahalar, bağrışmalar ve şıngırtılar birbirine karışır. Levnî’nin fırçası o anı dondurduğunda, geriye yalnızca saçılan altınlar değil, bir şehrin el birliğiyle yaşadığı bolluk ve bayram sevinci kalır.",
+      "hikaye_tam": "Onuncu günün ışığı Bağdat Köşkü’nün kubbelerine vururken, taşlıkta saray düzeni kurulur. Köşkün önünde enderunlular ile Silâhdar Ağa saf tutmuştur; perdelerin ardında dört şehzade, sorguçlu sayvanlar içindeki döşeklerinde yatar. Kapının önünde Sadrazam, Cerrahbaşı ile konuşur. Derken Sultan’ın saçtığı altınlar gün ışığının içine savrulur. Havada bir anlığına altın bir yağmur asılı kalır, sonra sikkeler taşlığa dökülür. Saf bozulmaz; yalnızca birkaç enderunlu diz çöküp eğilir, yerdeki altınları kapışır. Levnî’nin fırçası o anı dondurduğunda, sayfada iki hâl yan yana kalır: ayakta bekleyenlerin ağırbaşlılığı ile altına uzanan ellerin telaşı.",
       "altyazi": [
-        "Onuncu gün, halk meydanda heyecanla bekler.",
+        "Onuncu gün…",
         "Sultan’ın işaretiyle altınlar yağmur gibi savrulur.",
-        "Geriye şehrin paylaştığı bayram sevinci kalır."
+        "Geriye bayram sevinci kalır."
       ],
       "ses": [
         [
           0,
-          3.38
+          1.31
         ],
         [
-          3.38,
-          7.32
+          1.31,
+          5.26
         ],
         [
-          7.32,
-          10.95
+          5.26,
+          7.62
         ]
       ]
     }

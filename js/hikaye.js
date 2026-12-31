@@ -16,7 +16,7 @@
     hareketli: { no: 'İkinci kapı', yer: 'Haliç kıyısı', esik: 'Su kokusu, kürek sesleri. Burası Haliç; şenlik çoktan başlamış.',
       satir: 'Sayfa kıpırdamaya başladı. Şenliği baştan sona izle; neye baktığını bilmeyen çıkış bulamaz.' },
     sahneler: { no: 'Üçüncü kapı', yer: 'Sarayın merdiveni', esik: 'Mermer basamaklar, mum ışığı. Burada her ayrıntı bir şey anlatıyor.',
-      satir: 'Mum ışığında dört sayfa açık duruyor. Nakkaş her ayrıntıyı bir sebeple çizdi; büyüteçle bak, sayfanın anlattığını oku.' },
+      satir: 'Mum ışığında beş sayfa açık duruyor. Nakkaş her ayrıntıyı bir sebeple çizdi; büyüteçle bak, sayfanın anlattığını oku.' },
     kartlar: { no: 'Dördüncü kapı', yer: 'Yıldızlı gece', esik: 'Gece çöktü. Gökteki her yıldız bu dünyada bir kelime.',
       satir: 'Her kart bu dünyada bir şeyin adı. Adlarını bilmeyen buradan çıkamaz.' },
     atolye: { no: 'Beşinci kapı', yer: 'Nakkaşhane', esik: 'Boyalar ezilmiş, fırça kurumamış. Nakkaş yok; masası senin.',

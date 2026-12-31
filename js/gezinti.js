@@ -83,7 +83,7 @@ const NOT = {
   kale2: { ad: 'İkinci kale maketi', metin: 'Mehterin yanında duran fişekli ikinci bir kale maketidir. Gösteri sırasını bekler.' },
   saray: { ad: 'Saray köşkü', metin: 'Kubbeli ve perdeli bir köşktür. Padişah törene buradan katılır.' },
   erkan: { ad: 'Erkân', metin: 'Devletin ileri gelenleridir. Uzun kaftanları ve yüksek başlıklarıyla törende ayakta beklerler.' },
-  saci: { ad: 'Saçı toplayanlar', metin: 'Halka saçılan paraları toplayan kişilerdir. Saçı, cömertliğin ve bereketin işaretidir.' },
+  saci: { ad: 'Saçı toplayanlar', metin: 'Sultan’ın saçtığı altınları toplayan enderunlulardır. Saçı, cömertliğin ve bereketin işaretidir.' },
   kayik: { ad: 'Kayıklar', metin: 'Gösteriyi Haliç’te sudan izleyen halkla dolu kayıklardır.' },
   gemi: { ad: 'Gemi', metin: 'Direklerine cambaz ipleri gerilmiş bir gemidir. Kırmızı flamalarla süslüdür ve seyirciyle doludur.' },
   ipcambaz: { ad: 'İpte dans edenler', metin: 'İp üstünde çalgı çalıp dans eden cambazlardır. Seyirciyi eğlendirirler.' },
@@ -106,7 +106,7 @@ const BOLUM = [
 const GOREV = [
   { id: 'ip', b: 0, tip: 'is', r: 12, ad: 'Gevşeyen ip', metin: 'Cambazların ipi gevşedi, gösteri durdu. Kıyıdaki dört gergi kazığını usulle çak: düm, tek, tek. İp gerilsin, cambazlar yeniden yürüsün.', ek: 'Oyun için eklendi; minyatürde cambazlar ipte gösteri yapıyor.', nerede: 'İki kazık sol kıyıda, iki kazık sağ kıyıda; iplerin yere bağlandığı yerde.' },
   { id: 'yol', b: 1, tip: 'is', r: 13, ad: 'Nahıla yol aç', metin: 'Arabadan düşen sandık ve çuvallar yolu kapattı. Beş yükü kenara it; önde fil, ardında omuzlarda nahıl yürüsün.', ek: 'Yoldaki yükler oyun için eklendi.', nerede: 'Geniş yolun ortasında, filin hemen önünde.' },
-  { id: 'kese', b: 2, tip: 'is', r: 9, ad: 'Kayıp saçı keseleri', metin: 'Halka saçılacak altınların keseleri avluya dağıldı. Beş keseyi topla, merdivenin önündeki erkâna teslim et.', ek: 'Keseler oyun için eklendi; altın saçısı ise minyatürde var.', nerede: 'Keseler avluda, erkân merdivenin önünde.' },
+  { id: 'kese', b: 2, tip: 'is', r: 9, ad: 'Kayıp saçı keseleri', metin: 'Saçılacak altınların keseleri avluya dağıldı. Beş keseyi topla, merdivenin önündeki erkâna teslim et.', ek: 'Keseler oyun için eklendi; altın saçısı ise minyatürde var.', nerede: 'Keseler avluda, erkân merdivenin önünde.' },
   { id: 'fisek', b: 3, tip: 'ozel', ad: 'Göğü aydınlat', metin: 'Gece gösterisi başlasın. Çuval taşıyanlardan fişek al, ateşçilere götür.', yer: 'cuval', r: 5, nerede: 'Çuvallar yolun iki yanında, ateşçiler kalenin önünde.' },
   { id: 'ejder', b: 3, son: true, tip: 'is', r: 7, ad: 'Ejderhanın ezgisi', metin: 'Fişeklerin gürültüsü ejderhayı huzursuz etti. Neyzenin kayıp neyini bul, ejderhanın önünde çal; ezgiyle sakinleşsin.', ek: 'Oyun için eklendi; minyatürdeki ejderha bir şenlik maketidir.', nerede: 'Neyzen yolun solunda bekliyor. Fişek görevi bitince açılır.' },
   { id: 'kacis', b: 3, sonra: 'ejder', tip: 'ozel', ad: 'Eve dönüş', metin: 'Sayfanın kenarı aralandı. Tezhipli çerçevedeki ışığa yürü; içinden geçen kendi dünyasına döner.', ek: 'Hikâye için eklendi; minyatürde böyle bir kapı yok.', yer: 'cikis', r: 16, nerede: 'Ejderhanın önünde, yolun ortasında.' },

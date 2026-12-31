@@ -31,7 +31,7 @@ const SAYI = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz
 
 // Sitedeki dört minyatürde görülen motifler (yalnızca resimde olanlar)
 const LEVNI = [
-  { id: 'merdiven', motif: ['kosk', 'halk'], not: 'Kubbeli köşk ve perdenin ardından bakanlar.' },
+  { id: 'merdiven', motif: ['kosk'], not: 'Kubbeli köşk ve perdenin ardından bakanlar.' },
   { id: 'halic', motif: ['ip', 'cambaz', 'kayik', 'gemi', 'bayrak', 'araba', 'halk'], not: 'İpte cambazlar, at arabası; kayıklarda seyirci.' },
   { id: 'fil', motif: ['fil', 'kosk', 'fisek'], not: 'Köşk taşıyan fil, yıldızlı köşk maketi, fişek çerçevesi.' },
   { id: 'kale', motif: ['kale', 'ejderha', 'fisek', 'atesci', 'hamal', 'halk', 'leylek'], not: 'Kale ve ejderha maketi, ateşçiler, tepede seyirci, kulede leylek.' },
@@ -189,7 +189,7 @@ export async function yorumKur(kap, ctx) {
           el('p', {}, el('b', { text: 'Ortak motifler: ' }), liste(L.ortak.map(ad))),
           el('p', { class: 'yr-levni-not', text: L.not }), git)));
     });
-  } else levni.append(el('p', { text: 'Sahnendeki motifler sitedeki dört minyatürde yok; bu sahne Levnî’nin başka sayfalarına daha yakın.' }));
+  } else levni.append(el('p', { text: 'Sahnendeki motifler karşılaştırılan dört minyatürde yok; bu sahne Levnî’nin başka sayfalarına daha yakın.' }));
   const eksik = [...new Set(LEVNI.flatMap(L => L.motif))].filter(t => !var_(t) && FIG[t]).slice(0, 5);
   if (eksik.length) levni.append(baslikli('Levnî’den ekleyebileceklerin', el('p', { text: buyukHarf(liste(eksik.map(ad))) + '. Bunlar dört minyatürde de görülüyor.' })));
 

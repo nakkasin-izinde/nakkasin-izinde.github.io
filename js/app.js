@@ -8,6 +8,7 @@ import * as s1 from './s1-hareketli.js';
 import * as s2 from './s2-sahneler.js';
 import * as s3 from './s3-kartlar.js';
 import * as anahtar from './anahtar.js';
+import * as anket from './anket.js';
 import * as tanitim from './tanitim.js';
 
 // Yayın adresi belli olunca buraya yazılır; karekod bu adresten üretilir.
@@ -89,9 +90,9 @@ function kapiyiAc(sesli, mod) {
   audio.setMuted(!sesli);
   sesDugmesi();
   if (sesli) { audio.music('o-giris'); audio.sfx('gecis'); }
-  // tanıtım videosu kapı açıldıktan sonra
+  // giriş anketi düğmeye basılır basılmaz açılır, kapı arkada açılır; tanıtım videosu anketten sonra (cevapları etkilemesin)
   let kapiBitti; const kapiAcik = new Promise(r => { kapiBitti = r; });
-  kapiAcik.then(() => guvenli(() => tanitim.acilista()));
+  guvenli(() => anket.acilista(() => kapiAcik.then(() => tanitim.acilista()), mod === 'kilit'));
   const hizli = store.get('ni-gordu') === '1' || reduced();
   store.set('ni-gordu', '1');
   if (hizli) kapi.classList.add('hizli');
@@ -362,6 +363,8 @@ async function hazirla() {
   sesDugmesi();
 
   guvenli(() => anahtar.kur());
+  guvenli(() => anket.kur());
+  anahtar.oyunSonuBagla(devam => anket.sonda(devam));
   { const h = hashAd(); gorunurluk(SAYFALAR.includes(h) && anahtar.acikMi(h) ? h : 'giris'); }
   addEventListener('ni:kart', e => { if (aktif !== 'kartlar') guvenli(() => yanKartAc(+(e.detail && e.detail.no))); });
   addEventListener('ni:minyatur', () => sayfayaGec('sahneler'));
@@ -417,7 +420,7 @@ function basla() {
   }
   gozle();
   hashIsle();
-  if ((!hashAd() || hashAd() === 'giris')) { const b = $('.giris .dugme'); b && b.focus({ preventScroll: true }); }
+  if ((!hashAd() || hashAd() === 'giris') && !$('.anket')) { const b = $('.giris .dugme'); b && b.focus({ preventScroll: true }); }
 }
 
 hazirla();

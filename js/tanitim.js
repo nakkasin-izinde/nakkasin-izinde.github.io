@@ -1,4 +1,4 @@
-// Tanıtım videosu: siteye ilk girişte bir kez açılır; ana sayfadan ve menüden yeniden izlenir.
+// Tanıtım videosu: siteye ilk girişte (varsa giriş anketinden sonra) bir kez açılır; ana sayfadan ve menüden yeniden izlenir.
 import audio from './audio.js';
 
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -10,7 +10,7 @@ export function kur(don) {
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tanitim]'); if (!b) return; e.preventDefault(); setTimeout(ac, 0); });
 }
 export function acilista() {
-  if (store.get('ni-tanitim')) return;
+  if (store.get('ni-tanitim') || /^#cikis-anketi/.test(location.hash)) return;
   ac();
 }
 export function ac() {

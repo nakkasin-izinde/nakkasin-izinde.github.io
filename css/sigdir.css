@@ -84,16 +84,21 @@ html.tek-ekran .s1-ekran:fullscreen{height:100%;width:100%}
   html.tek-ekran body .atolye .at-sayfa{height:min(46vw,calc(var(--gv)*.3))!important}
 }
 
-/* ana sayfa: kısa ekranlar */
+/* giriş anketi: ana sayfanın en başında */
+.giris-anket{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 18px!important;color:#efe6d0;font:400 16px/1.4 var(--f-govde)}
+.giris-anket span{flex:1 1 220px;max-width:26em}
+.giris-anket .dugme{flex:none}
+@media (max-width:860px){.giris-anket{justify-content:center;text-align:center}}
 @media (min-width:861px) and (max-height:640px){
   body.forty .giris .giris-metin .giris-ad{font-size:clamp(32px,4.4vw,48px)}
-  body.forty .giris .giris-dugmeler{gap:10px}
+  .giris-anket{margin-bottom:12px!important}body.forty .giris .giris-dugmeler{gap:10px}
 }
-/* telefonda düğmeler ilk ekranda görünsün: kapak resmi küçülür, kısa ekranda gizlenir */
+/* telefonda anket düğmesi ilk ekranda görünsün: kapak resmi küçülür, kısa ekranda gizlenir */
 @media (max-width:860px){.giris .kapak{width:min(40vw,calc(var(--gv)*.17))!important}.giris .kapak figcaption{display:none}}
 @media (max-width:860px) and (max-height:640px){
   .giris .kapak{display:none}
   body.forty .giris .giris-metin .giris-ad{font-size:32px}body.forty .giris .giris-sunus{font-size:16px;line-height:1.4;margin-bottom:12px}
+  .giris-anket{gap:6px 14px;margin-bottom:12px!important}
 }
 /* çok büyük ekran: minyatür kendi sayfasından taşmaz */
 @media (min-height:1000px) and (min-width:821px){html.tek-ekran .s2-sayfa.sol figure{justify-content:center}html.tek-ekran .s2-resim{flex:0 1 auto;height:min(calc(100% - 34px),800px)}}

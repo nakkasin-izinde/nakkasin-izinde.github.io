@@ -119,7 +119,7 @@ function sec(i, kullanici) {
   { const b = seritBtn[i], s = b.parentElement; s.scrollLeft = b.offsetLeft - s.offsetLeft - (s.clientWidth - b.offsetWidth) / 2; }
   if (!degisti) return;
   adEl.textContent = m.ad;
-  kunyeEl.textContent = [m.yaprak && `Sûrnâme-i Vehbî, yaprak ${m.yaprak}`, m.sayfa && `tıpkıbasım sayfa ${m.sayfa}`].filter(Boolean).join(', ');
+  kunyeEl.textContent = [m.yaprak && `Sûrnâme-i Vehbî, yaprak ${m.yaprak}`, m.sayfa ? `Tulum 2021, s. ${m.sayfa}` : "Tulum 2021"].filter(Boolean).join(', ');
   hikayeEl.querySelectorAll('p').forEach(p => inkCancel(p));
   hikayeEl.innerHTML = '';
   (m.hikaye || []).forEach((c, n) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.n = n; b.textContent = c; hikayeEl.append(b); });

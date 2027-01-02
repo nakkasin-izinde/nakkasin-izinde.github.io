@@ -27,7 +27,7 @@ const SAYI = [
   ['1720', 'Şenliğin yılı', 'Şenlik İstanbul’da, 18 Eylül ile 2 Ekim 1720 arasında yapıldı.'],
   ['15', 'gün', 'On beş gün sürdü. Ana alan Okmeydanı’ydı; gece gösterilerinin çoğu Haliç kıyısındaki Tersane Sarayı’nda yapıldı.'],
   ['4', 'şehzade', 'III. Ahmed’in oğulları Süleyman, Mustafa, Mehmed ve Bayezid’in sünnet düğünüydü.'],
-  ['137', 'minyatür', 'Levnî bu şenliği 137 minyatürle resimledi. Kitap bugün Topkapı Sarayı Müzesi Kütüphanesi’ndedir.'],
+  ['137', 'minyatür', 'Levnî bu şenliği 137 minyatürle resimledi. Sitedeki minyatürleri Mertol Tulum’un günümüz diline aktardığı Sûr-nâme kitabından aldık.'],
 ];
 
 function yapraklar(alinti) {

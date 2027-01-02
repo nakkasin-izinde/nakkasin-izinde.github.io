@@ -33,9 +33,9 @@
         "kaynak": "tdv_levni"
       },
       {
-        "baslik": "Minyatürlü nüsha",
-        "deger": "Topkapı Sarayı Müzesi Kütüphanesi, III. Ahmed nr. 3593; yaklaşık 37 × 26 cm boyutunda 137 minyatür",
-        "kaynak": "tdv_levni"
+        "baslik": "Kaynak kitap",
+        "deger": "Seyyid Vehbî, Sûr-nâme: Sultan Ahmed'in Düğün Kitabı, günümüz diline aktaran Mertol Tulum, Ketebe Yayınları, İstanbul 2021. Sitedeki beş minyatürü bu kitaptan aldık.",
+        "kaynak": "tulum2021"
       },
       {
         "baslik": "Tür",
@@ -494,13 +494,13 @@
   "hakkimizda": {
     "amac": "Divan edebiyatı çoğu zaman şiirden ibaret görülür; soyut ve hayattan uzak sanılır. Biz onu nesir yönüyle tanıtmak ve somutlaştırmak istedik. Bunun için Sûrnâme-i Vehbî'yi ve Levnî'nin minyatürlerini göze, kulağa ve ele hitap eden bir e-öğrenme ortamına dönüştürdük.",
     "yontem": "Sahneleri çözümledik, kavramları kartlara aktardık. Minyatürleri hareket ve sesle canlandırdık, içinde gezilebilen bir oyuna dönüştürdük.",
-    "yapay_zeka": "Yapay zekâ kullandık ve bunu açıkça belirtiyoruz. Canlı Nakış’taki beş videoyu Claude (Anthropic) ile kodla hazırladık: yalnızca minyatürün kendi çizgileri oynatıldı, resme yeni bir figür ya da nesne eklenmedi. Sitenin ve oyunun kodunun büyük bölümünü, 3B Oyun’un Blender modellerini, oyundaki görev ve konuşmaların taslağını, Nakkaş Sensin’deki yeni figürlerin kesimini ve tanıtım videosunu Claude (Anthropic) ile hazırladık. Canlı Nakış’taki ve tanıtım videosundaki anlatıcının sesi yapay zekâyla üretildi (elevenlabs.io); Canlı Nakış’ta okuduğu kısa cümleler, yandaki hikâyelerden Claude ile kısaltıldı. Bölüm müziklerinde sazı biyoloji öğretmenimiz çaldı. Yavaş iki parçada saza eşlik eden çalgıları Claude ile kodla ürettik; öbür saz kayıtları yalındır, yalnızca sesleri dengelendi ve başa dönüşleri yumuşatıldı. Kuş, su, ateş gibi ortam sesleri de kodla üretilir. Öbür müzikler gerçek kayıtlardır. Anket ifadelerinin düzenlenmesinde de Claude’dan yararlandık; ifadeleri ekip ve danışman kontrol etti. Nakış Rehberi’ndeki sahne açıklamaları Tulum’un (2021) kitabından aynen alınmıştır. Kaynak taramasında yapay zekâdan yardım aldık, doğrulayamadıklarımızı 'yorum' diye işaretledik."
+    "yapay_zeka": "Yapay zekâ kullandık ve bunu açıkça belirtiyoruz. Canlı Nakış’taki beş videoyu Claude (Anthropic) ile kodla hazırladık: yalnızca minyatürün kendi çizgileri oynatıldı, resme yeni bir figür ya da nesne eklenmedi. Sitenin ve oyunun kodunun büyük bölümünü, 3B Oyun’un Blender modellerini, oyundaki görev ve konuşmaların taslağını, Nakkaş Sensin’deki yeni figürlerin kesimini ve tanıtım videosunu Claude (Anthropic) ile hazırladık. Canlı Nakış’taki ve tanıtım videosundaki anlatıcının sesi yapay zekâyla üretildi (elevenlabs.io); Canlı Nakış’ta okuduğu kısa cümleler, yandaki hikâyelerden Claude ile kısaltıldı. Bölüm müziklerinde sazı biyoloji öğretmenimiz çaldı. Yavaş iki parçada saza eşlik eden çalgıları Claude ile kodla ürettik; öbür saz kayıtları yalındır, yalnızca sesleri dengelendi ve başa dönüşleri yumuşatıldı. Kuş, su, ateş gibi ortam sesleri de kodla üretilir. Öbür müzikler gerçek kayıtlardır. Anket ifadelerinin düzenlenmesinde de Claude’dan yararlandık; ifadeleri ekip ve danışman kontrol etti. Nakış Rehberi’ndeki sahne açıklamaları Tulum’un (2021) kitabından aynen alınmış, tırnak içinde verilmiştir. Kaynak taramasında yapay zekâdan yardım aldık, doğrulayamadıklarımızı 'yorum' diye işaretledik."
   },
   "kaynakca": [
     {
       "id": "tulum2021",
-      "kunye": "Tulum, M. (2021). Surname-i Vehbi, İstanbul: Ketebe Yayınları.",
-      "url": ""
+      "kunye": "Tulum, M. (akt.) (2021). Sûr-nâme: Sultan Ahmed'in Düğün Kitabı (Seyyid Vehbî). İstanbul: Ketebe Yayınları.",
+      "url": "https://www.ketebe.com/sur-name-seyyid-vehbi"
     },
     {
       "id": "tdv_surname",
@@ -539,8 +539,8 @@
     },
     {
       "id": "minyatur_nusha",
-      "kunye": "Levnî. Sûrnâme-i Vehbî minyatürleri. Topkapı Sarayı Müzesi Kütüphanesi, III. Ahmed nr. 3593 (görseller ekibin taradığı tıpkıbasımdan alınmıştır).",
-      "url": ""
+      "kunye": "Levnî. Sûrnâme-i Vehbî minyatürleri. Seyyid Vehbî, Sûr-nâme: Sultan Ahmed'in Düğün Kitabı içinde, akt. M. Tulum, İstanbul: Ketebe Yayınları, 2021 (görselleri ekip bu kitaptan taramıştır).",
+      "url": "https://www.ketebe.com/sur-name-seyyid-vehbi"
     },
     {
       "id": "duzlu2016",
@@ -639,13 +639,13 @@
       "satir": [
         [
           "Beş minyatür (yk. 46a, 92b, 101a, 113a, 174b)",
-          "Levnî, Sûrnâme-i Vehbî. Topkapı Sarayı Müzesi Kütüphanesi, III. Ahmed 3593. 18. yüzyıl eseri. Görseller, ekibin tıpkıbasımdan yaptığı taramalardır.",
+          "Levnî, 18. yüzyıl. Görselleri ekip şu kitaptan taradı: Seyyid Vehbî, Sûr-nâme: Sultan Ahmed'in Düğün Kitabı, akt. Mertol Tulum, Ketebe Yayınları, 2021.",
           "Eserin koruma süresi dolmuştur",
-          ""
+          "https://www.ketebe.com/sur-name-seyyid-vehbi"
         ],
         [
           "Giriş kapağı (yk. 21b)",
-          "Levnî, Sûrnâme-i Vehbî.",
+          "Levnî, 18. yüzyıl. Aynı kitaptan tarandı (Tulum 2021, s. 69).",
           "Eserin koruma süresi dolmuştur",
           ""
         ],

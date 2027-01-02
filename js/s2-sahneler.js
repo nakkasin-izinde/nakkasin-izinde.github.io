@@ -3,7 +3,10 @@ import audio from './audio.js';
 import { reduced, kosebentSVG } from './fx.js';
 
 const SIRA = ['merdiven', 'halic', 'fil', 'kale', 'mehter'];
-const KITAP_KUNYE = 'Açıklama: M. Tulum, Surname-i Vehbi, Ketebe Yayınları, 2021.'; // metinler kitaptan aynen alınır (data/sahneler.json, "kitap")
+const KITAP_KUNYE = 'Kaynak: Mertol Tulum (akt.), Sûr-nâme: Sultan Ahmed’in Düğün Kitabı (Seyyid Vehbî), İstanbul: Ketebe Yayınları, 2021.'; // metinler kitaptan aynen alınır (data/sahneler.json, "kitap")
+const KITAP_ATIF = '(Tulum, 2021)';
+// aynen alınan parça: kesme işareti düzelir, içteki tırnak teke iner, dışına çift tırnak gelir
+const tirnakla = s => '“' + String(s).replace(/'/g, '’').replace(/“([^”]*)”/g, '‘$1’') + '”';
 const BUYUT = 2.2;
 
 let snAlinti = {}, snKaynak = {};
@@ -70,7 +73,7 @@ function goster(i) {
   sekmeler.forEach((b, k) => { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
   { const b = sekmeler[i], s = b.parentElement; s.scrollLeft = b.offsetLeft - s.offsetLeft - (s.clientWidth - b.offsetWidth) / 2; } // telefonda seçili sekme görünür kalsın
   kitap.setAttribute('aria-label', m.ad);
-  const kunye = [m.yaprak && `Sûrnâme-i Vehbî, yaprak ${m.yaprak}`, m.sayfa && `tıpkıbasım sayfa ${m.sayfa}`].filter(Boolean).join(', ') || (m.id === 'mehter' ? 'Ekibimizin verdiği renkli baskı' : '');
+  const kunye = [m.yaprak && `Sûrnâme-i Vehbî, yaprak ${m.yaprak}`, m.sayfa ? `Tulum 2021, s. ${m.sayfa}` : "Tulum 2021"].filter(Boolean).join(', ');
   solSayfa.innerHTML = `<figure style="margin:0"><div class="s2-resim"><img src="assets/min/${m.id}.jpg" alt="" loading="lazy" width="1411" height="2215"><div class="s2-lup" aria-hidden="true"></div></div><figcaption class="s2-kunye"></figcaption></figure>`;
   const img = solSayfa.querySelector('img');
   img.alt = m.ad + ' minyatürü';
@@ -82,11 +85,12 @@ function goster(i) {
   sagSayfa.querySelector('.s2-sag-ad').textContent = m.ad;
   const ac = sagSayfa.querySelector('.s2-acik');
   const k = m.kitap || {}, yaz = (etiket, sinif, yazi) => { const e = document.createElement(etiket); if (sinif) e.className = sinif; e.textContent = String(yazi).replace(/'/g, '’'); ac.append(e); };
+  const aynen = yazi => { const e = document.createElement('p'), a = document.createElement('span'); e.textContent = tirnakla(yazi) + ' '; a.className = 's2-atif'; a.textContent = KITAP_ATIF; e.append(a); ac.append(e); };
   if (k.gun) yaz('p', 's2-gun', k.gun);
   if (k.baslik) yaz('h4', '', k.baslik);
-  (k.giris || []).forEach(p => yaz('p', '', p));
+  (k.giris || []).forEach(aynen);
   if (k.giris) yaz('h4', '', `Bu yaprakta (${m.yaprak})`);
-  (k.metin || []).forEach(p => yaz('p', '', p));
+  (k.metin || []).forEach(aynen);
   if (k.metin) yaz('p', 's2-kitap-kunye', KITAP_KUNYE);
   const al = snAlinti[m.id]; if (al) sagSayfa.append(surnameKutusu(al));
   sagSayfa.scrollTop = 0;
@@ -99,15 +103,16 @@ function surnameKutusu(a) {
   d.setAttribute('aria-labelledby', 'sn-bas-' + a.id);
   const ceviri = a.tur === 'ceviriyazi';
   d.innerHTML = kosebentSVG().replace('class="kosebent"', 'class="kosebent sn-k1"') + kosebentSVG().replace('class="kosebent"', 'class="kosebent sn-k2"') +
-    `<h4 class="sn-bas" id="sn-bas-${a.id}">Sûrnâme'den</h4><p class="sn-baglam"></p><blockquote class="sn-metin"><p></p></blockquote><p class="sn-sade"><span class="sn-etiket"></span> <span class="sn-sade-m"></span></p>`;
+    `<h4 class="sn-bas" id="sn-bas-${a.id}">Sûrnâme'den</h4><p class="sn-baglam"></p><blockquote class="sn-metin"><p></p></blockquote><p class="sn-sade"><span class="sn-etiket"></span> <span class="sn-sade-m"></span></p><p class="sn-kunye"></p>`;
   d.querySelector('.sn-baglam').textContent = a.baglam || '';
   const bq = d.querySelector('.sn-metin');
-  bq.querySelector('p').textContent = a.metin;
+  bq.querySelector('p').textContent = tirnakla(a.metin);
   if (!ceviri) bq.setAttribute('aria-label', "Mertol Tulum'un bugünkü Türkçe aktarımı");
   d.querySelector('.sn-etiket').textContent = ceviri ? 'Bugünkü Türkçesiyle:' : 'Kısaca:';
   d.querySelector('.sn-sade-m').textContent = a.sade || '';
   const kaynak = ceviri ? `Seyyid Vehbî, Sûrnâme, çeviriyazı Mertol Tulum (2008), s. ${a.sayfa}` : `Seyyid Vehbî, Sûrnâme, Mertol Tulum'un bugünkü Türkçe aktarımı (2008), s. ${a.sayfa}`;
   const akt = a.aktaran ? `; aktaran: ${kisaAd(a.aktaran)}${a.aktaran_sayfa ? ', s. ' + a.aktaran_sayfa : ''}` : '';
+  d.querySelector('.sn-kunye').textContent = `Kaynak: ${kaynak}${akt}.`;
   return d;
 }
 
